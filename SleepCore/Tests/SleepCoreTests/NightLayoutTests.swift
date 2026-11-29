@@ -19,6 +19,14 @@ import Testing
         #expect(NightLayout.siteScale(natural: 1200, available: 700, siteHeight: 300) == 0.6)
     }
 
+    @Test func aLowerFloorGoesLowerButNotBelowItself() {
+        // 150 pt too tall, a 300 pt site: the default floor stops at 0.6, a 0.4 floor reaches 0.5
+        #expect(NightLayout.siteScale(natural: 850, available: 700, siteHeight: 300) == 0.6)
+        let s = NightLayout.siteScale(natural: 850, available: 700, siteHeight: 300, minScale: NightLayout.nightMinSiteScale)
+        #expect(abs(s - 0.5) < 1e-9)
+        #expect(NightLayout.siteScale(natural: 1200, available: 700, siteHeight: 300, minScale: 0.4) == 0.4)
+    }
+
     @Test func degenerateInputs() {
         #expect(NightLayout.siteScale(natural: 800, available: 700, siteHeight: 0) == 1)
     }
