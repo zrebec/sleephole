@@ -24,6 +24,8 @@ struct SettingsView: View {
     /// Dev aid: `-openSystemAlarmTest` opens Developer → System alarm test at once (screenshots).
     @State private var systemAlarmTest = DevArgs.list.contains("-openSystemAlarmTest")
     @State private var preAlarmLab = DevArgs.list.contains("-openPreAlarmLab")
+    /// Dev aid: `-openShakeLab` opens Developer → Shake lab at once (screenshots).
+    @State private var shakeLab = DevArgs.list.contains("-openShakeLab")
     /// Dev aid: `-openWeatherTest` opens Developer → Weather test at once (screenshots).
     @State private var weatherTest = DevArgs.list.contains("-openWeatherTest")
     /// Dev aid: `-openSyncTest` opens Developer → Sync test at once (screenshots).
@@ -452,6 +454,7 @@ struct SettingsView: View {
                     NavigationLink(L("Sound effects test")) { SoundEffectsTestView() }
                     NavigationLink(L("System alarm test")) { SystemAlarmTestView() }
                     NavigationLink(L("Pre-alarm lab")) { PreAlarmLabView() }
+                    NavigationLink(L("Shake lab")) { ShakeLabView() }
                     NavigationLink(L("Weather test")) { WeatherTestView() }
                     NavigationLink(L("Sync test")) { SyncTestView() }
                     Button(L("Show the guide and first night again")) { model.resetGuide() }
@@ -495,6 +498,7 @@ struct SettingsView: View {
             .navigationDestination(isPresented: $soundTest) { SoundEffectsTestView() }
             .navigationDestination(isPresented: $systemAlarmTest) { SystemAlarmTestView() }
             .navigationDestination(isPresented: $preAlarmLab) { PreAlarmLabView() }
+            .navigationDestination(isPresented: $shakeLab) { ShakeLabView() }
             .navigationDestination(isPresented: $weatherTest) { WeatherTestView() }
             .navigationDestination(isPresented: $syncTest) { SyncTestView() }
             .navigationDestination(isPresented: $textsView) { TextsView() }
