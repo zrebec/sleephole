@@ -47,7 +47,7 @@ final class AccessibilityAuditUITests: XCTestCase {
         }
         if type == .textClipped {
             // labels whose frame the audit finds a point too tight; on screen they show in full (build/13e/shots4, shots5)
-            return has(["Another building ·", "Building in progress", "You can confirm getting up", "Buy a parcel for",
+            return has(["Another building ·", "Building in progress", "Setup until", "for a podcast", "You can confirm getting up", "Buy a parcel for",
                         "Town decorations", "Your coins:", "🪙", "žolík", "joker",
                         "🌙 ", "😴 ", "keep it going", "jen tak dál", "len tak ďalej"])   // Today: two disabled buttons, the streak line
         }

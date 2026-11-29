@@ -41,4 +41,20 @@ final class BatteryReminderUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Cancel night"].waitForExistence(timeout: 30))
         XCTAssertFalse(note(app).exists, "a charging phone got the note")
     }
+
+    /// 14d (B49): both notes at once (battery + a low volume) at the default text size – "Cancel night" must stay above the
+    /// floating tab bar and reachable without scrolling. (Larger text and small phones may scroll.)
+    func testBothNotesLeaveCancelNightAboveTheTabBar() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-clearNights", "-startTestNight", "-testNightGrace", "60", "-testNightMinutes", "40",
+                                "-fakeBattery", "0.24", "-fakeVolume", "0.12", "-screenshot", "-mute", "-lang", "en"]
+        app.launch()
+        XCTAssertTrue(note(app).waitForExistence(timeout: 30), "no battery note")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'The sound is turned down'")).firstMatch.exists, "no volume note")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'You can confirm getting up'")).firstMatch.exists, "the confirm hint is gone")
+        sleep(2)
+        let cancel = app.buttons["Cancel night"]
+        XCTAssertTrue(cancel.isHittable, "'Cancel night' is not reachable without scrolling")
+        XCTAssertLessThanOrEqual(cancel.frame.maxY, app.tabBars.firstMatch.frame.minY, "'Cancel night' overlaps the tab bar")
+    }
 }

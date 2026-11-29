@@ -421,7 +421,8 @@ struct NightView: View {
     private func refit() {
         guard siteNatural > 0, contentNatural > 0, room > 0 else { return }
         let natural = Double(contentNatural + siteNatural * (1 - CGFloat(siteScale)))
-        let s = NightLayout.siteScale(natural: natural, available: Double(room), siteHeight: Double(siteNatural))
+        let s = NightLayout.siteScale(natural: natural, available: Double(room), siteHeight: Double(siteNatural),
+                                         minScale: NightLayout.nightMinSiteScale)
         let rounded = (s * 200).rounded() / 200
         if abs(rounded - siteScale) > 0.001 { siteScale = rounded }
     }
