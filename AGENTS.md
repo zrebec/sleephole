@@ -42,7 +42,7 @@ by build – the roadmap is plan §0b.
    (Debug, in the day, never after his bedtime 21:30).
    **Shops – his pick 29 Nov 05:33 (https://claude.ai/artifact/V2YGsUGFuwfGM88usAfTtw, prefix `sh14.`): option B, every shop in
    build 14 (+3 – 4 days):** SC5 the 4×4 glass centre at L3, SC1 a with a glass entrance, RP1 in both colours at L2 with a flat
-   roof + skylights (his note), generic signs, cat names in the app; town needs later. Ask him: SC1 a beside SC5?
+   roof + skylights (his note), generic signs, cat names in the app; town needs later; both centres SC5 + SC1 a (his answer).
    **Next:** 14c1 re-render (RP1 roof, SC1 entrance) → his look → 14c2 (sprites, catalog, the 4×4 lot, names) + 14c3 → 14e2
    (the detector from his recordings; cut line build 16) → 14z. **His rule: released only when every test on its page is ✓.**
 
