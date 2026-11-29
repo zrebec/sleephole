@@ -86,6 +86,10 @@ final class AppModel {
     private let monitor = LifecycleMonitor()
     /// The diagnostic track of the running night / nap (13ab): local only, never through `append` / `save()`.
     let diag = Diagnostics()
+    #if DEBUG
+    /// 14e1 (B48): the shake recorder (Debug builds only) – it reports, it never confirms.
+    @ObservationIgnored let shake = ShakeRecording()
+    #endif
     private let lockLab = LockLab()
     private var alarmTask: Task<Void, Never>?
     /// Watches a call that was already live when the night started (13ac); nil otherwise.
@@ -398,6 +402,9 @@ final class AppModel {
         #endif
         sync.attach(self)
         configureDiagnostics()
+        #if DEBUG
+        installShakePhaseObservers()
+        #endif
         configureRestScreen()
         if initialSettings == nil, let lang = Self.launchLanguage() { language = lang }
         resumeActiveNight()
@@ -1524,6 +1531,9 @@ final class AppModel {
                 diag.notePower("setup")
             }
             let log = rec.log
+            #if DEBUG
+            startShakeRecorderIfDue(rec, now: now)          // 14e1: from the moment confirming opens
+            #endif
             if log.confirmedAt != nil || now > log.window.confirmLateUntil {
                 finalize(rec)
             } else if now >= log.window.wake {
@@ -3373,6 +3383,9 @@ final class AppModel {
 
 
     private func finalize(_ rec: NightRecord) {
+        #if DEBUG
+        stopShakeRecorder(rec, now: clock.now)       // 14e1: before the track's `end` line
+        #endif
         let before = builtNights
         let coinsBefore = coins
         let achievedBefore = Set(achievements.map(\.achievement))

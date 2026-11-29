@@ -26758,6 +26758,182 @@
           }
         }
       }
+    },
+    "Shake lab": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shake lab"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laboratórium trasenia"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laboratoř třesení"
+          }
+        }
+      }
+    },
+    "Motion is not available on this device.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Motion is not available on this device."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pohybový senzor nie je na tomto zariadení dostupný."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pohybový senzor není na tomto zařízení dostupný."
+          }
+        }
+      }
+    },
+    "Shake the phone the way you would to confirm getting up. Each burst of motion is listed with its length, samples, peak (g), main axis, direction reversals at 0.5 / 0.8 / 1.2 g and reversals per second – and what iOS itself made of the shake. Nothing is stored and nothing is confirmed.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shake the phone the way you would to confirm getting up. Each burst of motion is listed with its length, samples, peak (g), main axis, direction reversals at 0.5 / 0.8 / 1.2 g and reversals per second – and what iOS itself made of the shake. Nothing is stored and nothing is confirmed."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatras telefónom tak, ako by si potvrdzoval vstávanie. Každý nápor pohybu sa vypíše s dĺžkou, počtom vzoriek, špičkou (g), hlavnou osou, zmenami smeru pri 0,5 / 0,8 / 1,2 g a zmenami za sekundu – aj s tým, čo z trasenia urobil samotný iOS. Nič sa neukladá a nič sa nepotvrdzuje."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatřes telefonem tak, jak bys potvrzoval vstávání. Každý nápor pohybu se vypíše s délkou, počtem vzorků, špičkou (g), hlavní osou, změnami směru při 0,5 / 0,8 / 1,2 g a změnami za sekundu – i s tím, co z třesení udělal samotný iOS. Nic se neukládá a nic se nepotvrzuje."
+          }
+        }
+      }
+    },
+    "Newest first": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Newest first"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najnovšie hore"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nejnovější nahoře"
+          }
+        }
+      }
+    },
+    "Nothing yet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing yet"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatiaľ nič"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatím nic"
+          }
+        }
+      }
+    },
+    "iOS shake: began": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS shake: began"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS trasenie: začalo"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS třesení: začalo"
+          }
+        }
+      }
+    },
+    "iOS shake: ended (a shake)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS shake: ended (a shake)"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS trasenie: skončilo (je to trasenie)"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS třesení: skončilo (je to třesení)"
+          }
+        }
+      }
+    },
+    "iOS shake: cancelled": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS shake: cancelled"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS trasenie: zrušené"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS třesení: zrušeno"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
