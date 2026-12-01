@@ -631,6 +631,48 @@
   },
   {
     "anchor" : [
+      0.477,
+      0.443
+    ],
+    "file" : "L0\/o-ruin-2x4.png",
+    "footprint" : [
+      2,
+      4
+    ],
+    "id" : "o-ruin-2x4",
+    "kind" : "overlay",
+    "level" : 0,
+    "nameCS" : "Ruina",
+    "nameEN" : "Ruins",
+    "nameSK" : "Ruina",
+    "size" : [
+      836,
+      467
+    ]
+  },
+  {
+    "anchor" : [
+      0.482,
+      0.455
+    ],
+    "file" : "L0\/o-ruin-4.png",
+    "footprint" : [
+      4,
+      4
+    ],
+    "id" : "o-ruin-4",
+    "kind" : "overlay",
+    "level" : 0,
+    "nameCS" : "Ruina",
+    "nameEN" : "Ruins",
+    "nameSK" : "Ruina",
+    "size" : [
+      1092,
+      595
+    ]
+  },
+  {
+    "anchor" : [
       0.459,
       0.373
     ],
@@ -669,6 +711,48 @@
     "size" : [
       580,
       339
+    ]
+  },
+  {
+    "anchor" : [
+      0.477,
+      0.443
+    ],
+    "file" : "L0\/o-ruin-flowers-2x4.png",
+    "footprint" : [
+      2,
+      4
+    ],
+    "id" : "o-ruin-flowers-2x4",
+    "kind" : "overlay",
+    "level" : 0,
+    "nameCS" : "Zarostlá ruina",
+    "nameEN" : "Overgrown ruins",
+    "nameSK" : "Zarastená ruina",
+    "size" : [
+      836,
+      467
+    ]
+  },
+  {
+    "anchor" : [
+      0.482,
+      0.455
+    ],
+    "file" : "L0\/o-ruin-flowers-4.png",
+    "footprint" : [
+      4,
+      4
+    ],
+    "id" : "o-ruin-flowers-4",
+    "kind" : "overlay",
+    "level" : 0,
+    "nameCS" : "Zarostlá ruina",
+    "nameEN" : "Overgrown ruins",
+    "nameSK" : "Zarastená ruina",
+    "size" : [
+      1092,
+      595
     ]
   },
   {
@@ -715,6 +799,48 @@
   },
   {
     "anchor" : [
+      0.5,
+      0.327
+    ],
+    "file" : "L0\/o-scaffold-2x4.png",
+    "footprint" : [
+      2,
+      4
+    ],
+    "id" : "o-scaffold-2x4",
+    "kind" : "overlay",
+    "level" : 0,
+    "nameCS" : "Lešení",
+    "nameEN" : "Scaffolding",
+    "nameSK" : "Lešenie",
+    "size" : [
+      797,
+      633
+    ]
+  },
+  {
+    "anchor" : [
+      0.5,
+      0.295
+    ],
+    "file" : "L0\/o-scaffold-4.png",
+    "footprint" : [
+      4,
+      4
+    ],
+    "id" : "o-scaffold-4",
+    "kind" : "overlay",
+    "level" : 0,
+    "nameCS" : "Lešení",
+    "nameEN" : "Scaffolding",
+    "nameSK" : "Lešenie",
+    "size" : [
+      1053,
+      918
+    ]
+  },
+  {
+    "anchor" : [
       0.468,
       0.416
     ],
@@ -753,6 +879,48 @@
     "size" : [
       572,
       324
+    ]
+  },
+  {
+    "anchor" : [
+      0.483,
+      0.46
+    ],
+    "file" : "L0\/o-site-2x4.png",
+    "footprint" : [
+      2,
+      4
+    ],
+    "id" : "o-site-2x4",
+    "kind" : "overlay",
+    "level" : 0,
+    "nameCS" : "Staveniště",
+    "nameEN" : "Building site",
+    "nameSK" : "Stavenisko",
+    "size" : [
+      826,
+      451
+    ]
+  },
+  {
+    "anchor" : [
+      0.488,
+      0.468
+    ],
+    "file" : "L0\/o-site-4.png",
+    "footprint" : [
+      4,
+      4
+    ],
+    "id" : "o-site-4",
+    "kind" : "overlay",
+    "level" : 0,
+    "nameCS" : "Staveniště",
+    "nameEN" : "Building site",
+    "nameSK" : "Stavenisko",
+    "size" : [
+      1080,
+      578
     ]
   },
   {
@@ -3890,6 +4058,50 @@
   },
   {
     "anchor" : [
+      0.428,
+      0.351
+    ],
+    "file" : "L2\/l2-retail-park-a.png",
+    "fileEN" : "L2\/l2-retail-park-a.en.png",
+    "footprint" : [
+      2,
+      2
+    ],
+    "id" : "l2-retail-park-a",
+    "kind" : "building",
+    "level" : 2,
+    "nameCS" : "Obchodní park",
+    "nameEN" : "Retail Park",
+    "nameSK" : "Obchodný park",
+    "size" : [
+      633,
+      406
+    ]
+  },
+  {
+    "anchor" : [
+      0.428,
+      0.351
+    ],
+    "file" : "L2\/l2-retail-park-b.png",
+    "fileEN" : "L2\/l2-retail-park-b.en.png",
+    "footprint" : [
+      2,
+      2
+    ],
+    "id" : "l2-retail-park-b",
+    "kind" : "building",
+    "level" : 2,
+    "nameCS" : "Obchodní park",
+    "nameEN" : "Retail Park",
+    "nameSK" : "Obchodný park",
+    "size" : [
+      633,
+      406
+    ]
+  },
+  {
+    "anchor" : [
       0.403,
       0.313
     ],
@@ -4002,6 +4214,50 @@
   },
   {
     "anchor" : [
+      0.453,
+      0.387
+    ],
+    "file" : "L3\/l3-retail-park-long-a.png",
+    "fileEN" : "L3\/l3-retail-park-long-a.en.png",
+    "footprint" : [
+      2,
+      4
+    ],
+    "id" : "l3-retail-park-long-a",
+    "kind" : "building",
+    "level" : 3,
+    "nameCS" : "Dlouhý obchodní park",
+    "nameEN" : "Long Retail Park",
+    "nameSK" : "Dlhý obchodný park",
+    "size" : [
+      889,
+      535
+    ]
+  },
+  {
+    "anchor" : [
+      0.453,
+      0.387
+    ],
+    "file" : "L3\/l3-retail-park-long-b.png",
+    "fileEN" : "L3\/l3-retail-park-long-b.en.png",
+    "footprint" : [
+      2,
+      4
+    ],
+    "id" : "l3-retail-park-long-b",
+    "kind" : "building",
+    "level" : 3,
+    "nameCS" : "Dlouhý obchodní park",
+    "nameEN" : "Long Retail Park",
+    "nameSK" : "Dlhý obchodný park",
+    "size" : [
+      889,
+      535
+    ]
+  },
+  {
+    "anchor" : [
       0.39,
       0.29
     ],
@@ -4020,6 +4276,50 @@
     "size" : [
       693,
       493
+    ]
+  },
+  {
+    "anchor" : [
+      0.416,
+      0.325
+    ],
+    "file" : "L3\/l3-shopping-centre.png",
+    "fileEN" : "L3\/l3-shopping-centre.en.png",
+    "footprint" : [
+      4,
+      4
+    ],
+    "id" : "l3-shopping-centre",
+    "kind" : "building",
+    "level" : 3,
+    "nameCS" : "Nákupní centrum",
+    "nameEN" : "Shopping Centre",
+    "nameSK" : "Nákupné centrum",
+    "size" : [
+      1267,
+      833
+    ]
+  },
+  {
+    "anchor" : [
+      0.439,
+      0.359
+    ],
+    "file" : "L3\/l3-shopping-hall.png",
+    "fileEN" : "L3\/l3-shopping-hall.en.png",
+    "footprint" : [
+      2,
+      2
+    ],
+    "id" : "l3-shopping-hall",
+    "kind" : "building",
+    "level" : 3,
+    "nameCS" : "Nákupní hala",
+    "nameEN" : "Shopping Hall",
+    "nameSK" : "Nákupná hala",
+    "size" : [
+      641,
+      412
     ]
   },
   {
