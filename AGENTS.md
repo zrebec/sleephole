@@ -46,8 +46,10 @@ by build – the roadmap is plan §0b.
    build 14 (+3 – 4 days):** SC5 the 4×4 glass centre at L3, SC1 a with a glass entrance, RP1 in both colours at L2 with a flat
    roof + skylights (his note), generic signs, cat names in the app; town needs later; both centres SC5 + SC1 a (his answer).
    **1 Dec:** the nights 29 → 30 and 30 Nov → 1 Dec complete (coins 307 / 313 as computed, battery and Watch fine – plan §12);
-   the 14c1 re-render (RP1 flat roof + skylights, SC1 a glass entrance) is on the shops page v3 for his look (fields `look`,
-   `look_note`). **Next:** his look → 14c1 merged → 14c2 (sprites, catalog, the 4×4 lot, names) + 14c3 → 14e2
+   **21:10 his ok to the 14c1 renders (merged `151c6e8`) and his word: all shops ready for an install in the morning
+   (Ultracode), 2×2 + 2×4 (the new Long Retail Park, L3) + 4×4, the names "Nákupné centrum Felix", a Debug-only "Next building"
+   switch so a shop comes tomorrow; install only what passed (plan §10 14c2 + 14c3).** **Next:** 14c2 + 14c3 overnight (step
+   branches, nothing installed) → install E on his word in the morning → 14e2
    (the detector from his recordings; cut line build 16) → 14z. **His rule: released only when every test on its page is ✓.**
 
 ## Standing notes for Opus (never list them to the owner – his wish 2026-11-09)
