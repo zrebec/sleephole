@@ -11243,5 +11243,4586 @@
     "scale": 0.15
    }
   ]
+ },
+ {
+  "id": "l2-retail-park-a",
+  "level": 2,
+  "kind": "building",
+  "nameSK": "Obchodný park",
+  "nameEN": "Retail Park",
+  "nameCS": "Obchodní park",
+  "footprint": [
+   2,
+   2
+  ],
+  "parts": [
+   {
+    "box": [
+     1.9,
+     0.12,
+     0.86
+    ],
+    "color": "#9c6b45",
+    "pos": [
+     0.0,
+     0.0,
+     -0.58
+    ]
+   },
+   {
+    "box": [
+     1.86,
+     0.46,
+     0.82
+    ],
+    "color": "#d9a679",
+    "pos": [
+     0.0,
+     0.12,
+     -0.58
+    ]
+   },
+   {
+    "box": [
+     1.96,
+     0.06,
+     0.9
+    ],
+    "color": "#4a4a5e",
+    "pos": [
+     0.0,
+     0.58,
+     -0.58
+    ]
+   },
+   {
+    "box": [
+     1.5,
+     0.2,
+     0.01
+    ],
+    "color": "#9fc3e8",
+    "pos": [
+     0.0,
+     0.2,
+     -0.168
+    ]
+   },
+   {
+    "box": [
+     1.6,
+     0.04,
+     0.1
+    ],
+    "color": "#4a4a5e",
+    "pos": [
+     0.0,
+     0.42,
+     -0.12
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.1,
+     0.5
+    ],
+    "color": "#3c3c4e",
+    "pos": [
+     -0.66,
+     0.64,
+     -0.58
+    ]
+   },
+   {
+    "box": [
+     0.26,
+     0.02,
+     0.42
+    ],
+    "color": "#bfe0f7",
+    "pos": [
+     -0.66,
+     0.74,
+     -0.58
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.1,
+     0.5
+    ],
+    "color": "#3c3c4e",
+    "pos": [
+     -0.22000000000000003,
+     0.64,
+     -0.58
+    ]
+   },
+   {
+    "box": [
+     0.26,
+     0.02,
+     0.42
+    ],
+    "color": "#bfe0f7",
+    "pos": [
+     -0.22000000000000003,
+     0.74,
+     -0.58
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.1,
+     0.5
+    ],
+    "color": "#3c3c4e",
+    "pos": [
+     0.21999999999999997,
+     0.64,
+     -0.58
+    ]
+   },
+   {
+    "box": [
+     0.26,
+     0.02,
+     0.42
+    ],
+    "color": "#bfe0f7",
+    "pos": [
+     0.21999999999999997,
+     0.74,
+     -0.58
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.1,
+     0.5
+    ],
+    "color": "#3c3c4e",
+    "pos": [
+     0.66,
+     0.64,
+     -0.58
+    ]
+   },
+   {
+    "box": [
+     0.26,
+     0.02,
+     0.42
+    ],
+    "color": "#bfe0f7",
+    "pos": [
+     0.66,
+     0.74,
+     -0.58
+    ]
+   },
+   {
+    "box": [
+     0.16,
+     0.26,
+     0.012
+    ],
+    "color": "#5d86b8",
+    "pos": [
+     -0.55,
+     0.12,
+     -0.163
+    ]
+   },
+   {
+    "box": [
+     0.16,
+     0.26,
+     0.012
+    ],
+    "color": "#5d86b8",
+    "pos": [
+     0.0,
+     0.12,
+     -0.163
+    ]
+   },
+   {
+    "box": [
+     0.16,
+     0.26,
+     0.012
+    ],
+    "color": "#5d86b8",
+    "pos": [
+     0.55,
+     0.12,
+     -0.163
+    ]
+   },
+   {
+    "box": [
+     1.96,
+     0.02,
+     0.84
+    ],
+    "color": "#5b5e70",
+    "pos": [
+     0.0,
+     0.0,
+     0.5
+    ]
+   },
+   {
+    "box": [
+     0.02,
+     0.012,
+     0.34
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     -0.8,
+     0.03,
+     0.62
+    ]
+   },
+   {
+    "box": [
+     0.02,
+     0.012,
+     0.34
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     -0.4,
+     0.03,
+     0.62
+    ]
+   },
+   {
+    "box": [
+     0.02,
+     0.012,
+     0.34
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     0.0,
+     0.03,
+     0.62
+    ]
+   },
+   {
+    "box": [
+     0.02,
+     0.012,
+     0.34
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     0.4,
+     0.03,
+     0.62
+    ]
+   },
+   {
+    "box": [
+     0.02,
+     0.012,
+     0.34
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     0.8,
+     0.03,
+     0.62
+    ]
+   },
+   {
+    "src": "Racing Kit/Models/OBJ format/lightPostModern",
+    "pos": [
+     -0.92,
+     0.0,
+     0.3
+    ],
+    "rot": 0,
+    "scale": 0.8
+   },
+   {
+    "src": "Racing Kit/Models/OBJ format/lightPostModern",
+    "pos": [
+     0.92,
+     0.0,
+     0.3
+    ],
+    "rot": 0,
+    "scale": 0.8
+   },
+   {
+    "src": "Car Kit/Models/OBJ format/sedan",
+    "pos": [
+     -0.4,
+     0.0,
+     0.62
+    ],
+    "rot": 180,
+    "scale": 0.15
+   },
+   {
+    "src": "Car Kit/Models/OBJ format/hatchback-sports",
+    "pos": [
+     0.0,
+     0.0,
+     0.62
+    ],
+    "rot": 180,
+    "scale": 0.15
+   },
+   {
+    "src": "Car Kit/Models/OBJ format/suv",
+    "pos": [
+     0.4,
+     0.0,
+     0.62
+    ],
+    "rot": 180,
+    "scale": 0.15
+   },
+   {
+    "src": "Mini Market/Models/OBJ format/shopping-cart",
+    "pos": [
+     0.8,
+     0.0,
+     0.55
+    ],
+    "rot": 0,
+    "scale": 0.6
+   },
+   {
+    "src": "City Kit - Suburban/Models/OBJ format/tree-small",
+    "pos": [
+     0.88,
+     0.0,
+     -0.1
+    ],
+    "rot": 0,
+    "scale": 1.0
+   }
+  ],
+  "signs": [
+   {
+    "text": "OBCHODY",
+    "textEN": "SHOPS",
+    "color": "#0f766e",
+    "height": 0.7,
+    "textColor": "#ffffff",
+    "pos": [
+     -0.5,
+     0.16,
+     -0.1
+    ]
+   }
+  ]
+ },
+ {
+  "id": "l2-retail-park-b",
+  "level": 2,
+  "kind": "building",
+  "nameSK": "Obchodný park",
+  "nameEN": "Retail Park",
+  "nameCS": "Obchodní park",
+  "footprint": [
+   2,
+   2
+  ],
+  "parts": [
+   {
+    "box": [
+     1.9,
+     0.12,
+     0.86
+    ],
+    "color": "#6f8396",
+    "pos": [
+     0.0,
+     0.0,
+     -0.58
+    ]
+   },
+   {
+    "box": [
+     1.86,
+     0.46,
+     0.82
+    ],
+    "color": "#a9bccb",
+    "pos": [
+     0.0,
+     0.12,
+     -0.58
+    ]
+   },
+   {
+    "box": [
+     1.96,
+     0.06,
+     0.9
+    ],
+    "color": "#4a4a5e",
+    "pos": [
+     0.0,
+     0.58,
+     -0.58
+    ]
+   },
+   {
+    "box": [
+     1.5,
+     0.2,
+     0.01
+    ],
+    "color": "#9fc3e8",
+    "pos": [
+     0.0,
+     0.2,
+     -0.168
+    ]
+   },
+   {
+    "box": [
+     1.6,
+     0.04,
+     0.1
+    ],
+    "color": "#4a4a5e",
+    "pos": [
+     0.0,
+     0.42,
+     -0.12
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.1,
+     0.5
+    ],
+    "color": "#3c3c4e",
+    "pos": [
+     -0.66,
+     0.64,
+     -0.58
+    ]
+   },
+   {
+    "box": [
+     0.26,
+     0.02,
+     0.42
+    ],
+    "color": "#bfe0f7",
+    "pos": [
+     -0.66,
+     0.74,
+     -0.58
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.1,
+     0.5
+    ],
+    "color": "#3c3c4e",
+    "pos": [
+     -0.22000000000000003,
+     0.64,
+     -0.58
+    ]
+   },
+   {
+    "box": [
+     0.26,
+     0.02,
+     0.42
+    ],
+    "color": "#bfe0f7",
+    "pos": [
+     -0.22000000000000003,
+     0.74,
+     -0.58
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.1,
+     0.5
+    ],
+    "color": "#3c3c4e",
+    "pos": [
+     0.21999999999999997,
+     0.64,
+     -0.58
+    ]
+   },
+   {
+    "box": [
+     0.26,
+     0.02,
+     0.42
+    ],
+    "color": "#bfe0f7",
+    "pos": [
+     0.21999999999999997,
+     0.74,
+     -0.58
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.1,
+     0.5
+    ],
+    "color": "#3c3c4e",
+    "pos": [
+     0.66,
+     0.64,
+     -0.58
+    ]
+   },
+   {
+    "box": [
+     0.26,
+     0.02,
+     0.42
+    ],
+    "color": "#bfe0f7",
+    "pos": [
+     0.66,
+     0.74,
+     -0.58
+    ]
+   },
+   {
+    "box": [
+     0.16,
+     0.26,
+     0.012
+    ],
+    "color": "#5d86b8",
+    "pos": [
+     -0.55,
+     0.12,
+     -0.163
+    ]
+   },
+   {
+    "box": [
+     0.16,
+     0.26,
+     0.012
+    ],
+    "color": "#5d86b8",
+    "pos": [
+     0.0,
+     0.12,
+     -0.163
+    ]
+   },
+   {
+    "box": [
+     0.16,
+     0.26,
+     0.012
+    ],
+    "color": "#5d86b8",
+    "pos": [
+     0.55,
+     0.12,
+     -0.163
+    ]
+   },
+   {
+    "box": [
+     1.96,
+     0.02,
+     0.84
+    ],
+    "color": "#5b5e70",
+    "pos": [
+     0.0,
+     0.0,
+     0.5
+    ]
+   },
+   {
+    "box": [
+     0.02,
+     0.012,
+     0.34
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     -0.8,
+     0.03,
+     0.62
+    ]
+   },
+   {
+    "box": [
+     0.02,
+     0.012,
+     0.34
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     -0.4,
+     0.03,
+     0.62
+    ]
+   },
+   {
+    "box": [
+     0.02,
+     0.012,
+     0.34
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     0.0,
+     0.03,
+     0.62
+    ]
+   },
+   {
+    "box": [
+     0.02,
+     0.012,
+     0.34
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     0.4,
+     0.03,
+     0.62
+    ]
+   },
+   {
+    "box": [
+     0.02,
+     0.012,
+     0.34
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     0.8,
+     0.03,
+     0.62
+    ]
+   },
+   {
+    "src": "Racing Kit/Models/OBJ format/lightPostModern",
+    "pos": [
+     -0.92,
+     0.0,
+     0.3
+    ],
+    "rot": 0,
+    "scale": 0.8
+   },
+   {
+    "src": "Racing Kit/Models/OBJ format/lightPostModern",
+    "pos": [
+     0.92,
+     0.0,
+     0.3
+    ],
+    "rot": 0,
+    "scale": 0.8
+   },
+   {
+    "src": "Car Kit/Models/OBJ format/sedan",
+    "pos": [
+     -0.4,
+     0.0,
+     0.62
+    ],
+    "rot": 180,
+    "scale": 0.15
+   },
+   {
+    "src": "Car Kit/Models/OBJ format/hatchback-sports",
+    "pos": [
+     0.0,
+     0.0,
+     0.62
+    ],
+    "rot": 180,
+    "scale": 0.15
+   },
+   {
+    "src": "Car Kit/Models/OBJ format/suv",
+    "pos": [
+     0.4,
+     0.0,
+     0.62
+    ],
+    "rot": 180,
+    "scale": 0.15
+   },
+   {
+    "src": "Mini Market/Models/OBJ format/shopping-cart",
+    "pos": [
+     0.8,
+     0.0,
+     0.55
+    ],
+    "rot": 0,
+    "scale": 0.6
+   },
+   {
+    "src": "City Kit - Suburban/Models/OBJ format/tree-small",
+    "pos": [
+     0.88,
+     0.0,
+     -0.1
+    ],
+    "rot": 0,
+    "scale": 1.0
+   }
+  ],
+  "signs": [
+   {
+    "text": "OBCHODY",
+    "textEN": "SHOPS",
+    "color": "#0f766e",
+    "height": 0.7,
+    "textColor": "#ffffff",
+    "pos": [
+     -0.5,
+     0.16,
+     -0.1
+    ]
+   }
+  ]
+ },
+ {
+  "id": "l3-retail-park-long-a",
+  "level": 3,
+  "kind": "building",
+  "nameSK": "Dlhý obchodný park",
+  "nameEN": "Long Retail Park",
+  "nameCS": "Dlouhý obchodní park",
+  "footprint": [
+   2,
+   4
+  ],
+  "parts": [
+   {
+    "box": [
+     0.86,
+     0.12,
+     3.9
+    ],
+    "color": "#9c6b45",
+    "pos": [
+     -0.58,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     0.82,
+     0.46,
+     3.86
+    ],
+    "color": "#d9a679",
+    "pos": [
+     -0.58,
+     0.12,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     0.9,
+     0.06,
+     3.96
+    ],
+    "color": "#4a4a5e",
+    "pos": [
+     -0.58,
+     0.58,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     0.01,
+     0.2,
+     3.1
+    ],
+    "color": "#9fc3e8",
+    "pos": [
+     -0.168,
+     0.2,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     0.1,
+     0.04,
+     3.2
+    ],
+    "color": "#4a4a5e",
+    "pos": [
+     -0.12,
+     0.42,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     0.5,
+     0.1,
+     0.34
+    ],
+    "color": "#3c3c4e",
+    "pos": [
+     -0.58,
+     0.64,
+     -1.54
+    ]
+   },
+   {
+    "box": [
+     0.42,
+     0.02,
+     0.26
+    ],
+    "color": "#bfe0f7",
+    "pos": [
+     -0.58,
+     0.74,
+     -1.54
+    ]
+   },
+   {
+    "box": [
+     0.5,
+     0.1,
+     0.34
+    ],
+    "color": "#3c3c4e",
+    "pos": [
+     -0.58,
+     0.64,
+     -1.1
+    ]
+   },
+   {
+    "box": [
+     0.42,
+     0.02,
+     0.26
+    ],
+    "color": "#bfe0f7",
+    "pos": [
+     -0.58,
+     0.74,
+     -1.1
+    ]
+   },
+   {
+    "box": [
+     0.5,
+     0.1,
+     0.34
+    ],
+    "color": "#3c3c4e",
+    "pos": [
+     -0.58,
+     0.64,
+     -0.66
+    ]
+   },
+   {
+    "box": [
+     0.42,
+     0.02,
+     0.26
+    ],
+    "color": "#bfe0f7",
+    "pos": [
+     -0.58,
+     0.74,
+     -0.66
+    ]
+   },
+   {
+    "box": [
+     0.5,
+     0.1,
+     0.34
+    ],
+    "color": "#3c3c4e",
+    "pos": [
+     -0.58,
+     0.64,
+     -0.21999999999999997
+    ]
+   },
+   {
+    "box": [
+     0.42,
+     0.02,
+     0.26
+    ],
+    "color": "#bfe0f7",
+    "pos": [
+     -0.58,
+     0.74,
+     -0.21999999999999997
+    ]
+   },
+   {
+    "box": [
+     0.5,
+     0.1,
+     0.34
+    ],
+    "color": "#3c3c4e",
+    "pos": [
+     -0.58,
+     0.64,
+     0.21999999999999997
+    ]
+   },
+   {
+    "box": [
+     0.42,
+     0.02,
+     0.26
+    ],
+    "color": "#bfe0f7",
+    "pos": [
+     -0.58,
+     0.74,
+     0.21999999999999997
+    ]
+   },
+   {
+    "box": [
+     0.5,
+     0.1,
+     0.34
+    ],
+    "color": "#3c3c4e",
+    "pos": [
+     -0.58,
+     0.64,
+     0.6600000000000001
+    ]
+   },
+   {
+    "box": [
+     0.42,
+     0.02,
+     0.26
+    ],
+    "color": "#bfe0f7",
+    "pos": [
+     -0.58,
+     0.74,
+     0.6600000000000001
+    ]
+   },
+   {
+    "box": [
+     0.5,
+     0.1,
+     0.34
+    ],
+    "color": "#3c3c4e",
+    "pos": [
+     -0.58,
+     0.64,
+     1.1
+    ]
+   },
+   {
+    "box": [
+     0.42,
+     0.02,
+     0.26
+    ],
+    "color": "#bfe0f7",
+    "pos": [
+     -0.58,
+     0.74,
+     1.1
+    ]
+   },
+   {
+    "box": [
+     0.5,
+     0.1,
+     0.34
+    ],
+    "color": "#3c3c4e",
+    "pos": [
+     -0.58,
+     0.64,
+     1.54
+    ]
+   },
+   {
+    "box": [
+     0.42,
+     0.02,
+     0.26
+    ],
+    "color": "#bfe0f7",
+    "pos": [
+     -0.58,
+     0.74,
+     1.54
+    ]
+   },
+   {
+    "box": [
+     0.012,
+     0.26,
+     0.16
+    ],
+    "color": "#5d86b8",
+    "pos": [
+     -0.163,
+     0.12,
+     -1.375
+    ]
+   },
+   {
+    "box": [
+     0.012,
+     0.26,
+     0.16
+    ],
+    "color": "#5d86b8",
+    "pos": [
+     -0.163,
+     0.12,
+     -0.825
+    ]
+   },
+   {
+    "box": [
+     0.012,
+     0.26,
+     0.16
+    ],
+    "color": "#5d86b8",
+    "pos": [
+     -0.163,
+     0.12,
+     -0.275
+    ]
+   },
+   {
+    "box": [
+     0.012,
+     0.26,
+     0.16
+    ],
+    "color": "#5d86b8",
+    "pos": [
+     -0.163,
+     0.12,
+     0.275
+    ]
+   },
+   {
+    "box": [
+     0.012,
+     0.26,
+     0.16
+    ],
+    "color": "#5d86b8",
+    "pos": [
+     -0.163,
+     0.12,
+     0.825
+    ]
+   },
+   {
+    "box": [
+     0.012,
+     0.26,
+     0.16
+    ],
+    "color": "#5d86b8",
+    "pos": [
+     -0.163,
+     0.12,
+     1.375
+    ]
+   },
+   {
+    "box": [
+     0.84,
+     0.02,
+     3.96
+    ],
+    "color": "#5b5e70",
+    "pos": [
+     0.5,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.012,
+     0.02
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     0.62,
+     0.03,
+     -1.6
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.012,
+     0.02
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     0.62,
+     0.03,
+     -1.2
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.012,
+     0.02
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     0.62,
+     0.03,
+     -0.8
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.012,
+     0.02
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     0.62,
+     0.03,
+     -0.4
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.012,
+     0.02
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     0.62,
+     0.03,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.012,
+     0.02
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     0.62,
+     0.03,
+     0.4
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.012,
+     0.02
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     0.62,
+     0.03,
+     0.8
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.012,
+     0.02
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     0.62,
+     0.03,
+     1.2
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.012,
+     0.02
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     0.62,
+     0.03,
+     1.6
+    ]
+   },
+   {
+    "src": "Racing Kit/Models/OBJ format/lightPostModern",
+    "pos": [
+     0.1,
+     0.0,
+     -1.85
+    ],
+    "rot": 0,
+    "scale": 0.8
+   },
+   {
+    "src": "Racing Kit/Models/OBJ format/lightPostModern",
+    "pos": [
+     0.1,
+     0.0,
+     0.0
+    ],
+    "rot": 0,
+    "scale": 0.8
+   },
+   {
+    "src": "Racing Kit/Models/OBJ format/lightPostModern",
+    "pos": [
+     0.1,
+     0.0,
+     1.85
+    ],
+    "rot": 0,
+    "scale": 0.8
+   },
+   {
+    "src": "Car Kit/Models/OBJ format/sedan",
+    "pos": [
+     0.62,
+     0.0,
+     -1.4
+    ],
+    "rot": 270,
+    "scale": 0.15
+   },
+   {
+    "src": "Car Kit/Models/OBJ format/hatchback-sports",
+    "pos": [
+     0.62,
+     0.0,
+     -1.0
+    ],
+    "rot": 270,
+    "scale": 0.15
+   },
+   {
+    "src": "Car Kit/Models/OBJ format/van",
+    "pos": [
+     0.62,
+     0.0,
+     -0.2
+    ],
+    "rot": 270,
+    "scale": 0.15
+   },
+   {
+    "src": "Car Kit/Models/OBJ format/sedan-sports",
+    "pos": [
+     0.62,
+     0.0,
+     0.2
+    ],
+    "rot": 270,
+    "scale": 0.15
+   },
+   {
+    "src": "Car Kit/Models/OBJ format/suv-luxury",
+    "pos": [
+     0.62,
+     0.0,
+     1.0
+    ],
+    "rot": 270,
+    "scale": 0.15
+   },
+   {
+    "src": "Mini Market/Models/OBJ format/shopping-cart",
+    "pos": [
+     0.7,
+     0.0,
+     0.6
+    ],
+    "rot": 90,
+    "scale": 0.6
+   },
+   {
+    "src": "City Kit - Suburban/Models/OBJ format/tree-small",
+    "pos": [
+     0.9,
+     0.0,
+     -1.85
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Suburban/Models/OBJ format/tree-small",
+    "pos": [
+     0.9,
+     0.0,
+     1.85
+    ],
+    "rot": 0,
+    "scale": 1.0
+   }
+  ],
+  "signs": [
+   {
+    "text": "OBCHODY",
+    "textEN": "SHOPS",
+    "color": "#0f766e",
+    "height": 0.7,
+    "textColor": "#ffffff",
+    "pos": [
+     -0.1,
+     0.16,
+     -1.0
+    ],
+    "rot": 90
+   }
+  ]
+ },
+ {
+  "id": "l3-retail-park-long-b",
+  "level": 3,
+  "kind": "building",
+  "nameSK": "Dlhý obchodný park",
+  "nameEN": "Long Retail Park",
+  "nameCS": "Dlouhý obchodní park",
+  "footprint": [
+   2,
+   4
+  ],
+  "parts": [
+   {
+    "box": [
+     0.86,
+     0.12,
+     3.9
+    ],
+    "color": "#6f8396",
+    "pos": [
+     -0.58,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     0.82,
+     0.46,
+     3.86
+    ],
+    "color": "#a9bccb",
+    "pos": [
+     -0.58,
+     0.12,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     0.9,
+     0.06,
+     3.96
+    ],
+    "color": "#4a4a5e",
+    "pos": [
+     -0.58,
+     0.58,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     0.01,
+     0.2,
+     3.1
+    ],
+    "color": "#9fc3e8",
+    "pos": [
+     -0.168,
+     0.2,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     0.1,
+     0.04,
+     3.2
+    ],
+    "color": "#4a4a5e",
+    "pos": [
+     -0.12,
+     0.42,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     0.5,
+     0.1,
+     0.34
+    ],
+    "color": "#3c3c4e",
+    "pos": [
+     -0.58,
+     0.64,
+     -1.54
+    ]
+   },
+   {
+    "box": [
+     0.42,
+     0.02,
+     0.26
+    ],
+    "color": "#bfe0f7",
+    "pos": [
+     -0.58,
+     0.74,
+     -1.54
+    ]
+   },
+   {
+    "box": [
+     0.5,
+     0.1,
+     0.34
+    ],
+    "color": "#3c3c4e",
+    "pos": [
+     -0.58,
+     0.64,
+     -1.1
+    ]
+   },
+   {
+    "box": [
+     0.42,
+     0.02,
+     0.26
+    ],
+    "color": "#bfe0f7",
+    "pos": [
+     -0.58,
+     0.74,
+     -1.1
+    ]
+   },
+   {
+    "box": [
+     0.5,
+     0.1,
+     0.34
+    ],
+    "color": "#3c3c4e",
+    "pos": [
+     -0.58,
+     0.64,
+     -0.66
+    ]
+   },
+   {
+    "box": [
+     0.42,
+     0.02,
+     0.26
+    ],
+    "color": "#bfe0f7",
+    "pos": [
+     -0.58,
+     0.74,
+     -0.66
+    ]
+   },
+   {
+    "box": [
+     0.5,
+     0.1,
+     0.34
+    ],
+    "color": "#3c3c4e",
+    "pos": [
+     -0.58,
+     0.64,
+     -0.21999999999999997
+    ]
+   },
+   {
+    "box": [
+     0.42,
+     0.02,
+     0.26
+    ],
+    "color": "#bfe0f7",
+    "pos": [
+     -0.58,
+     0.74,
+     -0.21999999999999997
+    ]
+   },
+   {
+    "box": [
+     0.5,
+     0.1,
+     0.34
+    ],
+    "color": "#3c3c4e",
+    "pos": [
+     -0.58,
+     0.64,
+     0.21999999999999997
+    ]
+   },
+   {
+    "box": [
+     0.42,
+     0.02,
+     0.26
+    ],
+    "color": "#bfe0f7",
+    "pos": [
+     -0.58,
+     0.74,
+     0.21999999999999997
+    ]
+   },
+   {
+    "box": [
+     0.5,
+     0.1,
+     0.34
+    ],
+    "color": "#3c3c4e",
+    "pos": [
+     -0.58,
+     0.64,
+     0.6600000000000001
+    ]
+   },
+   {
+    "box": [
+     0.42,
+     0.02,
+     0.26
+    ],
+    "color": "#bfe0f7",
+    "pos": [
+     -0.58,
+     0.74,
+     0.6600000000000001
+    ]
+   },
+   {
+    "box": [
+     0.5,
+     0.1,
+     0.34
+    ],
+    "color": "#3c3c4e",
+    "pos": [
+     -0.58,
+     0.64,
+     1.1
+    ]
+   },
+   {
+    "box": [
+     0.42,
+     0.02,
+     0.26
+    ],
+    "color": "#bfe0f7",
+    "pos": [
+     -0.58,
+     0.74,
+     1.1
+    ]
+   },
+   {
+    "box": [
+     0.5,
+     0.1,
+     0.34
+    ],
+    "color": "#3c3c4e",
+    "pos": [
+     -0.58,
+     0.64,
+     1.54
+    ]
+   },
+   {
+    "box": [
+     0.42,
+     0.02,
+     0.26
+    ],
+    "color": "#bfe0f7",
+    "pos": [
+     -0.58,
+     0.74,
+     1.54
+    ]
+   },
+   {
+    "box": [
+     0.012,
+     0.26,
+     0.16
+    ],
+    "color": "#5d86b8",
+    "pos": [
+     -0.163,
+     0.12,
+     -1.375
+    ]
+   },
+   {
+    "box": [
+     0.012,
+     0.26,
+     0.16
+    ],
+    "color": "#5d86b8",
+    "pos": [
+     -0.163,
+     0.12,
+     -0.825
+    ]
+   },
+   {
+    "box": [
+     0.012,
+     0.26,
+     0.16
+    ],
+    "color": "#5d86b8",
+    "pos": [
+     -0.163,
+     0.12,
+     -0.275
+    ]
+   },
+   {
+    "box": [
+     0.012,
+     0.26,
+     0.16
+    ],
+    "color": "#5d86b8",
+    "pos": [
+     -0.163,
+     0.12,
+     0.275
+    ]
+   },
+   {
+    "box": [
+     0.012,
+     0.26,
+     0.16
+    ],
+    "color": "#5d86b8",
+    "pos": [
+     -0.163,
+     0.12,
+     0.825
+    ]
+   },
+   {
+    "box": [
+     0.012,
+     0.26,
+     0.16
+    ],
+    "color": "#5d86b8",
+    "pos": [
+     -0.163,
+     0.12,
+     1.375
+    ]
+   },
+   {
+    "box": [
+     0.84,
+     0.02,
+     3.96
+    ],
+    "color": "#5b5e70",
+    "pos": [
+     0.5,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.012,
+     0.02
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     0.62,
+     0.03,
+     -1.6
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.012,
+     0.02
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     0.62,
+     0.03,
+     -1.2
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.012,
+     0.02
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     0.62,
+     0.03,
+     -0.8
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.012,
+     0.02
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     0.62,
+     0.03,
+     -0.4
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.012,
+     0.02
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     0.62,
+     0.03,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.012,
+     0.02
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     0.62,
+     0.03,
+     0.4
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.012,
+     0.02
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     0.62,
+     0.03,
+     0.8
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.012,
+     0.02
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     0.62,
+     0.03,
+     1.2
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.012,
+     0.02
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     0.62,
+     0.03,
+     1.6
+    ]
+   },
+   {
+    "src": "Racing Kit/Models/OBJ format/lightPostModern",
+    "pos": [
+     0.1,
+     0.0,
+     -1.85
+    ],
+    "rot": 0,
+    "scale": 0.8
+   },
+   {
+    "src": "Racing Kit/Models/OBJ format/lightPostModern",
+    "pos": [
+     0.1,
+     0.0,
+     0.0
+    ],
+    "rot": 0,
+    "scale": 0.8
+   },
+   {
+    "src": "Racing Kit/Models/OBJ format/lightPostModern",
+    "pos": [
+     0.1,
+     0.0,
+     1.85
+    ],
+    "rot": 0,
+    "scale": 0.8
+   },
+   {
+    "src": "Car Kit/Models/OBJ format/sedan",
+    "pos": [
+     0.62,
+     0.0,
+     -1.4
+    ],
+    "rot": 270,
+    "scale": 0.15
+   },
+   {
+    "src": "Car Kit/Models/OBJ format/hatchback-sports",
+    "pos": [
+     0.62,
+     0.0,
+     -1.0
+    ],
+    "rot": 270,
+    "scale": 0.15
+   },
+   {
+    "src": "Car Kit/Models/OBJ format/van",
+    "pos": [
+     0.62,
+     0.0,
+     -0.2
+    ],
+    "rot": 270,
+    "scale": 0.15
+   },
+   {
+    "src": "Car Kit/Models/OBJ format/sedan-sports",
+    "pos": [
+     0.62,
+     0.0,
+     0.2
+    ],
+    "rot": 270,
+    "scale": 0.15
+   },
+   {
+    "src": "Car Kit/Models/OBJ format/suv-luxury",
+    "pos": [
+     0.62,
+     0.0,
+     1.0
+    ],
+    "rot": 270,
+    "scale": 0.15
+   },
+   {
+    "src": "Mini Market/Models/OBJ format/shopping-cart",
+    "pos": [
+     0.7,
+     0.0,
+     0.6
+    ],
+    "rot": 90,
+    "scale": 0.6
+   },
+   {
+    "src": "City Kit - Suburban/Models/OBJ format/tree-small",
+    "pos": [
+     0.9,
+     0.0,
+     -1.85
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Suburban/Models/OBJ format/tree-small",
+    "pos": [
+     0.9,
+     0.0,
+     1.85
+    ],
+    "rot": 0,
+    "scale": 1.0
+   }
+  ],
+  "signs": [
+   {
+    "text": "OBCHODY",
+    "textEN": "SHOPS",
+    "color": "#0f766e",
+    "height": 0.7,
+    "textColor": "#ffffff",
+    "pos": [
+     -0.1,
+     0.16,
+     -1.0
+    ],
+    "rot": 90
+   }
+  ]
+ },
+ {
+  "id": "l3-shopping-hall",
+  "level": 3,
+  "kind": "building",
+  "nameSK": "Nákupná hala",
+  "nameEN": "Shopping Hall",
+  "nameCS": "Nákupní hala",
+  "footprint": [
+   2,
+   2
+  ],
+  "parts": [
+   {
+    "box": [
+     1.96,
+     0.03,
+     1.96
+    ],
+    "color": "#d8d5e3",
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "src": "City Kit - Industrial/Models/OBJ format/building-q",
+    "pos": [
+     0.201,
+     0.0,
+     -0.16
+    ],
+    "rot": 0,
+    "scale": 0.88,
+    "texture": "City Kit - Industrial/Models/Textures/variation-a.png"
+   },
+   {
+    "src": "City Kit - Commercial/Models/OBJ format/detail-parasol-a",
+    "pos": [
+     -0.6,
+     0.0,
+     0.83
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Commercial/Models/OBJ format/detail-parasol-b",
+    "pos": [
+     -0.1,
+     0.0,
+     0.83
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Suburban/Models/OBJ format/tree-large",
+    "pos": [
+     0.85,
+     0.0,
+     0.78
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Suburban/Models/OBJ format/planter",
+    "pos": [
+     0.62,
+     0.0,
+     0.9
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "Car Kit/Models/OBJ format/sedan",
+    "pos": [
+     0.45,
+     0.0,
+     0.35
+    ],
+    "rot": 180,
+    "scale": 0.15
+   },
+   {
+    "box": [
+     0.46,
+     0.34,
+     0.32
+    ],
+    "color": "#9fc3e8",
+    "pos": [
+     0.3,
+     0.03,
+     0.78
+    ]
+   },
+   {
+    "box": [
+     0.5,
+     0.05,
+     0.36
+    ],
+    "color": "#4a4a5e",
+    "pos": [
+     0.3,
+     0.37,
+     0.78
+    ]
+   },
+   {
+    "box": [
+     0.3,
+     0.24,
+     0.01
+    ],
+    "color": "#5d86b8",
+    "pos": [
+     0.3,
+     0.03,
+     0.945
+    ]
+   },
+   {
+    "box": [
+     0.01,
+     0.3,
+     0.2
+    ],
+    "color": "#7fa7d6",
+    "pos": [
+     0.535,
+     0.04,
+     0.78
+    ]
+   },
+   {
+    "src": "City Kit - Commercial/Models/OBJ format/detail-overhang-wide",
+    "pos": [
+     0.3,
+     0.0,
+     0.96
+    ],
+    "rot": 0,
+    "scale": 0.5
+   }
+  ],
+  "signs": [
+   {
+    "text": "NÁKUPY",
+    "textEN": "SHOPPING",
+    "color": "#c2410c",
+    "height": 0.7,
+    "textColor": "#ffffff"
+   }
+  ]
+ },
+ {
+  "id": "l3-shopping-centre",
+  "level": 3,
+  "kind": "building",
+  "nameSK": "Nákupné centrum",
+  "nameEN": "Shopping Centre",
+  "nameCS": "Nákupní centrum",
+  "footprint": [
+   4,
+   4
+  ],
+  "parts": [
+   {
+    "box": [
+     3.92,
+     0.03,
+     3.92
+    ],
+    "color": "#d8d5e3",
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     3.44,
+     0.2,
+     1.8399999999999999
+    ],
+    "color": "#8d89a6",
+    "pos": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   {
+    "box": [
+     3.4,
+     0.9,
+     1.7999999999999998
+    ],
+    "color": "#e9e6f2",
+    "pos": [
+     0.0,
+     0.2,
+     -1.0
+    ]
+   },
+   {
+    "box": [
+     3.46,
+     0.06,
+     1.8599999999999999
+    ],
+    "color": "#4a4a5e",
+    "pos": [
+     0.0,
+     1.1,
+     -1.0
+    ]
+   },
+   {
+    "box": [
+     3.0,
+     0.2,
+     0.01
+    ],
+    "color": "#7fa7d6",
+    "pos": [
+     0.0,
+     0.3,
+     -0.095
+    ]
+   },
+   {
+    "box": [
+     0.01,
+     0.2,
+     1.4
+    ],
+    "color": "#7fa7d6",
+    "pos": [
+     1.7049999999999998,
+     0.3,
+     -1.0
+    ]
+   },
+   {
+    "box": [
+     3.0,
+     0.2,
+     0.01
+    ],
+    "color": "#7fa7d6",
+    "pos": [
+     0.0,
+     0.75,
+     -0.095
+    ]
+   },
+   {
+    "box": [
+     0.01,
+     0.2,
+     1.4
+    ],
+    "color": "#7fa7d6",
+    "pos": [
+     1.7049999999999998,
+     0.75,
+     -1.0
+    ]
+   },
+   {
+    "box": [
+     1.1,
+     1.8,
+     0.9
+    ],
+    "color": "#9fc3e8",
+    "pos": [
+     0.0,
+     0.0,
+     -0.2
+    ]
+   },
+   {
+    "box": [
+     1.1400000000000001,
+     0.06,
+     0.9400000000000001
+    ],
+    "color": "#4a4a5e",
+    "pos": [
+     0.0,
+     1.8,
+     -0.2
+    ]
+   },
+   {
+    "box": [
+     0.66,
+     0.5,
+     0.01
+    ],
+    "color": "#5d86b8",
+    "pos": [
+     0.0,
+     0.22,
+     0.256
+    ]
+   },
+   {
+    "src": "City Kit - Commercial/Models/OBJ format/detail-overhang-wide",
+    "pos": [
+     0.0,
+     0.0,
+     0.1
+    ],
+    "rot": 0,
+    "scale": 1.5
+   },
+   {
+    "src": "City Kit - Commercial/Models/OBJ format/detail-overhang-wide",
+    "pos": [
+     -1.25,
+     0.0,
+     0.05
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "box": [
+     0.5,
+     0.45,
+     0.02
+    ],
+    "color": "#5d86b8",
+    "pos": [
+     -1.25,
+     0.2,
+     -0.09
+    ]
+   },
+   {
+    "src": "City Kit - Commercial/Models/OBJ format/detail-overhang-wide",
+    "pos": [
+     1.2,
+     0.0,
+     0.05
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "box": [
+     0.5,
+     0.45,
+     0.02
+    ],
+    "color": "#5d86b8",
+    "pos": [
+     1.2,
+     0.2,
+     -0.09
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.16,
+     0.26
+    ],
+    "color": "#9a9aa8",
+    "pos": [
+     -1.2,
+     1.16,
+     -1.5
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.16,
+     0.26
+    ],
+    "color": "#9a9aa8",
+    "pos": [
+     -0.6,
+     1.16,
+     -1.0
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.16,
+     0.26
+    ],
+    "color": "#9a9aa8",
+    "pos": [
+     0.9,
+     1.16,
+     -1.4
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.16,
+     0.26
+    ],
+    "color": "#9a9aa8",
+    "pos": [
+     1.3,
+     1.16,
+     -0.8
+    ]
+   },
+   {
+    "box": [
+     0.34,
+     0.16,
+     0.26
+    ],
+    "color": "#9a9aa8",
+    "pos": [
+     -1.3,
+     1.16,
+     -0.7
+    ]
+   },
+   {
+    "box": [
+     0.18,
+     0.1,
+     0.18
+    ],
+    "color": "#b8b8c4",
+    "pos": [
+     -1.15,
+     1.3199999999999998,
+     -1.53
+    ]
+   },
+   {
+    "box": [
+     0.18,
+     0.1,
+     0.18
+    ],
+    "color": "#b8b8c4",
+    "pos": [
+     0.9500000000000001,
+     1.3199999999999998,
+     -1.43
+    ]
+   },
+   {
+    "box": [
+     0.18,
+     0.1,
+     0.18
+    ],
+    "color": "#b8b8c4",
+    "pos": [
+     -1.25,
+     1.3199999999999998,
+     -0.73
+    ]
+   },
+   {
+    "src": "City Kit - Commercial/Models/OBJ format/detail-parasol-a",
+    "pos": [
+     -0.9,
+     0.0,
+     0.75
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Commercial/Models/OBJ format/detail-parasol-b",
+    "pos": [
+     0.9,
+     0.0,
+     0.75
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Suburban/Models/OBJ format/planter",
+    "pos": [
+     -1.5,
+     0.0,
+     0.75
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Suburban/Models/OBJ format/planter",
+    "pos": [
+     1.5,
+     0.0,
+     0.75
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Suburban/Models/OBJ format/tree-large",
+    "pos": [
+     -1.85,
+     0.0,
+     0.5
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Suburban/Models/OBJ format/tree-large",
+    "pos": [
+     1.85,
+     0.0,
+     0.5
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "Mini Market/Models/OBJ format/shopping-cart",
+    "pos": [
+     0.35,
+     0.0,
+     0.8
+    ],
+    "rot": 20,
+    "scale": 0.6
+   },
+   {
+    "src": "Mini Market/Models/OBJ format/shopping-cart",
+    "pos": [
+     -0.3,
+     0.0,
+     0.85
+    ],
+    "rot": -15,
+    "scale": 0.6
+   },
+   {
+    "box": [
+     3.9,
+     0.02,
+     1.0
+    ],
+    "color": "#5b5e70",
+    "pos": [
+     0.0,
+     0.03,
+     1.45
+    ]
+   },
+   {
+    "box": [
+     0.02,
+     0.012,
+     0.6
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     -1.8,
+     0.05,
+     1.45
+    ]
+   },
+   {
+    "box": [
+     0.02,
+     0.012,
+     0.6
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     -1.4,
+     0.05,
+     1.45
+    ]
+   },
+   {
+    "box": [
+     0.02,
+     0.012,
+     0.6
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     -1.0,
+     0.05,
+     1.45
+    ]
+   },
+   {
+    "box": [
+     0.02,
+     0.012,
+     0.6
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     -0.6,
+     0.05,
+     1.45
+    ]
+   },
+   {
+    "box": [
+     0.02,
+     0.012,
+     0.6
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     -0.2,
+     0.05,
+     1.45
+    ]
+   },
+   {
+    "box": [
+     0.02,
+     0.012,
+     0.6
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     0.2,
+     0.05,
+     1.45
+    ]
+   },
+   {
+    "box": [
+     0.02,
+     0.012,
+     0.6
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     0.6,
+     0.05,
+     1.45
+    ]
+   },
+   {
+    "box": [
+     0.02,
+     0.012,
+     0.6
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     1.0,
+     0.05,
+     1.45
+    ]
+   },
+   {
+    "box": [
+     0.02,
+     0.012,
+     0.6
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     1.4,
+     0.05,
+     1.45
+    ]
+   },
+   {
+    "box": [
+     0.02,
+     0.012,
+     0.6
+    ],
+    "color": "#f5f5f5",
+    "pos": [
+     1.8,
+     0.05,
+     1.45
+    ]
+   },
+   {
+    "src": "Car Kit/Models/OBJ format/sedan",
+    "pos": [
+     -1.6,
+     0.0,
+     1.45
+    ],
+    "rot": 180,
+    "scale": 0.15
+   },
+   {
+    "src": "Car Kit/Models/OBJ format/hatchback-sports",
+    "pos": [
+     -1.2,
+     0.0,
+     1.45
+    ],
+    "rot": 180,
+    "scale": 0.15
+   },
+   {
+    "src": "Car Kit/Models/OBJ format/van",
+    "pos": [
+     -0.4,
+     0.0,
+     1.45
+    ],
+    "rot": 180,
+    "scale": 0.15
+   },
+   {
+    "src": "Car Kit/Models/OBJ format/taxi",
+    "pos": [
+     0.0,
+     0.0,
+     1.45
+    ],
+    "rot": 180,
+    "scale": 0.15
+   },
+   {
+    "src": "Car Kit/Models/OBJ format/sedan-sports",
+    "pos": [
+     0.4,
+     0.0,
+     1.45
+    ],
+    "rot": 180,
+    "scale": 0.15
+   },
+   {
+    "src": "Car Kit/Models/OBJ format/delivery",
+    "pos": [
+     1.2,
+     0.0,
+     1.45
+    ],
+    "rot": 180,
+    "scale": 0.15
+   },
+   {
+    "src": "Car Kit/Models/OBJ format/sedan",
+    "pos": [
+     1.6,
+     0.0,
+     1.45
+    ],
+    "rot": 180,
+    "scale": 0.15
+   },
+   {
+    "src": "Racing Kit/Models/OBJ format/lightPostModern",
+    "pos": [
+     -1.9,
+     0.0,
+     0.95
+    ],
+    "rot": 0,
+    "scale": 0.9
+   },
+   {
+    "src": "Racing Kit/Models/OBJ format/lightPostModern",
+    "pos": [
+     1.9,
+     0.0,
+     0.95
+    ],
+    "rot": 0,
+    "scale": 0.9
+   },
+   {
+    "src": "Racing Kit/Models/OBJ format/lightPostModern",
+    "pos": [
+     -0.6,
+     0.0,
+     0.95
+    ],
+    "rot": 0,
+    "scale": 0.9
+   },
+   {
+    "src": "Racing Kit/Models/OBJ format/lightPostModern",
+    "pos": [
+     0.6,
+     0.0,
+     0.95
+    ],
+    "rot": 0,
+    "scale": 0.9
+   }
+  ],
+  "signs": [
+   {
+    "text": "NÁKUPY",
+    "textEN": "SHOPPING",
+    "color": "#c2410c",
+    "height": 0.95,
+    "textColor": "#ffffff",
+    "pos": [
+     -1.3,
+     0.6,
+     -0.07
+    ]
+   }
+  ]
+ },
+ {
+  "id": "o-site-4",
+  "level": 0,
+  "kind": "overlay",
+  "nameSK": "Stavenisko",
+  "nameEN": "Building site",
+  "nameCS": "Staveniště",
+  "footprint": [
+   4,
+   4
+  ],
+  "parts": [
+   {
+    "box": [
+     3.92,
+     0.03,
+     3.92
+    ],
+    "color": "#b98a5e",
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-cone",
+    "pos": [
+     -1.8,
+     0.0,
+     1.84
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-cone",
+    "pos": [
+     1.8,
+     0.0,
+     1.84
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-cone",
+    "pos": [
+     1.8,
+     0.0,
+     -1.84
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-cone",
+    "pos": [
+     -1.8,
+     0.0,
+     -1.84
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-barrier",
+    "pos": [
+     -1.5,
+     0.0,
+     1.84
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-barrier",
+    "pos": [
+     -0.5,
+     0.0,
+     1.84
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-barrier",
+    "pos": [
+     0.5,
+     0.0,
+     1.84
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-barrier",
+    "pos": [
+     1.5,
+     0.0,
+     1.84
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-barrier",
+    "pos": [
+     1.8,
+     0.0,
+     -1.5
+    ],
+    "rot": 90,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-barrier",
+    "pos": [
+     1.8,
+     0.0,
+     -0.5
+    ],
+    "rot": 90,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-barrier",
+    "pos": [
+     1.8,
+     0.0,
+     0.5
+    ],
+    "rot": 90,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-barrier",
+    "pos": [
+     1.8,
+     0.0,
+     1.5
+    ],
+    "rot": 90,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-light",
+    "pos": [
+     1.8,
+     0.0,
+     -1.74
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-light",
+    "pos": [
+     -1.8,
+     0.0,
+     -1.74
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-light",
+    "pos": [
+     0,
+     0.0,
+     -1.74
+    ],
+    "rot": 0,
+    "scale": 1.0
+   }
+  ]
+ },
+ {
+  "id": "o-scaffold-4",
+  "level": 0,
+  "kind": "overlay",
+  "nameSK": "Lešenie",
+  "nameEN": "Scaffolding",
+  "nameCS": "Lešení",
+  "footprint": [
+   4,
+   4
+  ],
+  "parts": [
+   {
+    "box": [
+     0.035,
+     2.4,
+     0.035
+    ],
+    "color": "#c8914f",
+    "pos": [
+     -1.88,
+     0.0,
+     -1.88
+    ]
+   },
+   {
+    "box": [
+     0.035,
+     2.4,
+     0.035
+    ],
+    "color": "#c8914f",
+    "pos": [
+     -1.88,
+     0.0,
+     1.88
+    ]
+   },
+   {
+    "box": [
+     0.035,
+     2.4,
+     0.035
+    ],
+    "color": "#c8914f",
+    "pos": [
+     1.88,
+     0.0,
+     -1.88
+    ]
+   },
+   {
+    "box": [
+     0.035,
+     2.4,
+     0.035
+    ],
+    "color": "#c8914f",
+    "pos": [
+     1.88,
+     0.0,
+     1.88
+    ]
+   },
+   {
+    "box": [
+     3.76,
+     0.03,
+     0.04
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     0.0,
+     0.3,
+     1.88
+    ]
+   },
+   {
+    "box": [
+     0.04,
+     0.03,
+     3.76
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     1.88,
+     0.3,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     3.76,
+     0.03,
+     0.04
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     0.0,
+     0.3,
+     -1.88
+    ]
+   },
+   {
+    "box": [
+     0.04,
+     0.03,
+     3.76
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     -1.88,
+     0.3,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     3.76,
+     0.03,
+     0.04
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     0.0,
+     0.62,
+     1.88
+    ]
+   },
+   {
+    "box": [
+     0.04,
+     0.03,
+     3.76
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     1.88,
+     0.62,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     3.76,
+     0.03,
+     0.04
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     0.0,
+     0.62,
+     -1.88
+    ]
+   },
+   {
+    "box": [
+     0.04,
+     0.03,
+     3.76
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     -1.88,
+     0.62,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     3.76,
+     0.03,
+     0.04
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     0.0,
+     0.94,
+     1.88
+    ]
+   },
+   {
+    "box": [
+     0.04,
+     0.03,
+     3.76
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     1.88,
+     0.94,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     3.76,
+     0.03,
+     0.04
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     0.0,
+     0.94,
+     -1.88
+    ]
+   },
+   {
+    "box": [
+     0.04,
+     0.03,
+     3.76
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     -1.88,
+     0.94,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     3.76,
+     0.03,
+     0.04
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     0.0,
+     1.26,
+     1.88
+    ]
+   },
+   {
+    "box": [
+     0.04,
+     0.03,
+     3.76
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     1.88,
+     1.26,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     3.76,
+     0.03,
+     0.04
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     0.0,
+     1.26,
+     -1.88
+    ]
+   },
+   {
+    "box": [
+     0.04,
+     0.03,
+     3.76
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     -1.88,
+     1.26,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     3.76,
+     0.03,
+     0.04
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     0.0,
+     1.58,
+     1.88
+    ]
+   },
+   {
+    "box": [
+     0.04,
+     0.03,
+     3.76
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     1.88,
+     1.58,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     3.76,
+     0.03,
+     0.04
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     0.0,
+     1.58,
+     -1.88
+    ]
+   },
+   {
+    "box": [
+     0.04,
+     0.03,
+     3.76
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     -1.88,
+     1.58,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     3.76,
+     0.03,
+     0.04
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     0.0,
+     1.9000000000000001,
+     1.88
+    ]
+   },
+   {
+    "box": [
+     0.04,
+     0.03,
+     3.76
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     1.88,
+     1.9000000000000001,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     3.76,
+     0.03,
+     0.04
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     0.0,
+     1.9000000000000001,
+     -1.88
+    ]
+   },
+   {
+    "box": [
+     0.04,
+     0.03,
+     3.76
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     -1.88,
+     1.9000000000000001,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     3.76,
+     0.03,
+     0.04
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     0.0,
+     2.22,
+     1.88
+    ]
+   },
+   {
+    "box": [
+     0.04,
+     0.03,
+     3.76
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     1.88,
+     2.22,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     3.76,
+     0.03,
+     0.04
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     0.0,
+     2.22,
+     -1.88
+    ]
+   },
+   {
+    "box": [
+     0.04,
+     0.03,
+     3.76
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     -1.88,
+     2.22,
+     0.0
+    ]
+   }
+  ],
+  "shadow": false
+ },
+ {
+  "id": "o-ruin-4",
+  "level": 0,
+  "kind": "overlay",
+  "nameSK": "Ruina",
+  "nameEN": "Ruins",
+  "nameCS": "Ruina",
+  "footprint": [
+   4,
+   4
+  ],
+  "parts": [
+   {
+    "box": [
+     3.92,
+     0.03,
+     3.92
+    ],
+    "color": "#a99a86",
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     2.8,
+     0.22,
+     0.08
+    ],
+    "color": "#b7b3c4",
+    "pos": [
+     -0.2,
+     0.0,
+     -1.4
+    ]
+   },
+   {
+    "box": [
+     0.08,
+     0.34,
+     2.2
+    ],
+    "color": "#a9a5b8",
+    "pos": [
+     -1.4,
+     0.0,
+     -0.4
+    ]
+   },
+   {
+    "box": [
+     0.18,
+     0.1,
+     0.14
+    ],
+    "color": "#9d98ab",
+    "pos": [
+     0.4,
+     0.0,
+     0.4
+    ]
+   },
+   {
+    "box": [
+     0.12,
+     0.07,
+     0.1
+    ],
+    "color": "#b7b3c4",
+    "pos": [
+     1.0,
+     0.0,
+     -0.2
+    ]
+   },
+   {
+    "box": [
+     0.14,
+     0.12,
+     0.1
+    ],
+    "color": "#a9a5b8",
+    "pos": [
+     -0.8,
+     0.0,
+     1.2
+    ]
+   },
+   {
+    "box": [
+     0.1,
+     0.08,
+     0.16
+    ],
+    "color": "#9d98ab",
+    "pos": [
+     1.2,
+     0.0,
+     -1.2
+    ]
+   },
+   {
+    "src": "Nature Kit/Models/OBJ format/rock_smallA",
+    "pos": [
+     0.8,
+     0.0,
+     1.0
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "Nature Kit/Models/OBJ format/rock_smallC",
+    "pos": [
+     -0.8,
+     0.0,
+     0.8
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "Nature Kit/Models/OBJ format/rock_smallA",
+    "pos": [
+     1.4,
+     0.0,
+     -0.6
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-barrier",
+    "pos": [
+     1.2,
+     0.0,
+     1.68
+    ],
+    "rot": 0,
+    "scale": 1.0
+   }
+  ]
+ },
+ {
+  "id": "o-ruin-flowers-4",
+  "level": 0,
+  "kind": "overlay",
+  "nameSK": "Zarastená ruina",
+  "nameEN": "Overgrown ruins",
+  "nameCS": "Zarostlá ruina",
+  "footprint": [
+   4,
+   4
+  ],
+  "parts": [
+   {
+    "box": [
+     3.92,
+     0.03,
+     3.92
+    ],
+    "color": "#a99a86",
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     2.8,
+     0.22,
+     0.08
+    ],
+    "color": "#b7b3c4",
+    "pos": [
+     -0.2,
+     0.0,
+     -1.4
+    ]
+   },
+   {
+    "box": [
+     0.08,
+     0.34,
+     2.2
+    ],
+    "color": "#a9a5b8",
+    "pos": [
+     -1.4,
+     0.0,
+     -0.4
+    ]
+   },
+   {
+    "box": [
+     0.18,
+     0.1,
+     0.14
+    ],
+    "color": "#9d98ab",
+    "pos": [
+     0.4,
+     0.0,
+     0.4
+    ]
+   },
+   {
+    "box": [
+     0.12,
+     0.07,
+     0.1
+    ],
+    "color": "#b7b3c4",
+    "pos": [
+     1.0,
+     0.0,
+     -0.2
+    ]
+   },
+   {
+    "box": [
+     0.14,
+     0.12,
+     0.1
+    ],
+    "color": "#a9a5b8",
+    "pos": [
+     -0.8,
+     0.0,
+     1.2
+    ]
+   },
+   {
+    "box": [
+     0.1,
+     0.08,
+     0.16
+    ],
+    "color": "#9d98ab",
+    "pos": [
+     1.2,
+     0.0,
+     -1.2
+    ]
+   },
+   {
+    "src": "Nature Kit/Models/OBJ format/rock_smallA",
+    "pos": [
+     0.8,
+     0.0,
+     1.0
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "Nature Kit/Models/OBJ format/rock_smallC",
+    "pos": [
+     -0.8,
+     0.0,
+     0.8
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "Nature Kit/Models/OBJ format/rock_smallA",
+    "pos": [
+     1.4,
+     0.0,
+     -0.6
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-barrier",
+    "pos": [
+     1.2,
+     0.0,
+     1.68
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "Nature Kit/Models/OBJ format/flower_redA",
+    "pos": [
+     -0.4,
+     0.0,
+     1.2
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "Nature Kit/Models/OBJ format/flower_yellowA",
+    "pos": [
+     1.2,
+     0.0,
+     0.0
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "Nature Kit/Models/OBJ format/flower_purpleA",
+    "pos": [
+     -1.2,
+     0.0,
+     1.4
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "Nature Kit/Models/OBJ format/plant_bushLarge",
+    "pos": [
+     0.05,
+     0.0,
+     -0.8
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "Nature Kit/Models/OBJ format/grass_large",
+    "pos": [
+     -1.4,
+     0.0,
+     -1.2
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "Nature Kit/Models/OBJ format/flower_redB",
+    "pos": [
+     0.8,
+     0.0,
+     -1.4
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "Nature Kit/Models/OBJ format/flower_yellowB",
+    "pos": [
+     -1.2,
+     0.0,
+     -0.2
+    ],
+    "rot": 0,
+    "scale": 1.0
+   }
+  ]
+ },
+ {
+  "id": "o-site-2x4",
+  "level": 0,
+  "kind": "overlay",
+  "nameSK": "Stavenisko",
+  "nameEN": "Building site",
+  "nameCS": "Staveniště",
+  "footprint": [
+   2,
+   4
+  ],
+  "parts": [
+   {
+    "box": [
+     1.96,
+     0.03,
+     3.92
+    ],
+    "color": "#b98a5e",
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-cone",
+    "pos": [
+     -0.9,
+     0.0,
+     1.84
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-cone",
+    "pos": [
+     0.9,
+     0.0,
+     1.84
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-cone",
+    "pos": [
+     0.9,
+     0.0,
+     -1.84
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-cone",
+    "pos": [
+     -0.9,
+     0.0,
+     -1.84
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-barrier",
+    "pos": [
+     -0.5,
+     0.0,
+     1.84
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-barrier",
+    "pos": [
+     0.5,
+     0.0,
+     1.84
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-barrier",
+    "pos": [
+     0.9,
+     0.0,
+     -1.5
+    ],
+    "rot": 90,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-barrier",
+    "pos": [
+     0.9,
+     0.0,
+     -0.5
+    ],
+    "rot": 90,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-barrier",
+    "pos": [
+     0.9,
+     0.0,
+     0.5
+    ],
+    "rot": 90,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-barrier",
+    "pos": [
+     0.9,
+     0.0,
+     1.5
+    ],
+    "rot": 90,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-light",
+    "pos": [
+     0.9,
+     0.0,
+     -1.74
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-light",
+    "pos": [
+     -0.9,
+     0.0,
+     -1.74
+    ],
+    "rot": 0,
+    "scale": 1.0
+   }
+  ]
+ },
+ {
+  "id": "o-scaffold-2x4",
+  "level": 0,
+  "kind": "overlay",
+  "nameSK": "Lešenie",
+  "nameEN": "Scaffolding",
+  "nameCS": "Lešení",
+  "footprint": [
+   2,
+   4
+  ],
+  "parts": [
+   {
+    "box": [
+     0.035,
+     1.4,
+     0.035
+    ],
+    "color": "#c8914f",
+    "pos": [
+     -0.94,
+     0.0,
+     -1.88
+    ]
+   },
+   {
+    "box": [
+     0.035,
+     1.4,
+     0.035
+    ],
+    "color": "#c8914f",
+    "pos": [
+     -0.94,
+     0.0,
+     1.88
+    ]
+   },
+   {
+    "box": [
+     0.035,
+     1.4,
+     0.035
+    ],
+    "color": "#c8914f",
+    "pos": [
+     0.94,
+     0.0,
+     -1.88
+    ]
+   },
+   {
+    "box": [
+     0.035,
+     1.4,
+     0.035
+    ],
+    "color": "#c8914f",
+    "pos": [
+     0.94,
+     0.0,
+     1.88
+    ]
+   },
+   {
+    "box": [
+     1.88,
+     0.03,
+     0.04
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     0.0,
+     0.3,
+     1.88
+    ]
+   },
+   {
+    "box": [
+     0.04,
+     0.03,
+     3.76
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     0.94,
+     0.3,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     1.88,
+     0.03,
+     0.04
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     0.0,
+     0.3,
+     -1.88
+    ]
+   },
+   {
+    "box": [
+     0.04,
+     0.03,
+     3.76
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     -0.94,
+     0.3,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     1.88,
+     0.03,
+     0.04
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     0.0,
+     0.62,
+     1.88
+    ]
+   },
+   {
+    "box": [
+     0.04,
+     0.03,
+     3.76
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     0.94,
+     0.62,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     1.88,
+     0.03,
+     0.04
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     0.0,
+     0.62,
+     -1.88
+    ]
+   },
+   {
+    "box": [
+     0.04,
+     0.03,
+     3.76
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     -0.94,
+     0.62,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     1.88,
+     0.03,
+     0.04
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     0.0,
+     0.94,
+     1.88
+    ]
+   },
+   {
+    "box": [
+     0.04,
+     0.03,
+     3.76
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     0.94,
+     0.94,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     1.88,
+     0.03,
+     0.04
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     0.0,
+     0.94,
+     -1.88
+    ]
+   },
+   {
+    "box": [
+     0.04,
+     0.03,
+     3.76
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     -0.94,
+     0.94,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     1.88,
+     0.03,
+     0.04
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     0.0,
+     1.26,
+     1.88
+    ]
+   },
+   {
+    "box": [
+     0.04,
+     0.03,
+     3.76
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     0.94,
+     1.26,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     1.88,
+     0.03,
+     0.04
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     0.0,
+     1.26,
+     -1.88
+    ]
+   },
+   {
+    "box": [
+     0.04,
+     0.03,
+     3.76
+    ],
+    "color": "#d9a15e",
+    "pos": [
+     -0.94,
+     1.26,
+     0.0
+    ]
+   }
+  ],
+  "shadow": false
+ },
+ {
+  "id": "o-ruin-2x4",
+  "level": 0,
+  "kind": "overlay",
+  "nameSK": "Ruina",
+  "nameEN": "Ruins",
+  "nameCS": "Ruina",
+  "footprint": [
+   2,
+   4
+  ],
+  "parts": [
+   {
+    "box": [
+     1.96,
+     0.03,
+     3.92
+    ],
+    "color": "#a99a86",
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     1.4,
+     0.22,
+     0.08
+    ],
+    "color": "#b7b3c4",
+    "pos": [
+     -0.1,
+     0.0,
+     -1.4
+    ]
+   },
+   {
+    "box": [
+     0.08,
+     0.34,
+     2.2
+    ],
+    "color": "#a9a5b8",
+    "pos": [
+     -0.7,
+     0.0,
+     -0.4
+    ]
+   },
+   {
+    "box": [
+     0.18,
+     0.1,
+     0.14
+    ],
+    "color": "#9d98ab",
+    "pos": [
+     0.2,
+     0.0,
+     0.4
+    ]
+   },
+   {
+    "box": [
+     0.12,
+     0.07,
+     0.1
+    ],
+    "color": "#b7b3c4",
+    "pos": [
+     0.5,
+     0.0,
+     -0.2
+    ]
+   },
+   {
+    "box": [
+     0.14,
+     0.12,
+     0.1
+    ],
+    "color": "#a9a5b8",
+    "pos": [
+     -0.4,
+     0.0,
+     1.2
+    ]
+   },
+   {
+    "box": [
+     0.1,
+     0.08,
+     0.16
+    ],
+    "color": "#9d98ab",
+    "pos": [
+     0.6,
+     0.0,
+     -1.2
+    ]
+   },
+   {
+    "src": "Nature Kit/Models/OBJ format/rock_smallA",
+    "pos": [
+     0.4,
+     0.0,
+     1.0
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "Nature Kit/Models/OBJ format/rock_smallC",
+    "pos": [
+     -0.4,
+     0.0,
+     0.8
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "Nature Kit/Models/OBJ format/rock_smallA",
+    "pos": [
+     0.7,
+     0.0,
+     -0.6
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-barrier",
+    "pos": [
+     0.6,
+     0.0,
+     1.68
+    ],
+    "rot": 0,
+    "scale": 1.0
+   }
+  ]
+ },
+ {
+  "id": "o-ruin-flowers-2x4",
+  "level": 0,
+  "kind": "overlay",
+  "nameSK": "Zarastená ruina",
+  "nameEN": "Overgrown ruins",
+  "nameCS": "Zarostlá ruina",
+  "footprint": [
+   2,
+   4
+  ],
+  "parts": [
+   {
+    "box": [
+     1.96,
+     0.03,
+     3.92
+    ],
+    "color": "#a99a86",
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "box": [
+     1.4,
+     0.22,
+     0.08
+    ],
+    "color": "#b7b3c4",
+    "pos": [
+     -0.1,
+     0.0,
+     -1.4
+    ]
+   },
+   {
+    "box": [
+     0.08,
+     0.34,
+     2.2
+    ],
+    "color": "#a9a5b8",
+    "pos": [
+     -0.7,
+     0.0,
+     -0.4
+    ]
+   },
+   {
+    "box": [
+     0.18,
+     0.1,
+     0.14
+    ],
+    "color": "#9d98ab",
+    "pos": [
+     0.2,
+     0.0,
+     0.4
+    ]
+   },
+   {
+    "box": [
+     0.12,
+     0.07,
+     0.1
+    ],
+    "color": "#b7b3c4",
+    "pos": [
+     0.5,
+     0.0,
+     -0.2
+    ]
+   },
+   {
+    "box": [
+     0.14,
+     0.12,
+     0.1
+    ],
+    "color": "#a9a5b8",
+    "pos": [
+     -0.4,
+     0.0,
+     1.2
+    ]
+   },
+   {
+    "box": [
+     0.1,
+     0.08,
+     0.16
+    ],
+    "color": "#9d98ab",
+    "pos": [
+     0.6,
+     0.0,
+     -1.2
+    ]
+   },
+   {
+    "src": "Nature Kit/Models/OBJ format/rock_smallA",
+    "pos": [
+     0.4,
+     0.0,
+     1.0
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "Nature Kit/Models/OBJ format/rock_smallC",
+    "pos": [
+     -0.4,
+     0.0,
+     0.8
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "Nature Kit/Models/OBJ format/rock_smallA",
+    "pos": [
+     0.7,
+     0.0,
+     -0.6
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "City Kit - Roads/Models/OBJ format/construction-barrier",
+    "pos": [
+     0.6,
+     0.0,
+     1.68
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "Nature Kit/Models/OBJ format/flower_redA",
+    "pos": [
+     -0.2,
+     0.0,
+     1.2
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "Nature Kit/Models/OBJ format/flower_yellowA",
+    "pos": [
+     0.6,
+     0.0,
+     0.0
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "Nature Kit/Models/OBJ format/flower_purpleA",
+    "pos": [
+     -0.6,
+     0.0,
+     1.4
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "Nature Kit/Models/OBJ format/plant_bushLarge",
+    "pos": [
+     0.05,
+     0.0,
+     -0.8
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "Nature Kit/Models/OBJ format/grass_large",
+    "pos": [
+     -0.7,
+     0.0,
+     -1.2
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "Nature Kit/Models/OBJ format/flower_redB",
+    "pos": [
+     0.4,
+     0.0,
+     -1.4
+    ],
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "src": "Nature Kit/Models/OBJ format/flower_yellowB",
+    "pos": [
+     -0.6,
+     0.0,
+     -0.2
+    ],
+    "rot": 0,
+    "scale": 1.0
+   }
+  ]
  }
 ]

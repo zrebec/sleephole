@@ -101,6 +101,7 @@ NAME_EN = {
     "Dlažba": "Paving", "Stavebný pozemok": "Building plot", "Lešenie": "Scaffolding", "Stavenisko": "Building site",
     "Ruina": "Ruins", "Zarastená ruina": "Overgrown ruins", "Žeriav": "Crane",
     "Nákupné centrum": "Shopping centre", "Obchodný park": "Retail park",
+    "Dlhý obchodný park": "Long Retail Park", "Nákupná hala": "Shopping Hall",
 }
 
 # Czech names (build 13b), keyed like NAME_EN by the Slovak name; the app falls back to the Slovak name without one.
@@ -114,13 +115,14 @@ NAME_CS = {
     "Dlažba": "Dlažba", "Stavebný pozemok": "Stavební pozemek", "Lešenie": "Lešení", "Stavenisko": "Staveniště",
     "Ruina": "Ruina", "Zarastená ruina": "Zarostlá ruina", "Žeriav": "Jeřáb",
     "Nákupné centrum": "Nákupní centrum", "Obchodný park": "Obchodní park",
+    "Dlhý obchodný park": "Dlouhý obchodní park", "Nákupná hala": "Nákupní hala",
 }
 
 
 def add(rid, level, kind, name, fp, parts, signs=None, shadow=True, connects=None):
     assert all(r["id"] != rid for r in recipes), rid
     r = {"id": rid, "level": level, "kind": kind, "nameSK": name, "nameEN": NAME_EN[name], "nameCS": NAME_CS[name],
-         "footprint": [fp, fp],
+         "footprint": [fp, fp] if isinstance(fp, int) else list(fp),   # int = square, [w, d] = along x, along z
          "parts": parts}
     if connects:
         r["connects"] = "".join(d for d in "NESW" if d in connects)
@@ -756,6 +758,125 @@ def shop_candidates():
         lamp(-1.9, 0.5), lamp(0.7, 0.5), lamp(-0.6, 1.9),
     ], "SC6 Centrum do L", SHOP, SC, sign_pos=[-1.4, 0.45, -0.92], fp=4, sign_h=0.95)
     return out
+
+
+# ───────────────────────── build 14 shops (step 14c2a) ─────────────────────────
+# Shipped from the approved 14c1 candidates (shop_candidates() above stays the source of their parts) + a new
+# 2x4 Long Retail Park and the overlays for the 4x4 and 2x4 lots. Footprint [w, d] = [along x, along z];
+# the camera looks from +x,+z, so the +x and +z faces are the visible fronts.
+def rp1_long_parts(v):
+    """RP1's hall stretched to 2x4: the long axis runs along z, the long glass front faces +x (see rp1_hall())."""
+    body, trim = ("#d9a679", "#9c6b45") if v == "a" else ("#a9bccb", "#6f8396")
+    hx = -0.58                                                             # hall centre (x), the back of the lot is -x
+    ps = [box(0.86, 0.12, 3.9, trim, x=hx),                               # plinth
+          box(0.82, 0.46, 3.86, body, x=hx, y=0.12),                       # the long body
+          box(0.9, 0.06, 3.96, "#4a4a5e", x=hx, y=0.58),                   # flat dark roof slab
+          box(0.01, 0.2, 3.1, "#9fc3e8", x=-0.168, y=0.2),                 # shop-front glass band
+          box(0.1, 0.04, 3.2, "#4a4a5e", x=-0.12, y=0.42)]                 # front canopy
+    for i in range(8):                                                     # eight skylight units
+        z = -1.54 + i * 0.44
+        ps += [box(0.5, 0.1, 0.34, "#3c3c4e", x=hx, z=z, y=0.64),
+               box(0.42, 0.02, 0.26, "#bfe0f7", x=hx, z=z, y=0.74)]
+    for i in range(6):                                                     # shop doors
+        ps.append(box(0.012, 0.26, 0.16, "#5d86b8", x=-0.163, z=round(-1.375 + i * 0.55, 3), y=0.12))
+    # car park in front of the hall (strip along z, bay lines across it)
+    ps.append(box(0.84, 0.02, 3.96, "#5b5e70", x=0.5))
+    for i in range(9):
+        ps.append(box(0.34, 0.012, 0.02, "#f5f5f5", x=0.62, z=round(-1.6 + i * 0.4, 3), y=0.03))
+    for z in (-1.85, 0.0, 1.85):
+        ps.append(part(RAC + "lightPostModern", x=0.1, z=z, scale=0.8))
+    for i, name in enumerate(("sedan", "hatchback-sports", "suv", "van", "sedan-sports", "taxi", "suv-luxury", "delivery")):
+        if i in (2, 5, 7):
+            continue                                                        # free bays (the front one has the tree)
+        ps.append(part(CAR + name, x=0.62, z=round(-1.4 + i * 0.4, 3), rot=270, scale=CAR_SCALE))
+    ps += [part(MM + "shopping-cart", x=0.7, z=0.6, rot=90, scale=0.6), part(SUB + "tree-small", x=0.9, z=-1.85),
+           part(SUB + "tree-small", x=0.9, z=1.85)]
+    return ps
+
+
+def scaffold_wd(w, d, h):
+    e, f = w * 0.47, d * 0.47
+    parts = [box(0.035, h, 0.035, "#c8914f", x=x, z=z) for x in (-e, e) for z in (-f, f)]
+    y = 0.3
+    while y < h:
+        parts += [box(w * 0.94, 0.03, 0.04, "#d9a15e", z=f, y=y), box(0.04, 0.03, d * 0.94, "#d9a15e", x=e, y=y),
+                  box(w * 0.94, 0.03, 0.04, "#d9a15e", z=-f, y=y), box(0.04, 0.03, d * 0.94, "#d9a15e", x=-e, y=y)]
+        y += 0.32
+    return parts
+
+
+def ruin_wd(w, d, flowers):
+    ex, ez = w * 0.35, d * 0.35
+    parts = [box(w * 0.98, 0.03, d * 0.98, "#a99a86"),
+             box(w * 0.7, 0.22, 0.08, "#b7b3c4", x=-0.05 * w, z=-ez),
+             box(0.08, 0.34, d * 0.55, "#a9a5b8", x=-ex, z=-0.1 * d),
+             box(0.18, 0.1, 0.14, "#9d98ab", x=0.1 * w, z=0.1 * d),
+             box(0.12, 0.07, 0.1, "#b7b3c4", x=0.25 * w, z=-0.05 * d),
+             box(0.14, 0.12, 0.1, "#a9a5b8", x=-0.2 * w, z=0.3 * d),
+             box(0.1, 0.08, 0.16, "#9d98ab", x=0.3 * w, z=-0.3 * d),
+             part(NAT + "rock_smallA", x=0.2 * w, z=0.25 * d), part(NAT + "rock_smallC", x=-0.2 * w, z=0.2 * d),
+             part(NAT + "rock_smallA", x=0.35 * w, z=-0.15 * d),
+             part(RD + "construction-barrier", x=0.3 * w, z=0.42 * d)]
+    if flowers:
+        parts += [part(NAT + "flower_redA", x=-0.1 * w, z=0.3 * d), part(NAT + "flower_yellowA", x=0.3 * w, z=0.0),
+                  part(NAT + "flower_purpleA", x=-0.3 * w, z=0.35 * d), part(NAT + "plant_bushLarge", x=0.05, z=-0.2 * d),
+                  part(NAT + "grass_large", x=-0.35 * w, z=-0.3 * d), part(NAT + "flower_redB", x=0.2 * w, z=-0.35 * d),
+                  part(NAT + "flower_yellowB", x=-0.3 * w, z=-0.05 * d)]
+    return parts
+
+
+def site_wd(w, d):
+    ex, ez = w * 0.45, d * 0.46
+    parts = [box(w * 0.98, 0.03, d * 0.98, DIRT)]
+    for x in (-ex, ex):
+        parts.append(part(RD + "construction-cone", x=x, z=ez))
+    parts += [part(RD + "construction-cone", x=ex, z=-ez), part(RD + "construction-cone", x=-ex, z=-ez)]
+    for i in range(int(w)):                                                   # barriers along the +z front
+        parts.append(part(RD + "construction-barrier", x=round(-w / 2 + 0.5 + i * (w - 1) / max(1, int(w) - 1), 3), z=ez))
+    for i in range(int(d)):                                                   # and along the +x front
+        parts.append(part(RD + "construction-barrier", x=ex, z=round(-d / 2 + 0.5 + i * (d - 1) / max(1, int(d) - 1), 3), rot=90))
+    parts += [part(RD + "construction-light", x=ex, z=-ez + 0.1), part(RD + "construction-light", x=-ex, z=-ez + 0.1)]
+    if w >= 4:
+        parts += [part(RD + "construction-light", x=0, z=-ez + 0.1)]
+    return parts
+
+
+def add_shops():
+    import copy
+    cands = {c["id"]: c for c in shop_candidates()}
+
+    EN = {"Obchodný park": "Retail Park", "Nákupné centrum": "Shopping Centre"}   # the contract's title case
+
+    def from_cand(cid, rid, name):
+        c = copy.deepcopy(cands[cid])
+        sg = c["signs"][0]
+        sg.pop("textCS", None)
+        recipes.append({"id": rid, "level": c["level"], "kind": "building", "nameSK": name, "nameEN": EN.get(name, NAME_EN[name]),
+                        "nameCS": NAME_CS[name], "footprint": c["footprint"], "parts": c["parts"], "signs": [sg]})
+
+    from_cand("cand-rp1", "l2-retail-park-a", "Obchodný park")
+    from_cand("cand-rp1-b", "l2-retail-park-b", "Obchodný park")
+    for r in recipes[-2:]:                      # shipped copies only: doors 0.005 in front of the glass band (no z-fighting)
+        for pt in r["parts"]:
+            if pt.get("box") == [0.16, 0.26, 0.01]:
+                pt["box"] = [0.16, 0.26, 0.012]
+                pt["pos"][2] = -0.163
+    for v in "ab":
+        recipes.append({"id": f"l3-retail-park-long-{v}", "level": 3, "kind": "building", "nameSK": "Dlhý obchodný park",
+                        "nameEN": NAME_EN["Dlhý obchodný park"], "nameCS": NAME_CS["Dlhý obchodný park"], "footprint": [2, 4],
+                        "parts": rp1_long_parts(v),
+                        "signs": [{**sign({"sk": "OBCHODY", "en": "SHOPS"}, "#0f766e", height=0.7),
+                                   "pos": [-0.1, 0.16, -1.0], "rot": 90}]})
+    from_cand("cand-sc1", "l3-shopping-hall", "Nákupná hala")
+    from_cand("cand-sc5", "l3-shopping-centre", "Nákupné centrum")
+    for rid, nm, parts in (("o-site-4", "Stavenisko", site_wd(4, 4)), ("o-scaffold-4", "Lešenie", scaffold_wd(4, 4, 2.4)),
+                           ("o-ruin-4", "Ruina", ruin_wd(4, 4, False)), ("o-ruin-flowers-4", "Zarastená ruina", ruin_wd(4, 4, True)),
+                           ("o-site-2x4", "Stavenisko", site_wd(2, 4)), ("o-scaffold-2x4", "Lešenie", scaffold_wd(2, 4, 1.4)),
+                           ("o-ruin-2x4", "Ruina", ruin_wd(2, 4, False)), ("o-ruin-flowers-2x4", "Zarastená ruina", ruin_wd(2, 4, True))):
+        add(rid, 0, "overlay", nm, (4, 4) if rid.endswith("-4") else (2, 4), parts, shadow=("scaffold" not in rid))
+
+
+add_shops()
 
 
 if __name__ == "__main__":
