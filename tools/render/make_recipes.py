@@ -29,6 +29,9 @@ MOD = "Modular Buildings/Models/OBJ format/"
 BK = "Building Kit/Models/OBJ format/"
 SUB_VAR = "City Kit - Suburban/Models/Textures/variation-%s.png"
 COM_VAR = "City Kit - Commercial/Models/Textures/variation-%s.png"
+IND_VAR = "City Kit - Industrial/Models/Textures/variation-%s.png"
+MM = "Mini Market/Models/OBJ format/"
+RAC = "Racing Kit/Models/OBJ format/"
 
 GRASS = "#8fcf6f"
 LAWN = "#7cc26a"
@@ -97,6 +100,7 @@ NAME_EN = {
     "Mrakodrap": "Skyscraper", "Výšková budova": "High-rise", "Auto": "Car", "Cesta": "Road", "Tráva": "Grass",
     "Dlažba": "Paving", "Stavebný pozemok": "Building plot", "Lešenie": "Scaffolding", "Stavenisko": "Building site",
     "Ruina": "Ruins", "Zarastená ruina": "Overgrown ruins", "Žeriav": "Crane",
+    "Nákupné centrum": "Shopping centre", "Obchodný park": "Retail park",
 }
 
 # Czech names (build 13b), keyed like NAME_EN by the Slovak name; the app falls back to the Slovak name without one.
@@ -109,6 +113,7 @@ NAME_CS = {
     "Mrakodrap": "Mrakodrap", "Výšková budova": "Výšková budova", "Auto": "Auto", "Cesta": "Silnice", "Tráva": "Tráva",
     "Dlažba": "Dlažba", "Stavebný pozemok": "Stavební pozemek", "Lešenie": "Lešení", "Stavenisko": "Staveniště",
     "Ruina": "Ruina", "Zarastená ruina": "Zarostlá ruina", "Žeriav": "Jeřáb",
+    "Nákupné centrum": "Nákupní centrum", "Obchodný park": "Obchodní park",
 }
 
 
@@ -568,6 +573,191 @@ def buddy_recipes(P=None):
     ]
 
 
+def shop_candidates():
+    """Candidate recipes for the build 14 shops (step 14c1): shopping centre SC1-SC4, retail park RP1-RP3.
+    NOT part of recipes.json – written to shop_candidates.json and rendered into build/shop-candidates/ only,
+    so the owner can pick. Footprint 2x2 (front = +z)."""
+    out = []
+
+    def cand(rid, level, name, parts, label, text, color, sign_pos=None, fp=2, sign_h=0.7):
+        out.append({"id": rid, "level": level, "kind": "building", "nameSK": name, "nameEN": NAME_EN[name],
+                    "nameCS": NAME_CS[name], "footprint": [fp, fp], "parts": parts,
+                    "signs": [{**sign(text, color, height=sign_h), **({"pos": sign_pos} if sign_pos else {})}], "label": label})
+
+    SHOP = {"sk": "NÁKUPY", "en": "SHOPPING"}
+    SHOPS = {"sk": "OBCHODY", "en": "SHOPS"}
+    SC, RP = "#c2410c", "#0f766e"
+    cars = lambda name, x, z, rot=180: part(CAR + name, x=x, z=z, rot=rot, scale=CAR_SCALE)
+
+    def carpark(zc=0.62, lamps=True, stalls=5):
+        ps = [box(1.96, 0.02, 0.84, "#5b5e70", z=0.5)]
+        for i in range(stalls):
+            ps.append(box(0.02, 0.012, 0.34, "#f5f5f5", x=round(-0.8 + i * 1.6 / (stalls - 1), 3), z=zc, y=0.03))
+        if lamps:
+            ps += [part(RAC + "lightPostModern", x=-0.92, z=0.3, scale=0.8), part(RAC + "lightPostModern", x=0.92, z=0.3, scale=0.8)]
+        return ps
+
+    # SC1 – an industrial hall turned into a mall, with a plaza and parasols
+    for v in ("a", "b"):
+        cand("cand-sc1" + ("" if v == "a" else "-b"), 3, "Nákupné centrum", [
+            plate(2, PLAZA),
+            part(IND + "building-q", z=-0.15, scale=0.88, texture=IND_VAR % ("a" if v == "a" else "c"), center=True),
+            part(COM + "detail-parasol-a", x=-0.6, z=0.83), part(COM + "detail-parasol-b", x=-0.1, z=0.83),
+            part(SUB + "tree-large", x=0.85, z=0.78), part(SUB + "planter", x=0.62, z=0.9),
+            cars("sedan", 0.45, 0.35),
+            # glass entrance vestibule on the front face, in SC4's language
+            box(0.46, 0.34, 0.32, "#9fc3e8", x=0.3, z=0.78, y=0.03),
+            box(0.5, 0.05, 0.36, "#4a4a5e", x=0.3, z=0.78, y=0.37),
+            box(0.3, 0.24, 0.01, "#5d86b8", x=0.3, z=0.945, y=0.03),
+            box(0.01, 0.3, 0.2, "#7fa7d6", x=0.535, z=0.78, y=0.04),
+            part(COM + "detail-overhang-wide", x=0.3, z=0.96, scale=0.5),
+        ], "SC1 Hala", SHOP, SC)
+    # SC2 – a shop-front building with awnings and market stalls
+    cand("cand-sc2", 3, "Nákupné centrum", [
+        plate(2, PLAZA),
+        part(COM + "building-e", z=-0.5, scale=1.1, center=True),
+        part(COM + "detail-awning-wide", x=-0.42, z=0.0, y=0.0, scale=1.1),
+        part(COM + "detail-awning-wide", x=0.42, z=0.0, y=0.0, scale=1.1),
+        part(MM + "display-fruit", x=-0.55, z=0.75, scale=0.45), part(MM + "display-bread", x=0.0, z=0.75, scale=0.45),
+        part(MM + "shopping-cart", x=0.4, z=0.8, rot=30, scale=0.6),
+        part(SUB + "tree-large", x=0.8, z=0.8), cars("sedan", 0.75, 0.3),
+    ], "SC2 Pasáž s trhom", SHOP, SC)
+    # SC3 – a department store: a tall commercial block with an entrance canopy
+    cand("cand-sc3", 3, "Nákupné centrum", [
+        plate(2, PLAZA),
+        part(COM + "building-n", z=-0.25, scale=0.78, center=True),
+        part(COM + "detail-overhang-wide", x=0, z=0.3, scale=0.9),
+        part(SUB + "tree-large", x=-0.8, z=0.75), part(SUB + "planter", x=0.78, z=0.8),
+        cars("van", -0.4, 0.75), cars("hatchback-sports", 0.4, 0.75),
+    ], "SC3 Obchodný dom", SHOP, SC)
+    # SC4 – our own mall from plain boxes + Kenney details
+    GL = "#7fa7d6"
+    cand("cand-sc4", 3, "Nákupné centrum", [
+        plate(2, PLAZA),
+        box(1.74, 0.14, 1.04, "#8d89a6", z=-0.35),                       # darker plinth / ground-floor band
+        box(1.7, 0.6, 1.0, "#e9e6f2", z=-0.35, y=0.14),                  # the two-storey body
+        box(1.76, 0.05, 1.06, "#4a4a5e", z=-0.35, y=0.74),               # dark roof edge
+        box(1.5, 0.12, 0.01, GL, z=0.155, y=0.2), box(1.5, 0.12, 0.01, GL, z=0.155, y=0.5),   # front glass bands
+        box(0.01, 0.12, 0.8, GL, x=0.855, z=-0.35, y=0.2), box(0.01, 0.12, 0.8, GL, x=0.855, z=-0.35, y=0.5),  # side bands
+        box(0.5, 0.95, 0.5, "#9fc3e8", x=0.42, z=0.1),                    # glass atrium
+        box(0.52, 0.04, 0.52, "#4a4a5e", x=0.42, z=0.1, y=0.95),
+        part(COM + "detail-overhang-wide", x=0.42, z=0.3, scale=0.9),
+        part(RAC + "lightPostModern", x=-0.9, z=0.55, scale=0.8), part(RAC + "lightPostModern", x=0.9, z=0.55, scale=0.8),
+        part(COM + "detail-parasol-a", x=-0.75, z=0.8), part(SUB + "tree-large", x=0.88, z=0.88),
+        cars("sedan", -0.2, 0.8),
+    ], "SC4 Sklenené centrum", SHOP, SC, sign_pos=[-0.62, 0.2, 0.18])
+    # RP1 – one long, low hall with a FLAT roof and skylights (his note), shop fronts and a car park
+    def rp1_hall(v):
+        body, trim = ("#d9a679", "#9c6b45") if v == "a" else ("#a9bccb", "#6f8396")
+        ps = [box(1.9, 0.12, 0.86, trim, z=-0.58),                          # plinth
+              box(1.86, 0.46, 0.82, body, z=-0.58, y=0.12),                  # the long body
+              box(1.96, 0.06, 0.9, "#4a4a5e", z=-0.58, y=0.58),              # flat dark roof slab
+              box(1.5, 0.2, 0.01, "#9fc3e8", z=-0.168, y=0.2),               # shop-front glass band
+              box(1.6, 0.04, 0.1, "#4a4a5e", z=-0.12, y=0.42)]               # front canopy
+        for i in range(4):                                                  # four skylight units, like SC1's roof
+            x = -0.66 + i * 0.44
+            ps += [box(0.34, 0.1, 0.5, "#3c3c4e", x=x, z=-0.58, y=0.64),
+                   box(0.26, 0.02, 0.42, "#bfe0f7", x=x, z=-0.58, y=0.74)]
+        for x in (-0.55, 0.0, 0.55):                                        # shop doors
+            ps.append(box(0.16, 0.26, 0.01, "#5d86b8", x=x, z=-0.168, y=0.12))
+        return ps
+
+    for v in ("a", "b"):
+        cand("cand-rp1" + ("" if v == "a" else "-b"), 2, "Obchodný park", [
+            *rp1_hall(v),
+            *carpark(),
+            cars("sedan", -0.4, 0.62), cars("hatchback-sports", 0.0, 0.62), cars("suv", 0.4, 0.62),
+            part(MM + "shopping-cart", x=0.8, z=0.55, scale=0.6), part(SUB + "tree-small", x=0.88, z=-0.1),
+        ], "RP1 Dlhá hala", SHOPS, RP, sign_pos=[-0.5, 0.16, -0.1])
+    # RP2 – two separate big-box units
+    cand("cand-rp2", 2, "Obchodný park", [
+        part(IND + "building-p", x=-0.55, z=-0.6, scale=0.72, texture=IND_VAR % "a", center=True),
+        part(IND + "building-h", x=0.55, z=-0.6, scale=0.7, texture=IND_VAR % "c", center=True),
+        *carpark(stalls=4),
+        cars("sedan", -0.3, 0.62), cars("van", 0.3, 0.62),
+        part(MM + "display-fruit", x=-0.55, z=-0.02, scale=0.4),
+    ], "RP2 Dve predajne", SHOPS, RP)
+    # RP3 – a row of shops with awnings
+    cand("cand-rp3", 2, "Obchodný park", [
+        part(IND + "building-t", x=-0.5, z=-0.6, scale=0.72, center=True),
+        part(IND + "building-p", x=0.55, z=-0.6, scale=0.6, center=True),
+        part(COM + "detail-awning-wide", x=-0.5, z=-0.2, scale=0.9), part(COM + "detail-awning-wide", x=0.55, z=-0.39, scale=0.8),
+        *carpark(),
+        cars("sedan", -0.4, 0.62), cars("suv", 0.4, 0.62),
+    ], "RP3 Rad s markízami", SHOPS, RP)
+    # ---- 4x4 alternatives: a whole block, SC4's glass language scaled up -------------------------------
+    GLASS, FAC, PLINTH, ROOF = "#7fa7d6", "#e9e6f2", "#8d89a6", "#4a4a5e"
+    lamp = lambda x, z: part(RAC + "lightPostModern", x=x, z=z, scale=0.9)
+
+    def wing(x0, x1, z0, z1, front=True, side=True, h=0.9):
+        """A two-storey glass-banded wing: plinth, body, roof edge, bands on the +z (front) and / or +x (side) face."""
+        cx, cz, w, d = (x0 + x1) / 2, (z0 + z1) / 2, x1 - x0, z1 - z0
+        ps = [box(w + 0.04, 0.2, d + 0.04, PLINTH, x=cx, z=cz), box(w, h, d, FAC, x=cx, z=cz, y=0.2),
+              box(w + 0.06, 0.06, d + 0.06, ROOF, x=cx, z=cz, y=0.2 + h)]
+        for y in (0.3, 0.3 + h / 2):
+            if front:
+                ps.append(box(w - 0.4, 0.2, 0.01, GLASS, x=cx, z=z1 + 0.005, y=y))
+            if side:
+                ps.append(box(0.01, 0.2, d - 0.4, GLASS, x=x1 + 0.005, z=cz, y=y))
+        return ps
+
+    def roof_units(pts, y=1.16):
+        return [box(0.34, 0.16, 0.26, "#9a9aa8", x=x, z=z, y=y) for x, z in pts] + \
+               [box(0.18, 0.1, 0.18, "#b8b8c4", x=x + 0.05, z=z - 0.03, y=y + 0.16) for x, z in pts[::2]]
+
+    def atrium(x, z, w, d, h, canopy_scale=1.5):
+        return [box(w, h, d, "#9fc3e8", x=x, z=z), box(w + 0.04, 0.06, d + 0.04, ROOF, x=x, z=z, y=h),
+                box(w * 0.6, 0.5, 0.01, "#5d86b8", x=x, z=z + d / 2 + 0.006, y=0.22),   # dark glass doors
+                part(COM + "detail-overhang-wide", x=x, z=z + d / 2 - 0.15, scale=canopy_scale)]
+
+    def stalls(x0, x1, zc, n_step=0.4, length=0.55):
+        n = int(round((x1 - x0) / n_step))
+        return [box(0.02, 0.012, length, "#f5f5f5", x=round(x0 + i * n_step, 3), z=zc, y=0.05) for i in range(n + 1)]
+
+    MIX = ["sedan", "hatchback-sports", "suv", "van", "taxi", "sedan-sports", "suv-luxury", "delivery"]
+
+    def parked(x0, zc, n, skip=(), step=0.4):
+        return [cars(MIX[i % len(MIX)], round(x0 + step / 2 + i * step, 3), zc) for i in range(n) if i not in skip]
+
+    def sc5(rid, text):
+        cand(rid, 3, "Nákupné centrum", [
+            plate(4, PLAZA),
+            *wing(-1.7, 1.7, -1.9, -0.1),
+            *atrium(0.0, -0.2, 1.1, 0.9, 1.8),
+            part(COM + "detail-overhang-wide", x=-1.25, z=0.05, scale=1.0), box(0.5, 0.45, 0.02, "#5d86b8", x=-1.25, z=-0.09, y=0.2),
+            part(COM + "detail-overhang-wide", x=1.2, z=0.05, scale=1.0), box(0.5, 0.45, 0.02, "#5d86b8", x=1.2, z=-0.09, y=0.2),
+            *roof_units([(-1.2, -1.5), (-0.6, -1.0), (0.9, -1.4), (1.3, -0.8), (-1.3, -0.7)]),
+            # plaza strip with parasols / planters / trees, then the car park
+            part(COM + "detail-parasol-a", x=-0.9, z=0.75), part(COM + "detail-parasol-b", x=0.9, z=0.75),
+            part(SUB + "planter", x=-1.5, z=0.75), part(SUB + "planter", x=1.5, z=0.75),
+            part(SUB + "tree-large", x=-1.85, z=0.5), part(SUB + "tree-large", x=1.85, z=0.5),
+            part(MM + "shopping-cart", x=0.35, z=0.8, rot=20, scale=0.6), part(MM + "shopping-cart", x=-0.3, z=0.85, rot=-15, scale=0.6),
+            box(3.9, 0.02, 1.0, "#5b5e70", z=1.45, y=0.03),
+            *stalls(-1.8, 1.8, 1.45, length=0.6), *parked(-1.8, 1.45, 9, skip=(2, 6)),
+            lamp(-1.9, 0.95), lamp(1.9, 0.95), lamp(-0.6, 0.95), lamp(0.6, 0.95),
+        ], "SC5 " + text["en"], text, SC, sign_pos=[-1.3, 0.6, -0.07], fp=4, sign_h=0.95)
+
+    sc5("cand-sc5", SHOP)
+    sc5("cand-sc5-name", {"sk": "FELIX", "en": "PEPPER"})
+
+    # SC6 – an L of two wings (along the back and along the +x side) around a car park, a tall corner atrium at the inner corner
+    cand("cand-sc6", 3, "Nákupné centrum", [
+        plate(4, PLAZA),
+        *wing(-1.9, 1.95, -1.95, -0.95, front=True, side=True),
+        *wing(0.95, 1.95, -0.95, 1.9, front=True, side=True),
+        *atrium(0.55, -0.7, 1.0, 1.0, 1.8),
+        *roof_units([(-1.3, -1.5), (-0.5, -1.4), (0.4, -1.6), (1.5, -1.2), (1.45, 0.0), (1.45, 1.0)]),
+        part(COM + "detail-overhang-wide", x=1.45, z=1.9, scale=1.0),
+        box(2.7, 0.02, 1.35, "#5b5e70", x=-0.62, z=1.2, y=0.03),
+        *stalls(-1.9, 0.6, 1.2, length=0.6), *parked(-1.9, 1.2, 6, skip=(2,)),
+        part(COM + "detail-parasol-a", x=-0.9, z=0.15), part(COM + "detail-parasol-b", x=-0.1, z=0.2),
+        part(SUB + "planter", x=-1.7, z=0.2), part(SUB + "tree-large", x=-1.85, z=1.85), part(SUB + "tree-large", x=0.65, z=1.85),
+        part(MM + "shopping-cart", x=0.2, z=0.5, rot=20, scale=0.6), part(MM + "shopping-cart", x=-0.5, z=0.45, rot=-15, scale=0.6),
+        lamp(-1.9, 0.5), lamp(0.7, 0.5), lamp(-0.6, 1.9),
+    ], "SC6 Centrum do L", SHOP, SC, sign_pos=[-1.4, 0.45, -0.92], fp=4, sign_h=0.95)
+    return out
+
+
 if __name__ == "__main__":
     out = os.path.join(os.path.dirname(__file__), "recipes.json")
     with open(out, "w") as f:
@@ -582,3 +772,7 @@ if __name__ == "__main__":
     with open(bout, "w") as f:
         json.dump(buddy_recipes(), f, indent=1, ensure_ascii=False)
     print(bout, 8, "buddy frames")
+    cout = os.path.join(os.path.dirname(__file__), "shop_candidates.json")
+    with open(cout, "w") as f:
+        json.dump(shop_candidates(), f, indent=1, ensure_ascii=False)
+    print(cout, len(shop_candidates()), "shop candidates")
