@@ -23,6 +23,7 @@ public enum TownSize: String, Sendable, CaseIterable {
 public enum Population {
     /// Residents of a complete building of this kind, or 0 where nobody lives.
     public static func residents(buildingId id: String, nightKey: NightKey) -> Int {
+        if Shops.isShop(id) { return 0 }              // build 14: nobody lives in a shop (no "moved in" line)
         var rng = SeededGenerator(seed: fnv1a64("\(nightKey.description)|\(id)"))
         if id.hasPrefix("l1-house") {
             let roll = draw(0...99, &rng)

@@ -16,6 +16,9 @@ public struct TownBuilding: Equatable, Sendable {
     public var completedLater: Bool = false
     /// A ruin rebuilt by a later good night ("opravená", owner 2026-09-30).
     public var repairedLater: Bool = false
+    /// Build 14: the n-th shop of the town (0, 1, 2, … in replay order; every night that placed a shop counts, ruins too);
+    /// nil for any other building. Names the shop after a cat (`Shops.catNameIndex`).
+    public var shopOrdinal: Int? = nil
 }
 
 /// The whole town derived from the finalized nights. Nothing about the town is stored: it is replayed
@@ -75,6 +78,8 @@ public enum TownBuilder {
     private static func append(_ town: inout TownSnapshot, entry: CatalogEntry, buildingId: String,
                                key: NightKey, state: BuildingState) {
         let p = town.layout.place(entry)
-        town.buildings.append(TownBuilding(placement: p, nightKey: key, buildingId: buildingId, state: state))
+        let ordinal = Shops.isShop(buildingId) ? Shops.nextOrdinal(in: town) : nil
+        town.buildings.append(TownBuilding(placement: p, nightKey: key, buildingId: buildingId, state: state,
+                                           shopOrdinal: ordinal))
     }
 }
