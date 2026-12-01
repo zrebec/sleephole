@@ -603,8 +603,14 @@ def shop_candidates():
             plate(2, PLAZA),
             part(IND + "building-q", z=-0.15, scale=0.88, texture=IND_VAR % ("a" if v == "a" else "c"), center=True),
             part(COM + "detail-parasol-a", x=-0.6, z=0.83), part(COM + "detail-parasol-b", x=-0.1, z=0.83),
-            part(SUB + "tree-large", x=0.8, z=0.8), part(SUB + "planter", x=0.45, z=0.85),
+            part(SUB + "tree-large", x=0.85, z=0.78), part(SUB + "planter", x=0.62, z=0.9),
             cars("sedan", 0.45, 0.35),
+            # glass entrance vestibule on the front face, in SC4's language
+            box(0.46, 0.34, 0.32, "#9fc3e8", x=0.3, z=0.78, y=0.03),
+            box(0.5, 0.05, 0.36, "#4a4a5e", x=0.3, z=0.78, y=0.37),
+            box(0.3, 0.24, 0.01, "#5d86b8", x=0.3, z=0.945, y=0.03),
+            box(0.01, 0.3, 0.2, "#7fa7d6", x=0.535, z=0.78, y=0.04),
+            part(COM + "detail-overhang-wide", x=0.3, z=0.96, scale=0.5),
         ], "SC1 Hala", SHOP, SC)
     # SC2 – a shop-front building with awnings and market stalls
     cand("cand-sc2", 3, "Nákupné centrum", [
@@ -640,14 +646,29 @@ def shop_candidates():
         part(COM + "detail-parasol-a", x=-0.75, z=0.8), part(SUB + "tree-large", x=0.88, z=0.88),
         cars("sedan", -0.2, 0.8),
     ], "SC4 Sklenené centrum", SHOP, SC, sign_pos=[-0.62, 0.2, 0.18])
-    # RP1 – one long shed with shop doors and a car park
+    # RP1 – one long, low hall with a FLAT roof and skylights (his note), shop fronts and a car park
+    def rp1_hall(v):
+        body, trim = ("#d9a679", "#9c6b45") if v == "a" else ("#a9bccb", "#6f8396")
+        ps = [box(1.9, 0.12, 0.86, trim, z=-0.58),                          # plinth
+              box(1.86, 0.46, 0.82, body, z=-0.58, y=0.12),                  # the long body
+              box(1.96, 0.06, 0.9, "#4a4a5e", z=-0.58, y=0.58),              # flat dark roof slab
+              box(1.5, 0.2, 0.01, "#9fc3e8", z=-0.168, y=0.2),               # shop-front glass band
+              box(1.6, 0.04, 0.1, "#4a4a5e", z=-0.12, y=0.42)]               # front canopy
+        for i in range(4):                                                  # four skylight units, like SC1's roof
+            x = -0.66 + i * 0.44
+            ps += [box(0.34, 0.1, 0.5, "#3c3c4e", x=x, z=-0.58, y=0.64),
+                   box(0.26, 0.02, 0.42, "#bfe0f7", x=x, z=-0.58, y=0.74)]
+        for x in (-0.55, 0.0, 0.55):                                        # shop doors
+            ps.append(box(0.16, 0.26, 0.01, "#5d86b8", x=x, z=-0.168, y=0.12))
+        return ps
+
     for v in ("a", "b"):
         cand("cand-rp1" + ("" if v == "a" else "-b"), 2, "Obchodný park", [
-            part(IND + "building-s", z=-0.58, scale=0.9, texture=IND_VAR % ("a" if v == "a" else "b"), center=True),
+            *rp1_hall(v),
             *carpark(),
             cars("sedan", -0.4, 0.62), cars("hatchback-sports", 0.0, 0.62), cars("suv", 0.4, 0.62),
             part(MM + "shopping-cart", x=0.8, z=0.55, scale=0.6), part(SUB + "tree-small", x=0.88, z=-0.1),
-        ], "RP1 Dlhá hala", SHOPS, RP)
+        ], "RP1 Dlhá hala", SHOPS, RP, sign_pos=[-0.5, 0.16, -0.1])
     # RP2 – two separate big-box units
     cand("cand-rp2", 2, "Obchodný park", [
         part(IND + "building-p", x=-0.55, z=-0.6, scale=0.72, texture=IND_VAR % "a", center=True),
