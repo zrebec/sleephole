@@ -8,27 +8,61 @@ public struct Cell: Codable, Hashable, Sendable, CustomStringConvertible {
     public func offset(_ dc: Int, _ dr: Int) -> Cell { Cell(col + dc, row + dr) }
 }
 
-/// A building placed in the town.
+/// A building placed in the town. The footprint is `size` tiles along x (col, east) by `rows` tiles along z (row,
+/// south); since build 14 it need not be square (2×4 and 4×2 shops, 4×4 centres).
 public struct Placement: Codable, Equatable, Sendable {
     public let catalogId: String
     public let origin: Cell          // top-left (north-west-most) cell
-    public let size: Int             // 1 or 2 (square footprints only)
+    public let size: Int             // extent along x (cols, east) – kept under its old name for source compatibility
+    public let rows: Int             // extent along z (rows, south); equals `size` for a square footprint
+
+    public init(catalogId: String, origin: Cell, size: Int, rows: Int? = nil) {
+        self.catalogId = catalogId
+        self.origin = origin
+        self.size = size
+        self.rows = rows ?? size
+    }
+
+    private enum CodingKeys: String, CodingKey { case catalogId, origin, size, rows }
+
+    /// A stored placement without `rows` (written before build 14) is square.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        catalogId = try c.decode(String.self, forKey: .catalogId)
+        origin = try c.decode(Cell.self, forKey: .origin)
+        size = try c.decode(Int.self, forKey: .size)
+        rows = try c.decodeIfPresent(Int.self, forKey: .rows) ?? size
+    }
+
+    /// The footprint as it appears in the overlay ids (`o-scaffold-<key>`, …): "1", "2", "4" for squares,
+    /// "2x4" / "4x2" otherwise.
+    public var footprintKey: String { Self.footprintKey(width: size, depth: rows) }
+
+    public static func footprintKey(width: Int, depth: Int) -> String {
+        width == depth ? "\(width)" : "\(width)x\(depth)"
+    }
 
     public var cells: [Cell] {
-        (0..<size).flatMap { dc in (0..<size).map { dr in origin.offset(dc, dr) } }
+        (0..<size).flatMap { dc in (0..<rows).map { dr in origin.offset(dc, dr) } }
     }
     /// Footprint centre in tile units (for IsoProjection).
     public var centre: (x: Double, z: Double) {
-        (Double(origin.col) + Double(size - 1) / 2, Double(origin.row) + Double(size - 1) / 2)
+        (Double(origin.col) + Double(size - 1) / 2, Double(origin.row) + Double(rows - 1) / 2)
     }
     /// Painter's-algorithm depth: the front-most covered tile (plan §3.3).
-    public var depth: Int { origin.col + size - 1 + origin.row + size - 1 }
+    public var depth: Int { origin.col + size - 1 + origin.row + rows - 1 }
 }
 
 /// Deterministic town layout that grows outward from the centre (plan §7.1).
 ///
 /// Every cell with `col % 5 == 0 || row % 5 == 0` is road → blocks of 4×4 lots = four 2×2 quadrants.
-/// Blocks are filled one by one in a square spiral around the centre; 2×2 buildings never straddle a road.
+/// Blocks are filled one by one in a square spiral around the centre; buildings never straddle a road.
+///
+/// Footprints [w, d] (w along x / col, d along z / row): 1×1 and 2×2 fill lots inside a block as always; a 4×4 takes a
+/// whole empty block; a 2×4 takes the EAST half of an empty-there block (lot cols 2–3, rows 0–3) and a 4×2 the SOUTH half
+/// (cols 0–3, rows 2–3) – the front halves toward the viewer, so everything else in the block lies behind the long
+/// building in the painter's order (depth = the front-most covered tile). Any other footprint (not seen in the catalog)
+/// takes a whole block like a 4×4, keeping its own w × d (each clamped to 1…4).
 ///
 /// Streets come first (SimCity style): the 20 road cells around every started block are drawn, plus the ring of
 /// the next, still empty block in spiral order – so the player sees where the town is going to grow.
@@ -83,19 +117,32 @@ public struct TownLayout: Codable, Equatable, Sendable {
 
     // MARK: placement
 
-    /// Where a building of footprint `size` would go next: the first block (spiral order) with room.
-    public func nextOrigin(size: Int) -> Cell {
+    /// Where a building of footprint `size` × `size` would go next (source-compatible entry point).
+    public func nextOrigin(size: Int) -> Cell { nextOrigin(width: size, depth: size) }
+
+    /// Where a building of footprint `width` (x) × `depth` (z) would go next: the first block (spiral order) with room.
+    public func nextOrigin(width: Int, depth: Int) -> Cell {
         let taken = occupied
+        func free(_ block: Cell, _ cols: Range<Int>, _ rows: Range<Int>) -> Bool {
+            cols.allSatisfy { c in rows.allSatisfy { r in !taken.contains(Self.lot(block, (c, r))) } }
+        }
         for k in 1...10_000 {
             for block in Self.blocks(ring: k) {
-                if size == 1 {
+                switch (width, depth) {
+                case (1, 1):
                     if let o = Self.smallLotOrder.first(where: { !taken.contains(Self.lot(block, $0)) }) {
                         return Self.lot(block, o)
                     }
-                } else if let o = Self.bigLotOrder.first(where: { o in
-                    [(0, 0), (1, 0), (0, 1), (1, 1)].allSatisfy { !taken.contains(Self.lot(block, (o.0 + $0.0, o.1 + $0.1))) }
-                }) {
-                    return Self.lot(block, o)
+                case (2, 2):
+                    if let o = Self.bigLotOrder.first(where: { free(block, $0.0..<$0.0 + 2, $0.1..<$0.1 + 2) }) {
+                        return Self.lot(block, o)
+                    }
+                case (2, 4):
+                    if free(block, 2..<4, 0..<4) { return Self.lot(block, (2, 0)) }
+                case (4, 2):
+                    if free(block, 0..<4, 2..<4) { return Self.lot(block, (0, 2)) }
+                default:                                   // 4×4 and any unknown footprint: a whole block
+                    if free(block, 0..<4, 0..<4) { return Self.lot(block, (0, 0)) }
                 }
             }
         }
@@ -104,8 +151,15 @@ public struct TownLayout: Codable, Equatable, Sendable {
 
     @discardableResult
     public mutating func place(_ entry: CatalogEntry) -> Placement {
-        let size = max(1, entry.footprint.first ?? 1)
-        let p = Placement(catalogId: entry.id, origin: nextOrigin(size: size), size: size)
+        let w = max(1, entry.footprint.first ?? 1)
+        let d = max(1, entry.footprint.count > 1 ? entry.footprint[1] : w)
+        let p: Placement
+        switch (w, d) {
+        case (1, 1), (2, 2), (2, 4), (4, 2), (4, 4):
+            p = Placement(catalogId: entry.id, origin: nextOrigin(width: w, depth: d), size: w, rows: d)
+        default:                                          // unknown footprint: a whole block (see the type's doc)
+            p = Placement(catalogId: entry.id, origin: nextOrigin(width: 4, depth: 4), size: min(w, 4), rows: min(d, 4))
+        }
         placements.append(p)
         return p
     }

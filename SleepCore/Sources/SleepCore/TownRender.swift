@@ -110,7 +110,7 @@ public enum TownRender {
 
         // Buildings (painter's order by the front-most covered tile, plan §3.3).
         for (i, b) in town.buildings.enumerated() {
-            let fp = b.placement.size
+            let fp = b.placement.footprintKey
             let (x, z) = b.placement.centre
             let depth = Double(b.placement.depth) * 10
             switch b.state {
@@ -119,10 +119,10 @@ public enum TownRender {
             case .unfinished:
                 sprites += instance(b.buildingId, catalog, x: x, z: z, z0: depth, layer: .object,
                                     reveal: unfinishedReveal, index: i).map { [$0] } ?? []
-                sprites += instance("o-scaffold-\(fp)", catalog, x: x, z: z, z0: depth + 1, layer: .object).map { [$0] } ?? []
+                sprites += instance(catalog.overlayId("o-scaffold", footprintKey: fp), catalog, x: x, z: z, z0: depth + 1, layer: .object).map { [$0] } ?? []
             case .ruins:
                 let old = daysBetween(b.nightKey, today, calendar) >= flowersAfterDays
-                let id = old ? "o-ruin-flowers-\(fp)" : "o-ruin-\(fp)"
+                let id = catalog.overlayId(old ? "o-ruin-flowers" : "o-ruin", footprintKey: fp)
                 sprites += instance(id, catalog, x: x, z: z, z0: depth, layer: .object, index: i).map { [$0] } ?? []
             }
         }

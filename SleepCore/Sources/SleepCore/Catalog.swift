@@ -27,6 +27,13 @@ public struct CatalogEntry: Codable, Hashable, Sendable, Identifiable {
     public let anchor: [Double]
     public let connects: String?
 
+    /// The footprint as it appears in overlay ids: "1", "2", "4" for squares, "2x4" / "4x2" otherwise (a missing depth
+    /// = the width, so a one-number footprint is square).
+    public var footprintKey: String {
+        let w = max(1, footprint.first ?? 1)
+        return Placement.footprintKey(width: w, depth: max(1, footprint.count > 1 ? footprint[1] : w))
+    }
+
     /// Display name for a language code ("sk", "cs", "en", …); Czech falls back to Slovak, unknown languages to English,
     /// then Slovak.
     public func name(_ lang: String) -> String {
@@ -63,6 +70,13 @@ public struct Catalog: Sendable {
     }
 
     public subscript(id: String) -> CatalogEntry? { byId[id] }
+
+    /// The overlay sprite id for a footprint key: `o-site-4`, `o-scaffold-2x4`, … If an older catalog lacks that overlay,
+    /// the "2" variant is used (never a missing sprite); "1" is always taken as it is.
+    public func overlayId(_ base: String, footprintKey key: String) -> String {
+        let id = "\(base)-\(key)"
+        return key == "1" || self[id] != nil ? id : "\(base)-2"
+    }
 
     /// Entries that can be built at night (levels 1…4).
     public func buildable(level: Int) -> [CatalogEntry] {
