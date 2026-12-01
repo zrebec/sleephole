@@ -38,10 +38,10 @@ by build – the roadmap is plan §0b.
    **Done:** 14a (coins by the player's level, B62, the 8-min quick night; install A 26 Nov) and W7 14b1 – 14b4 (the Watch buzz
    25s before the alarm, the power heartbeat, the safety switch only on Today; the first W7 real night 28 → 29 ✓). The build 14
    page https://claude.ai/artifact/6JuUbzwX7xmrkNdo88UtsA is 25 / 25 ✓ (store `state/answers`, prefix `b14.`).
-   **14d (B49, his rule: no text hidden) and 14e1 (B48 shake recorder, Debug only) done and merged 29 Nov → install D on his word**
-   (Debug, in the day, never after his bedtime 21:30), then his checks on the build page (B49, the Shake lab, shakes on real
-   mornings). **B63** (a build 14 regression: at AX XXXL the alarm screen's code field is under the tab bar, no scroll) – Opus
-   proposes fixing it in build 14; his word.
+   **14d (B49, his rule: no text hidden) and 14e1 (B48 shake recorder, Debug only) done and merged 29 Nov → install D on his phone 1 Dec 07:59**
+   (Debug, store identical before / after), then his checks on the build page (B49, the Shake lab, shakes on real
+   mornings). **B63** (a build 14 regression: at AX XXXL the alarm screen's code field is under the tab bar, no scroll) – his
+   yes 1 Dec: fixed in build 14 as step 14f (after install D).
    **Shops – his pick 29 Nov 05:33 (https://claude.ai/artifact/V2YGsUGFuwfGM88usAfTtw, prefix `sh14.`): option B, every shop in
    build 14 (+3 – 4 days):** SC5 the 4×4 glass centre at L3, SC1 a with a glass entrance, RP1 in both colours at L2 with a flat
    roof + skylights (his note), generic signs, cat names in the app; town needs later; both centres SC5 + SC1 a (his answer).
