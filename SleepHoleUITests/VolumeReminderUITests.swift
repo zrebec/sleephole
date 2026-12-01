@@ -65,7 +65,11 @@ final class VolumeReminderUITests: XCTestCase {
         // At AX5 the panel's own texts already fill the first screen (the same without the volume line – 13ad screenshots
         // on the 16 Pro and the 17e): the screen scrolls. The line sits BELOW the panel, so it never pushes the field down.
         XCTAssertLessThan(field.frame.minY, note(app, "The sound is off").frame.minY, "the line is above the code field")
-        if !field.isHittable { app.swipeUp() }
+        // B63: the screen DOES scroll, but on the current simulator the first synthesized swipe is sometimes ignored
+        // (also on build 13's code) – swipe the scroll view itself and try up to three times before calling it out of reach.
+        let scroll = app.scrollViews.firstMatch
+        var tries = 0
+        while !field.isHittable && tries < 3 { scroll.swipeUp(); tries += 1 }
         XCTAssertTrue(field.isHittable, "the code field is out of reach")
     }
 }
