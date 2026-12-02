@@ -1593,28 +1593,6 @@
         }
       }
     },
-    "Every building has residents and the town grows with them.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Every building has residents and the town grows with them."
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Každá budova má obyvateľov a mesto podľa nich rastie."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Každá budova má obyvatele a město s nimi roste."
-          }
-        }
-      }
-    },
     "Every night builds something": {
       "localizations": {
         "en": {
@@ -13867,28 +13845,6 @@
         }
       }
     },
-    "parks, lit streets, museums, libraries": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "parks, lit streets, museums, libraries"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "parky, osvetlené ulice, múzeá, knižnice"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "parky, osvětlené ulice, muzea, knihovny"
-          }
-        }
-      }
-    },
     "rang at %@": {
       "localizations": {
         "en": {
@@ -13995,28 +13951,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "sprites/catalog.json chybí v balíku appky"
-          }
-        }
-      }
-    },
-    "town hall, school, fire station, police, hospital": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "town hall, school, fire station, police, hospital"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "radnica, škola, hasiči, polícia, nemocnica"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "radnice, škola, hasiči, policie, nemocnice"
           }
         }
       }
@@ -26931,6 +26865,248 @@
           "stringUnit": {
             "state": "translated",
             "value": "iOS třesení: zrušeno"
+          }
+        }
+      }
+    },
+    "New in town: %@! I already know where they keep the balls of yarn 🧶": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New in town: %@! I already know where they keep the balls of yarn 🧶"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nové v meste: %@! Už viem, kde majú klbká 🧶"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nové ve městě: %@! Už vím, kde mají klubíčka 🧶"
+          }
+        }
+      }
+    },
+    "%@ – I went window-shopping there today. I bought nothing, but I sniffed everything 🛍️": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ – I went window-shopping there today. I bought nothing, but I sniffed everything 🛍️"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ – dnes som tam obzerala výklady. Nič som nekúpila, ale všetko som oňuchala 🛍️"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ – dnes jsem tam okukovala výlohy. Nic jsem nekoupila, ale všechno jsem očichala 🛍️"
+          }
+        }
+      }
+    },
+    "Next building": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next building"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ďalšia budova"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Další budova"
+          }
+        }
+      }
+    },
+    "Shops": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shops"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obchody"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obchody"
+          }
+        }
+      }
+    },
+    "Next night builds: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next night builds: %@"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ďalšia noc postaví: %@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Další noc postaví: %@"
+          }
+        }
+      }
+    },
+    "Nothing chosen – the draw is random.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing chosen – the draw is random."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nič nevybrané – žrebuje sa náhodne."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nic nevybráno – losuje se náhodně."
+          }
+        }
+      }
+    },
+    "The next night – a test night too – builds this building once, then the draw is random again. The night and its coins count as usual. A level above yours is ignored. Developer builds only.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The next night – a test night too – builds this building once, then the draw is random again. The night and its coins count as usual. A level above yours is ignored. Developer builds only."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ďalšia noc – aj testovacia – postaví túto budovu raz, potom sa zase žrebuje náhodne. Noc a jej mince sa počítajú ako zvyčajne. Úroveň nad tvojou sa ignoruje. Iba vývojárske zostavy."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Další noc – i testovací – postaví tuto budovu jednou, potom se zase losuje náhodně. Noc a její mince se počítají jako obvykle. Úroveň nad tvou se ignoruje. Pouze vývojářské sestavy."
+          }
+        }
+      }
+    },
+    "parks, lit streets, museums, libraries, retail parks": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "parks, lit streets, museums, libraries, retail parks"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "parky, osvetlené ulice, múzeá, knižnice, obchodné parky"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "parky, osvětlené ulice, muzea, knihovny, obchodní parky"
+          }
+        }
+      }
+    },
+    "shop name: %@ %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ %1$@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ %1$@"
+          }
+        }
+      }
+    },
+    "Family houses, apartment blocks, high-rises and skyscrapers have residents and the town grows with them – shops, parks and public buildings have none.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Family houses, apartment blocks, high-rises and skyscrapers have residents and the town grows with them – shops, parks and public buildings have none."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rodinné domy, bytové domy, výškové budovy a mrakodrapy majú obyvateľov a mesto podľa nich rastie – obchody, parky a verejné budovy ich nemajú."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rodinné domy, bytové domy, výškové budovy a mrakodrapy mají obyvatele a město s nimi roste – obchody, parky a veřejné budovy je nemají."
+          }
+        }
+      }
+    },
+    "town hall, school, fire station, police, hospital, shopping hall, shopping centre, long retail park": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "town hall, school, fire station, police, hospital, shopping hall, shopping centre, long retail park"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "radnica, škola, hasiči, polícia, nemocnica, nákupná hala, nákupné centrum, dlhý obchodný park"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "radnice, škola, hasiči, policie, nemocnice, nákupní hala, nákupní centrum, dlouhý obchodní park"
           }
         }
       }

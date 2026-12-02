@@ -214,4 +214,15 @@ enum Fmt {
 extension CatalogEntry {
     /// Building name in the current UI language.
     var displayName: String { name(Lang.current.rawValue) }
+
+    /// The name of ONE built (or tonight's) building. A shop is named after a cat (owner 2026-12-01): "Pepper Shopping
+    /// Centre" in English, "Nákupné centrum Felix" in Slovak / Czech (the name is never declined). Every other building,
+    /// and a shop without an ordinal, keeps the plain type name.
+    func instanceName(shopOrdinal: Int?) -> String {
+        guard Shops.isShop(id), let n = shopOrdinal else { return displayName }
+        return Self.shopName(type: displayName, cat: BuddyTalkText.catName(Shops.catNameIndex(ordinal: n)))
+    }
+
+    /// The one localized format: the English text puts the cat first, the Slovak and Czech texts the type first.
+    static func shopName(type: String, cat: String) -> String { L("shop name: \(cat) \(type)") }
 }

@@ -153,7 +153,7 @@ struct I18nTests {
         #expect(catalog.entries.allSatisfy { $0.nameEN?.isEmpty == false })
         #expect(catalog["l3-police"]?.name("en") == "Police station" && catalog["l3-police"]?.name("sk") == "Polícia")
         let signs = ["l2-museum-a", "l2-museum-b", "l2-library-a", "l2-library-b", "l3-townhall", "l3-school",
-                     "l3-firestation", "l3-police", "l3-hospital"]
+                     "l3-firestation", "l3-police", "l3-hospital"] + Shops.ids      // the shops carry an English sign (build 14)
         #expect(Set(catalog.entries.filter { $0.fileEN != nil }.map(\.id)) == Set(signs))
         #expect(Set(catalog.entries.filter { $0.fileCS != nil }.map(\.id))
                 == ["l2-museum-a", "l2-museum-b", "l2-library-a", "l2-library-b", "l3-townhall", "l3-police", "l3-hospital"])

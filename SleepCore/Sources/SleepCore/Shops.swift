@@ -19,7 +19,7 @@ public enum Shops {
     }
 
     /// The app's `BuddyTalkText.catNames` has this many names (= `BuddyLine.catNameCount`).
-    public static let catNameCount = 12
+    public static let catNameCount = BuddyLine.catNameCount
 
     /// Index into the cat names for the n-th shop: the first shop is name 5 ("Pepper" / Slovak "Felix" – the name the owner
     /// saw on the candidate sign), then in order, wrapping after 12.

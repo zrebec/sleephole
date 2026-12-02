@@ -123,7 +123,7 @@ struct TownTab: View {
                                    imageProvider: { sprites.image(for: $0) },
                                    textureProvider: { sprites.texture(for: $0) },
                                    accessibilityEntries: snapshot.map { s in
-                                       TownAccessibility.entries(s, name: { model.catalog?[$0]?.displayName }, level: { model.catalog?[$0]?.level }) } ?? [],
+                                       TownAccessibility.entries(s, name: { b in model.catalog?[b.buildingId]?.instanceName(shopOrdinal: b.shopOrdinal) }, level: { model.catalog?[$0]?.level }) } ?? [],
                                    accessibilitySummary: TownAccessibility.summary(buildings: snapshot?.buildings.count ?? 0),
                                    paused: model.rest.resting || !onScreen || scenePhase != .active,
                                    onTap: { selected = $0.flatMap { snapshot?.buildings[safe: $0]?.nightKey } })
@@ -137,6 +137,11 @@ struct TownTab: View {
             .onAppear {
                 onScreen = true
                 if DevArgs.list.contains("-openTownNumbers") { showNumbers = true }          // screenshots
+                #if DEBUG
+                // screenshots: `-openShopSheet` opens the sheet of the newest shop of the town
+                if DevArgs.list.contains("-openShopSheet"),
+                   let b = snapshot?.buildings.last(where: { Shops.isShop($0.buildingId) }) { selected = b.nightKey }
+                #endif
             }
             .onDisappear { onScreen = false }
             .sheet(isPresented: $showNumbers) {
@@ -226,7 +231,7 @@ struct BuildingSheet: View {
     }
 
     private var content: some View {
-        let name = model.catalog?[building.buildingId]?.displayName ?? L("Building")
+        let name = model.catalog?[building.buildingId]?.instanceName(shopOrdinal: building.shopOrdinal) ?? L("Building")
         let spoken = TownAccessibility.sentence(of: building, name: name, level: model.catalog?[building.buildingId]?.level)
         return VStack(spacing: 10) {
             BuildingImage(id: sheetSprite, progress: building.state == .unfinished ? 0.6 : 1, maxHeight: 130)
@@ -257,7 +262,8 @@ struct BuildingSheet: View {
     }
 
     private var sheetSprite: String {
-        building.state == .ruins ? "o-ruin-\(building.placement.size)" : building.buildingId
+        guard building.state == .ruins else { return building.buildingId }
+        return model.catalog?.overlayId("o-ruin", footprintKey: building.placement.footprintKey) ?? "o-ruin-1"
     }
 }
 
