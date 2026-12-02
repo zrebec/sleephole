@@ -297,6 +297,9 @@ skúška). Skúška pohybu cez noc – od nej závisí +11 🪙, keď telefón l
 - **W5 – Apple Watch (tvoj výber 6. 11.):** jemné ťuknutie na zápästí pred budíkom cez Smart alarm vo watchOS. Je to jediná oficiálna cesta k „najprv vibrovať“. Veľká práca, až po vydaní 1.0.
 - **Potom spolu:** znova zoradiť nápady a retrospektíva; **retrospektívu za október Claude začína teraz** (commity, pamäť, stránky, dokumenty).
 - **Zvuk a batéria – zistenia z noci 11. → 12. 11. (môj návrh, čaká):** (a) keď sú pripojené Bluetooth slúchadlá alebo reproduktor, tichý zvuk, ktorý drží appku nažive, ide celú noc do nich (odhadom 3 – 8 % batérie pri svietiacej obrazovke; vypnúť ho je zmena správania, nie oprava); (b) keď je Bluetooth zariadenie pripojené aj ráno, budík appky hrá len v ňom – záchranou je systémový budík; je to otázka pre teba; (c) väčší zvukový buffer počas noci – najprv odmerať.
+- **Meno mačky na tabuli obchodu (tvoje slovo 2. 12. po teste E1):** obchody majú všeobecnú tabuľu „OBCHODY“ (tvoj
+  výber 29. 11.); appka by na ňu sama napísala meno obchodu (Felix, …, v jazyku appky) – bez nových obrázkov. Claude
+  navrhuje build 17 (živé mesto), na tvoje slovo.
 - maják ako ozdoba mesta „na pobrežie“ (tvoje slovo 28. 10. pri výbere 12 ozdôb do balíčkov) – je už vykreslený, počká na pobrežie alebo vodu v meste
 
 ## Vydanie v App Store
