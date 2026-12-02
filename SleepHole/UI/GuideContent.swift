@@ -66,8 +66,8 @@ enum GuideText {
 
     /// What each level unlocks (the level-up card).
     static var levelUnlocks: [String] {
-        [L("houses and apartment blocks"), L("parks, lit streets, museums, libraries"),
-         L("town hall, school, fire station, police, hospital"), L("skyscrapers")]
+        [L("houses and apartment blocks"), L("parks, lit streets, museums, libraries, retail parks"),
+         L("town hall, school, fire station, police, hospital, shopping hall, shopping centre, long retail park"), L("skyscrapers")]
     }
 
     struct RuleGroup: Equatable {
@@ -121,7 +121,7 @@ enum GuideText {
                 L("Consistency: every built night of the last \(Economy.consistencyWindow) (tonight included) adds \(Fmt.percent(Economy.consistencyPercentPerNight)) to the whole night – up to +\(Fmt.percent(Economy.consistencyPercentPerNight * Economy.consistencyWindow)). A night protected by a joker counts too."),
                 L("A calm hour: a whole hour between the end of the setup and the alarm with no trip out of the app, no phone use and no pause."),
                 L("Levels: nights 1–\(t[1].minBuilt) level 1, \(t[1].minBuilt + 1)–\(t[2].minBuilt) up to level 2, \(t[2].minBuilt + 1)–\(t[3].minBuilt) up to level 3, from night \(t[3].minBuilt + 1) up to level 4."),
-                L("Every building has residents and the town grows with them."),
+                L("Family houses, apartment blocks, high-rises and skyscrapers have residents and the town grows with them – shops, parks and public buildings have none."),
                 L("Renaming the town: the first name is free, a typo fix within \(m(RenamePolicy.typoWindow)), once a year free, otherwise \(coins(RenamePolicy.price)) 🪙."),
             ]),
             RuleGroup(title: L("Jokers"), items: [

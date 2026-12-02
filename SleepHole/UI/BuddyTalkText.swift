@@ -69,6 +69,8 @@ enum BuddyTalkText {
         "A cat called %@ took the lift to the skyscraper's top floor – just for the view 🐈",
         "A cat called %@ visits a different doorstep every evening, just to say goodnight 🐈",
         "Our newest building – %@ – already looks as if it had always been here.",
+        "New in town: %@! I already know where they keep the balls of yarn 🧶",
+        "%@ – I went window-shopping there today. I bought nothing, but I sniffed everything 🛍️",
         "The street lamps dim a little at bedtime, so the whole town knows it's time 🌙",
         "The milkman starts his round at dawn – so of course he goes to bed early 🥛",
         "Someone in town snores a little. Nobody minds – it sounds like a tiny purr 😺",
@@ -115,7 +117,10 @@ enum BuddyTalkText {
         return all[((i % all.count) + all.count) % all.count]
     }
 
-    static func text(for line: BuddyLine, buildingName: (String) -> String) -> String {
+    /// `instanceName` names ONE built building (id + its night): a shop is named after a cat, so the cat's lines about
+    /// "the newest" building must name exactly the building they chose. Without it the plain `buildingName` is used.
+    static func text(for line: BuddyLine, buildingName: (String) -> String,
+                     instanceName: ((String, NightKey) -> String)? = nil) -> String {
         switch line {
         case let .movedIn(id, people): L("\(buildingName(id)) already has \(people) residents.")
         case let .newSight(id): L("The whole town is talking about something new: \(buildingName(id)).")
@@ -165,7 +170,9 @@ enum BuddyTalkText {
         case let .catTale(.liftCat, n): L("A cat called \(catName(n)) took the lift to the skyscraper's top floor – just for the view 🐈")
         case let .catTale(.doorstepCat, n): L("A cat called \(catName(n)) visits a different doorstep every evening, just to say goodnight 🐈")
         case .catTale: ""
-        case let .newest(id): L("Our newest building – \(buildingName(id)) – already looks as if it had always been here.")
+        case let .newShop(id): L("New in town: \(buildingName(id))! I already know where they keep the balls of yarn 🧶")
+        case let .shopVisit(id, key): L("\(instanceName?(id, key) ?? buildingName(id)) – I went window-shopping there today. I bought nothing, but I sniffed everything 🛍️")
+        case let .newest(id, key): L("Our newest building – \(instanceName?(id, key) ?? buildingName(id)) – already looks as if it had always been here.")
         case let .chatter(k):
             switch k {
             case 0: L("Overheard on the street: “This town gets nicer every night.”")

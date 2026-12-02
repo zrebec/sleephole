@@ -322,8 +322,8 @@ Legend: **file** relative to `SleepHole/`; `{x}` = interpolation; *plural* = nee
 | Mesto a levely | Town and levels | |
 | Každá noc, ktorá postaví budovu (hotovú či rozostavanú), ťa posunie ďalej: | Every night that builds something (complete or unfinished) moves you forward: | |
 | Level 1 — obyčajné domy a bytovky – od začiatku | Level 1 — houses and apartment blocks – from the start | |
-| Level 2 — parky, osvetlené ulice, múzeá, knižnice – po {n} nociach | Level 2 — parks, lit streets, museums, libraries – after {n} nights | *plural* |
-| Level 3 — radnica, škola, hasiči, polícia, nemocnica – po {n} | Level 3 — town hall, school, fire station, police, hospital – after {n} nights | *plural* |
+| Level 2 — parky, osvetlené ulice, múzeá, knižnice, obchodné parky – po {n} nociach | Level 2 — parks, lit streets, museums, libraries, retail parks – after {n} nights | *plural* |
+| Level 3 — radnica, škola, hasiči, polícia, nemocnica – po {n} | Level 3 — town hall, school, fire station, police, hospital, shopping hall, shopping centre, long retail park – after {n} nights | *plural* |
 | Level 4 — mrakodrapy – po {n} | Level 4 — skyscrapers – after {n} nights | *plural* |
 | Mince 🪙 | Coins 🪙 | |
 | Hotová noc = {a} 🪙, rozostavaná = {b} 🪙 a každá {k}. hotová noc v rade pridá bonus +{c} 🪙. Čoskoro si za ne budeš kupovať budovy: dom {p1}, L2 {p2}, L3 {p3}, L4 {p4} 🪙. | A complete night = {a} 🪙, unfinished = {b} 🪙, and every {k}th complete night in a row adds a +{c} 🪙 bonus. Soon you'll buy buildings with them: house {p1}, L2 {p2}, L3 {p3}, L4 {p4} 🪙. | ordinal |

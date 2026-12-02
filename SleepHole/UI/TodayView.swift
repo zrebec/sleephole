@@ -357,6 +357,15 @@ extension View {
 struct FitOrScroll<Content: View>: View {
     @ViewBuilder let content: () -> Content
 
+    /// Screenshot aid `-scrollToBottom`: Debug builds only, always false in Release.
+    static var scrollToBottomForShots: Bool {
+        #if DEBUG
+        DevArgs.list.contains("-scrollToBottom")
+        #else
+        false
+        #endif
+    }
+
     var body: some View {
         GeometryReader { geo in
             ScrollView {
@@ -364,6 +373,7 @@ struct FitOrScroll<Content: View>: View {
             }
             .scrollBounceBehavior(.basedOnSize)
             .scrollDismissesKeyboard(.interactively)
+            .defaultScrollAnchor(Self.scrollToBottomForShots ? .bottom : nil)   // DEBUG screenshots: the end of the screen
         }
     }
 }
@@ -477,7 +487,7 @@ struct NightView: View {
                             .scaleEffect(compact ? 0.6 : siteScale, anchor: .top)
                             .frame(height: compact ? 190 : (siteScale < 1 ? siteNatural * siteScale : nil),
                                    alignment: .top)
-                        let buildingName = model.catalog?[rec.buildingId]?.displayName ?? ""
+                        let buildingName = model.buildingName(id: rec.buildingId, nightKey: rec.window.key, isDebug: rec.isDebug) ?? ""
                         let inSetup = model.graceEnds.map { $0 > now } ?? false
                         if inSetup && model.isNewInTown(rec) {
                             // same line as the name – nothing below may move during the setup (11b6 lesson)
@@ -792,8 +802,7 @@ struct ConstructionSite: View {
 
     /// The scaffold over the building, anchors on the same ground point and at the building's scale (plan §3.3).
     @ViewBuilder private var scaffold: some View {
-        let fp = sprites.catalog?[shownBuildingId]?.footprint.first ?? 1
-        let id = fp == 2 ? "o-scaffold-2" : "o-scaffold-1"
+        let id = overlayId("o-scaffold")
         if let b = sprites.catalog?[shownBuildingId], let sc = sprites.catalog?[id], let image = sprites.image(for: id) {
             GeometryReader { g in
                 let r = ScaffoldGeometry.frame(buildingSize: g.size, buildingPx: b.size, buildingAnchor: b.anchor,
@@ -821,8 +830,12 @@ struct ConstructionSite: View {
         }
     }
 
-    private var siteId: String {
-        (sprites.catalog?[shownBuildingId]?.footprint.first ?? 1) == 2 ? "o-site-2" : "o-site-1"
+    private var siteId: String { overlayId("o-site") }
+
+    /// The overlay (site plate, scaffold) that fits the shown building's footprint: 1, 2, 4, 2x4 (build 14).
+    private func overlayId(_ base: String) -> String {
+        guard let catalog = sprites.catalog else { return "\(base)-1" }
+        return catalog.overlayId(base, footprintKey: catalog[shownBuildingId]?.footprintKey ?? "1")
     }
 
     /// Dev aid: `-previewBuilding l3-police` overrides the building (screenshots).
@@ -856,7 +869,7 @@ struct ConstructionSite: View {
                         .frame(width: 190)
                         .offset(x: -40 + shift, y: 6)
                     BuildingImage(id: shownBuildingId, progress: shownProgress, maxHeight: 150,
-                                  label: sprites.catalog?[shownBuildingId]?.displayName)
+                                  label: sprites.catalog?[shownBuildingId]?.displayName)  // generic type name: a decorative site preview
                         .overlay { scaffold }                       // in front of the building, like in the town
                         .frame(width: 190)
                         .offset(x: -40 + shift, y: -4)
@@ -864,6 +877,9 @@ struct ConstructionSite: View {
                 .frame(width: Self.stageSize.width, height: Self.stageSize.height)
                 Text(resting ? L("Pause – the crane is resting 🌙") : L("Building in progress"))
                     .font(.headline)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(nil)
+                    .fixedSize(horizontal: false, vertical: true)     // never cut at a large text size (B49: no text hidden)
                     .foregroundStyle(.yellow)
                     .opacity(0.45 + 0.55 * breath)
                     .scaleEffect(0.97 + 0.06 * breath)
@@ -1049,7 +1065,7 @@ struct ResultView: View {
 
     var body: some View {
         if let rec = model.shownResult, let outcome = rec.outcome {
-            let name = model.catalog?[rec.buildingId]?.displayName ?? L("building")
+            let name = model.buildingName(id: rec.buildingId, nightKey: rec.window.key, isDebug: rec.isDebug) ?? L("building")
             FitOrScroll {
             VStack(spacing: 18) {
                 Text(verbatim: Fmt.resultDate(rec.window.key, nap: rec.isNap)).font(.headline)
@@ -1088,7 +1104,7 @@ struct ResultView: View {
                             .font(.footnote).cardCaption().multilineTextAlignment(.center)
                     }
                 case .ruins, .missed, .excused:
-                    BuildingImage(id: (model.catalog?[rec.buildingId]?.footprint.first ?? 1) == 2 ? "o-ruin-2" : "o-ruin-1")
+                    BuildingImage(id: model.catalog.map { $0.overlayId("o-ruin", footprintKey: $0[rec.buildingId]?.footprintKey ?? "1") } ?? "o-ruin-1")
                     Text(L("Not this time")).font(.largeTitle.bold())
                     Text(L("That's part of the town too – new chance tomorrow 🌱")).multilineTextAlignment(.center)
                 }

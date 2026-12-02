@@ -28,9 +28,9 @@ enum TownAccessibility {
 
     /// One entry per building, in the order the buildings were built (the snapshot's order). Roads and decorations are not buildings.
     /// Computed once here, never per accessibility query (13p).
-    static func entries(_ town: TownSnapshot, name: (String) -> String?, level: (String) -> Int? = { _ in nil }) -> [Entry] {
+    static func entries(_ town: TownSnapshot, name: (TownBuilding) -> String?, level: (String) -> Int? = { _ in nil }) -> [Entry] {
         town.buildings.enumerated().map { i, b in
-            let n = name(b.buildingId) ?? L("Building")
+            let n = name(b) ?? L("Building")
             return Entry(name: n, label: sentence(of: b, name: n, level: level(b.buildingId)), index: i)
         }
     }

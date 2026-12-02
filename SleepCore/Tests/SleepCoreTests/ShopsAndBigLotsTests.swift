@@ -111,7 +111,7 @@ private func result(_ i: Int, _ id: String?, _ o: Outcome) -> NightResult {
         let hall = l.place(entry("h", level: 3, fp: [2, 2]))
         #expect(TownLayout.block(hall.origin) == b[0])
         // a second long building needs another block; a wide one takes a south half
-        #expect(TownLayout.block(l.place(long).origin) == b[0] ? false : true)
+        #expect(TownLayout.block(l.place(long).origin) != b[0])
         var m = TownLayout()
         let q = m.place(wide)
         #expect(q.origin == TownLayout.lot(b[0], (0, 2)) && q.size == 4 && q.rows == 2)
@@ -269,8 +269,15 @@ private func result(_ i: Int, _ id: String?, _ o: Outcome) -> NightResult {
     }
 
     @Test func achievementsAndCoinsOfOldNightsAreIndependentOfNewEntries() throws {
-        let real = try loadRealCatalog()
-        let plus = Catalog(entries: real.entries + shopCatalog().entries.filter { real[$0.id] == nil })
+        // `real` = the catalog before the shops and the big-lot overlays (as in the golden test above, minus the
+        // o-site / o-scaffold / o-ruin overlays of the 4 and 2x4 lots), `plus` = the live catalog that holds them
+        let plus = try loadRealCatalog()
+        let real = Catalog(entries: plus.entries.filter {
+            !Shops.isShop($0.id) && ($0.kind != .building || $0.footprintKey == "1" || $0.footprintKey == "2")
+                && !($0.kind == .overlay && ($0.id.hasSuffix("-4") || $0.id.hasSuffix("-2x4")))
+        })
+        #expect(real.entries.count == 202)
+        #expect(plus.entries.count > real.entries.count)
         var rng = SeededGenerator(seed: 5)
         var history: [String] = []
         var rs: [NightResult] = []

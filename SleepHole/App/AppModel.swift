@@ -116,7 +116,7 @@ final class AppModel {
     ///   -pinSetupLeft S               DEBUG only: the setup countdown on Today shows S seconds whatever the clock says (13x screenshots)
     ///   -testNightMinutes N           with -startTestNight: a debug night of N minutes (> 30 keeps the normal night layout)
     ///   -seedNights N                 SIMULATOR ONLY: replace all nights with N fake finished nights
-    ///   -showResult [unfinished|nap]  SIMULATOR ONLY, with -seedNights (nap: also -seedNap): show the result screen of the newest complete seeded night
+    ///   -showResult [unfinished|ruins|nap]  SIMULATOR ONLY, with -seedNights (nap: also -seedNap): show the result screen of the newest complete seeded night
     ///                                 (with `unfinished`: of the newest unfinished one, which was confirmed 30 min after the alarm)
     ///   -openTab town|boxes           start on the Mesto / Boxes tab
     ///   -openBoxContents [postcards|decorations|cat|skies]   DEBUG only: open Settings > Developer > Box contents at once (11b5e)
@@ -139,7 +139,12 @@ final class AppModel {
     ///   -openingStill                 DEBUG only: the parcel opening takes the Reduce Motion path (11b4b)
     ///   -seedCoinRule                 SIMULATOR ONLY, with -seedNights: the seeded nights carry the coin-rule marker (build 14, pay by the
     ///                                 player's level); without it they stay marker-less, so older screenshots keep their numbers
-    ///   -seedTodayNight complete|unfinished|none   SIMULATOR ONLY, with -seedNights: force the newest seeded night (the one
+    ///   -seedLastBuilding <id>        SIMULATOR ONLY, with -seedNights: the newest seeded night built that catalog id (shop screenshots, 14c2)
+    ///   -openNextBuilding             DEBUG only, with -openTab settings: open Developer → Next building at once (14c3)
+    ///   -openShopSheet                DEBUG only: the Town tab opens the newest shop's sheet at once (14c2 screenshots)
+    ///   -scrollToBottom               DEBUG only: Today's FitOrScroll starts at the bottom (screenshots)
+    ///   -seedNoShops                  SIMULATOR ONLY, with -seedNights: the seeded town holds no shop (the first shop is named Felix / Pepper)
+    ///   -seedTodayNight complete|unfinished|ruins|none   SIMULATOR ONLY, with -seedNights: force the newest seeded night (the one
     ///                                 with today's key) to be complete / unfinished / absent (shop screenshots, 11b4a)
     ///   -seedBoxBefore                SIMULATOR ONLY, with -seedNights: an earlier box (price 700, no prize coins) three days ago,
     ///                                 so the shop shows the 1 000 🪙 reserve line (11b4a screenshots)
@@ -237,8 +242,15 @@ final class AppModel {
                 let day = cal.date(byAdding: .day, value: i - n, to: Date())!
                 let w = settings.schedule.window(containing: cal.startOfDay(for: day) + 12 * 3600, calendar: cal)
                 let built = i                                  // ~every night builds in the demo
-                let e = BuildingPicker.pick(maxLevel: Progression.unlockedMaxLevel(builtBefore: built), catalog: catalog,
+                var e = BuildingPicker.pick(maxLevel: Progression.unlockedMaxLevel(builtBefore: built), catalog: catalog,
                                             history: history, rng: &rng)
+                if args.contains("-seedNoShops") {                  // screenshots: the first shop is still to come
+                    while Shops.isShop(e.id) {
+                        e = BuildingPicker.pick(maxLevel: Progression.unlockedMaxLevel(builtBefore: built), catalog: catalog,
+                                                history: history, rng: &rng)
+                    }
+                }
+                if i == n - 1, let forced = value("-seedLastBuilding"), let f = catalog[forced] { e = f }   // screenshots: the newest night's building
                 if e.kind == .roadLit { town.upgradeStreets() } else { town.place(e) }
                 history.append(e.id)
                 let rec = NightRecord(window: w, buildingId: e.id, isDebug: false, setupGrace: 300,
@@ -247,7 +259,7 @@ final class AppModel {
                 var roll = Int.random(in: 0..<10, using: &rng)
                 if i == n - 1, let forced = value("-seedTodayNight") {   // the newest seeded night carries today's key
                     if forced == "none" { continue }
-                    roll = forced == "unfinished" ? 0 : 5
+                    roll = forced == "unfinished" ? 0 : forced == "ruins" ? 9 : 5
                 }
                 rec.append(.confirmed, at: w.wake + (roll == 0 ? 30 * 60 : 60))
                 rec.outcomeRaw = roll == 9 ? Outcome.ruins.rawValue : roll == 0 ? Outcome.unfinished.rawValue
@@ -415,7 +427,8 @@ final class AppModel {
         refresh()
         #if targetEnvironment(simulator)
         let wantedResult: Outcome = DevArgs.list.firstIndex(of: "-showResult").map {
-            DevArgs.list.indices.contains($0 + 1) && DevArgs.list[$0 + 1] == "unfinished" } == true ? .unfinished : .complete
+            DevArgs.list.indices.contains($0 + 1) && DevArgs.list[$0 + 1] == "unfinished" } == true ? .unfinished
+            : DevArgs.value(after: "-showResult") == "ruins" ? .ruins : .complete
         let wantsNap = DevArgs.list.firstIndex(of: "-showResult").map {
             DevArgs.list.indices.contains($0 + 1) && DevArgs.list[$0 + 1] == "nap" } == true       // with -seedNap
         if DevArgs.list.contains("-showResult"), active == nil, initialSettings == nil,
@@ -728,6 +741,60 @@ final class AppModel {
 
     func townBuilding(for key: NightKey) -> TownBuilding? {
         townSnapshot?.buildings.first { $0.nightKey == key }
+    }
+
+    #if DEBUG
+    /// Settings → Developer → Next building (owner 2026-12-01): the building the next night builds, once. Stored in
+    /// UserDefaults only – no sync, no backup – and never part of a Release build.
+    static let nextBuildingKey = "dev.nextBuildingId"
+
+    var devNextBuildingId: String? {
+        get { defaults.string(forKey: Self.nextBuildingKey) }
+        set {
+            if let newValue { defaults.set(newValue, forKey: Self.nextBuildingKey) }
+            else { defaults.removeObject(forKey: Self.nextBuildingKey) }
+        }
+    }
+
+    /// The chosen building when it exists, can be built at night (not a street light) and the player's level allows it.
+    static func nextBuildingChoice(_ id: String, catalog: Catalog, maxLevel: Int) -> CatalogEntry? {
+        guard let e = catalog[id], e.kind != .roadLit, (1...maxLevel).contains(e.level),
+              catalog.buildable(level: e.level).contains(where: { $0.id == id }) else { return nil }
+        return e
+    }
+    #endif
+
+    /// The ordinal tonight's shop would get: how many shops the town replayed from the finished real nights holds
+    /// (the same count `TownBuilder` makes when the night is finalized, so the name never changes afterwards).
+    var tonightShopOrdinal: Int { Shops.nextOrdinal(in: townSnapshot ?? buildSnapshot()) }
+
+    /// The name of a night's building (build 14): a shop is named after a cat. A night already in the town uses its
+    /// building's ordinal; tonight's night (not in the town yet) the next free one. A building without a catalog entry
+    /// has no name (nil).
+    /// `isDebug`: a developer test night is keyed by the day it starts, which may equal the key of a real finalized
+    /// night – its name never looks at the town or the records, it always gets tonight's ordinal.
+    func buildingName(id: String, nightKey: NightKey?, isDebug: Bool = false) -> String? {
+        guard let entry = catalog?[id] else { return nil }
+        guard Shops.isShop(id) else { return entry.displayName }
+        if isDebug { return entry.instanceName(shopOrdinal: tonightShopOrdinal) }
+        if let nightKey, let b = townSnapshot?.buildings.last(where: { $0.nightKey == nightKey && $0.buildingId == id }) {
+            return entry.instanceName(shopOrdinal: b.shopOrdinal)
+        }
+        // Only a night that is not in the town AND not finalized yet (the active night, an unfinalized or a debug
+        // record, or no night at all) gets the ordinal tonight's shop would get. A finalized night outside the town
+        // (missed, or ruins later excused by a joker) never builds that shop: its name must not borrow the next
+        // real shop's cat.
+        if let nightKey, active?.window.key != nightKey, nightRecord(for: nightKey) != nil { return entry.instanceName(shopOrdinal: nil) }
+        return entry.instanceName(shopOrdinal: tonightShopOrdinal)
+    }
+
+    /// The name of the NEWEST building of this catalog id in the town (the cat's sentences name "the" shop); a shop
+    /// not built yet gets tonight's name.
+    func buildingName(newest id: String) -> String? {
+        guard let entry = catalog?[id] else { return nil }
+        guard Shops.isShop(id) else { return entry.displayName }
+        let ordinal = townSnapshot?.buildings.last { $0.buildingId == id }?.shopOrdinal
+        return entry.instanceName(shopOrdinal: ordinal ?? tonightShopOrdinal)
     }
 
     /// What the night paid; the ledger is replayed once per change of the data, not once per call (L6, 13p).
@@ -1627,7 +1694,17 @@ final class AppModel {
             maxLevel: Progression.unlockedMaxLevel(builtBefore: builtNights), catalog: catalog,
             history: real.map(\.buildingId), rng: &rng)
         #if DEBUG
+        var devNote: String?
         if DevArgs.list.contains("-forceBuilding"), let had = real.last.flatMap({ catalog[$0.buildingId] }) { entry = had }
+        // Developer builds only (owner 2026-12-01): "Next building" – the next night of any kind builds the chosen
+        // building once; the key is cleared in every case, valid or not.
+        if let chosen = devNextBuildingId {
+            let used = Self.nextBuildingChoice(chosen, catalog: catalog,
+                                               maxLevel: Progression.unlockedMaxLevel(builtBefore: builtNights))
+            if let used { entry = used }
+            devNextBuildingId = nil
+            devNote = "nextBuilding id=\(chosen) used=\(used == nil ? 0 : 1)"
+        }
         #endif
         let scale = isDebug ? Self.timeScale(testNight: window, schedule: settings.schedule.window(containing: now, calendar: calendar)) : nil
         let rec = NightRecord(window: window, buildingId: entry.id, isDebug: isDebug,
@@ -1646,6 +1723,9 @@ final class AppModel {
         diagOpen(rec)                               // the track opens first: the services' own lines are kept
         startServices(for: rec)
         diagBegin(rec)
+        #if DEBUG
+        if let devNote { diag.note("dev", devNote) }
+        #endif
         armAlarm(for: rec, setupEnds: rec.window.setupEnds(start: now, rules: rec.rules))
         fx("fx_sleep", volume: 0.6)
         say(.goodNight, after: Motion.t(1.4))

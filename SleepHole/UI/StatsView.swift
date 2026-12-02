@@ -716,13 +716,13 @@ struct NightDetail: View {
     @ViewBuilder
     private func building(outcome: Outcome, record: NightRecord) -> some View {
         let b = model.townBuilding(for: key)
-        let id = b.map { $0.state == .ruins ? "o-ruin-\($0.placement.size)" : $0.buildingId }
+        let id = b.map { $0.state == .ruins ? (model.catalog?.overlayId("o-ruin", footprintKey: $0.placement.footprintKey) ?? "o-ruin-1") : $0.buildingId }
             ?? record.buildingId
         HStack(spacing: 12) {
             BuildingImage(id: id, progress: b?.state == .unfinished ? 0.6 : 1, maxHeight: 90)
                 .frame(width: 110)
             VStack(alignment: .leading, spacing: 4) {
-                Text(model.catalog?[record.buildingId]?.displayName ?? "").font(.headline)
+                Text(model.buildingName(id: record.buildingId, nightKey: key) ?? "").font(.headline)
                 Text(outcome == .complete ? L("Complete 🏢") : outcome == .unfinished ? L("Unfinished 🚧") : L("Ruins 🧱"))
                 if b?.repairedLater == true { Text(L("Repaired later 🛠️")).foregroundStyle(Color.readableGreen) }
                 if b?.completedLater == true { Text(L("Finished later 💪")).foregroundStyle(Color.readableGreen) }

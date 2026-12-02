@@ -12,13 +12,13 @@ struct BuddyTalkTextTests {
 
     private var everyLine: [BuddyLine] {
         var l: [BuddyLine] = [
-            .movedIn(buildingId: "x", people: 4), .newSight(buildingId: "x"), .waiting(buildingId: "x"), .ruined(buildingId: "x", repairsTonight: true),
+            .movedIn(buildingId: "x", people: 4), .newSight(buildingId: "x"), .newShop(buildingId: "x"), .waiting(buildingId: "x"), .ruined(buildingId: "x", repairsTonight: true),
             .ruined(buildingId: "x", repairsTonight: false),
             .streakSafe, .bedtimeSoon(at), .week, .streak(3), .newStreak, .size(.village, people: 150),
             .nextSize(missing: 5, .village), .firstNeighbours, .parks(2), .library, .museum, .tallest,
             .noFireStation, .noHospital, .noPolice, .noSchool, .noTownHall, .fireStation, .hospital, .tonight,
             .fullMoonTonight, .newMoonTonight, .longestNight, .shortestNight, .equinox, .fullMoonTomorrow,
-            .fullMoonSoon(days: 2), .newest(buildingId: "x")]
+            .fullMoonSoon(days: 2), .newest(buildingId: "x", nightKey: NightKey(year: 2026, month: 9, day: 1)), .shopVisit(buildingId: "x", nightKey: NightKey(year: 2026, month: 9, day: 1))]
         for place in OwnedPlace.allCases { l += (0..<place.variants).map { .owned(place, $0) } }
         l += CatTale.allCases.map { .catTale($0, name: 3) }
         l += MoonQuarter.allCases.map { .moonPhase($0) }

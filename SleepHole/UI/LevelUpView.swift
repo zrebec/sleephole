@@ -48,7 +48,7 @@ struct LevelUpCard: View {
     let onClose: () -> Void
 
     var body: some View {
-        let samples = Array((model.catalog?.buildable(level: level) ?? []).filter { $0.kind != .roadLit }.prefix(3))
+        let samples = Array((model.catalog?.buildable(level: level) ?? []).filter { $0.kind != .roadLit && !Shops.isShop($0.id) }.prefix(3))
         VStack(spacing: 14) {
             Text(verbatim: "🎉").font(.system(size: 54)).accessibilityHidden(true)
             Text(L("Level \(level) unlocked!")).font(.largeTitle.bold())

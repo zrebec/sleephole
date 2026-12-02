@@ -28,6 +28,7 @@ struct SettingsView: View {
     @State private var shakeLab = DevArgs.list.contains("-openShakeLab")
     /// Dev aid: `-openWeatherTest` opens Developer → Weather test at once (screenshots).
     @State private var weatherTest = DevArgs.list.contains("-openWeatherTest")
+    @State private var nextBuildingTest = DevArgs.list.contains("-openNextBuilding")   // screenshots
     /// Dev aid: `-openSyncTest` opens Developer → Sync test at once (screenshots).
     @State private var syncTest = DevArgs.list.contains("-openSyncTest")
     /// Dev aid: `-openTextsView` opens Developer → Texts at once (screenshots).
@@ -436,6 +437,7 @@ struct SettingsView: View {
                     NavigationLink(L("Plans and proposals")) { PlansView() }.id("developer")
                     NavigationLink(L("Texts")) { TextsView() }
                     NavigationLink(L("Parcel contents")) { BoxContentsView() }
+                    NavigationLink(L("Next building")) { NextBuildingView() }
                     Button(L("Quick night (8 min, \(Int(AppModel.debugGrace))s setup)")) { model.startTestNight(minutes: 8) }
                         .disabled(nightRunning)
                     Button(L("Test night (30 min, \(Int(AppModel.debugGrace))s setup)")) { model.startTestNight(minutes: 30) }
@@ -500,6 +502,7 @@ struct SettingsView: View {
             .navigationDestination(isPresented: $preAlarmLab) { PreAlarmLabView() }
             .navigationDestination(isPresented: $shakeLab) { ShakeLabView() }
             .navigationDestination(isPresented: $weatherTest) { WeatherTestView() }
+            .navigationDestination(isPresented: $nextBuildingTest) { NextBuildingView() }
             .navigationDestination(isPresented: $syncTest) { SyncTestView() }
             .navigationDestination(isPresented: $textsView) { TextsView() }
             .navigationDestination(isPresented: $boxContents) { BoxContentsView() }

@@ -35,6 +35,45 @@ import Testing
         #expect(!lines(input(last: last(.missed, id: nil))).contains { $0.tier == 1 })
     }
 
+    @Test func shopLines() {
+        let shop = "l3-shopping-centre"
+        // the morning after a finished shop: newShop replaces newSight (a shop has no residents)
+        let morning = lines(input(last: last(.complete, id: shop, res: 0)))
+        #expect(morning.contains(.newShop(buildingId: shop)))
+        #expect(!morning.contains(.newSight(buildingId: shop)))
+        #expect(BuddyLine.newShop(buildingId: shop).tier == 1 && BuddyLine.newShop(buildingId: shop).isNews)
+        // a park keeps newSight, a house keeps movedIn
+        #expect(lines(input(last: last(.complete, id: "l2-park-small", res: 0))).contains(.newSight(buildingId: "l2-park-small")))
+        #expect(!lines(input(last: last(.complete, id: "l2-park-small", res: 0))).contains(.newShop(buildingId: "l2-park-small")))
+        // the occasional line: the newest complete shop, tier 4 (like `newest`), one candidate only, never from ruins / unfinished
+        let t = town([("l1-house-a", .complete), ("l2-retail-park-a", .complete), (shop, .complete), ("l3-shopping-hall", .ruins)])
+        let visits = lines(input(town: t)).filter { if case .shopVisit = $0 { true } else { false } }
+        let k3 = NightKey(year: 2026, month: 9, day: 3)
+        #expect(visits == [.shopVisit(buildingId: shop, nightKey: k3)])
+        #expect(BuddyLine.shopVisit(buildingId: shop, nightKey: k3).tier == 4 && !BuddyLine.shopVisit(buildingId: shop, nightKey: k3).isNews)
+        // the line carries WHICH building: a later ruin of the same id (night 3) must not take over the complete one (night 1)
+        let shadow = town([("l2-retail-park-a", .complete), ("l1-house-a", .complete), ("l2-retail-park-a", .ruins)])
+        let k1 = NightKey(year: 2026, month: 9, day: 1)
+        #expect(lines(input(town: shadow)).contains(.shopVisit(buildingId: "l2-retail-park-a", nightKey: k1)))
+        #expect(!lines(input(town: shadow)).contains { if case .shopVisit(_, let k) = $0 { k != k1 } else { false } })
+        // `newest` skips a newer ruin and names the standing one by its night
+        let shadow2 = town([("l2-retail-park-a", .complete), ("l1-house-a", .ruins), ("l2-retail-park-a", .ruins)])
+        #expect(lines(input(town: shadow2)).contains(.newest(buildingId: "l2-retail-park-a", nightKey: k1)))
+        let notComplete = town([("l1-house-a", .complete), ("l3-shopping-hall", .unfinished), ("l2-retail-park-b", .ruins)])
+        #expect(!lines(input(town: notComplete)).contains { if case .shopVisit = $0 { true } else { false } })
+        #expect(!lines(input(town: town([("l1-house-a", .complete)]))).contains { if case .shopVisit = $0 { true } else { false } })
+        // not on the morning the shop was built (night key == today): the morning line speaks then
+        var built = TownSnapshot()
+        built.buildings.append(TownBuilding(placement: Placement(catalogId: shop, origin: Cell(0, 0), size: 4, rows: 4),
+                                            nightKey: NightKey(year: 2026, month: 10, day: 14), buildingId: shop, state: .complete))
+        #expect(!lines(input(town: built, last: last(.complete, id: shop, res: 0))).contains { if case .shopVisit = $0 { true } else { false } })
+    }
+
+    @Test func shopCatNamesShareTheBuddysNameCount() {
+        #expect(Shops.catNameCount == BuddyLine.catNameCount)
+        #expect((0..<30).allSatisfy { (0..<BuddyLine.catNameCount).contains(Shops.catNameIndex(ordinal: $0)) })
+    }
+
     private func ruinTown(older: [(String, BuildingState)] = [], lastId: String = "l1-house-a",
                           catalogId: String? = nil, lastDay: Int = 14) -> TownSnapshot {
         var t = TownSnapshot()
@@ -218,7 +257,7 @@ import Testing
 
     @Test func newestBuildingRules() {
         func newest(_ l: [BuddyLine]) -> String? {
-            for x in l { if case let .newest(id) = x { return id } }
+            for x in l { if case let .newest(id, _) = x { return id } }
             return nil
         }
         // town() gives night keys 2026-09-(n+1): the last one is the newest
@@ -233,7 +272,7 @@ import Testing
                                         nightKey: NightKey(year: 2026, month: 10, day: 14), buildingId: "l1-house-b", state: .complete))
         #expect(newest(lines(input(day: 14, town: t))) == nil)
         #expect(newest(lines(input(day: 15, town: t))) == "l1-house-b")
-        #expect(BuddyLine.newest(buildingId: "x").tier == 4)
+        #expect(BuddyLine.newest(buildingId: "x", nightKey: NightKey(year: 2026, month: 9, day: 1)).tier == 4)
     }
 
     @Test func chatterCountIsSeven() {

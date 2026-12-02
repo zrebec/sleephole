@@ -6,6 +6,8 @@ public enum BuddyLine: Hashable, Sendable {
     // tier 1 – last night (the morning after only)
     case movedIn(buildingId: String, people: Int)
     case newSight(buildingId: String)
+    /// Build 14 (14c3): a shop was finished last night – in place of `newSight` (shops have no residents).
+    case newShop(buildingId: String)
     case waiting(buildingId: String)
     case ruined(buildingId: String, repairsTonight: Bool)
     case streakSafe
@@ -28,7 +30,9 @@ public enum BuddyLine: Hashable, Sendable {
     // tier 4 – step 13d: what the standing buildings and their cats say
     case owned(OwnedPlace, Int)
     case catTale(CatTale, name: Int)
-    case newest(buildingId: String)
+    case newest(buildingId: String, nightKey: NightKey)
+    /// Build 14 (14c3): the newest finished shop, mentioned now and then on a later day (one candidate, like `newest`).
+    case shopVisit(buildingId: String, nightKey: NightKey)
     // tier 2/4/5 – the real sky (phase and date only, phase 8f)
     case fullMoonTonight, newMoonTonight, longestNight, shortestNight, equinox
     case fullMoonTomorrow, fullMoonSoon(days: Int)
@@ -45,12 +49,12 @@ public enum BuddyLine: Hashable, Sendable {
 
     public var tier: Int {
         switch self {
-        case .movedIn, .newSight, .waiting, .ruined, .streakSafe: 1
+        case .movedIn, .newSight, .newShop, .waiting, .ruined, .streakSafe: 1
         case .bedtimeSoon, .fullMoonTonight, .newMoonTonight, .longestNight, .shortestNight, .equinox: 2
         case .week, .streak, .newStreak: 3
         case .size, .nextSize, .firstNeighbours, .parks, .library, .museum, .tallest,
              .noFireStation, .noHospital, .noPolice, .noSchool, .noTownHall, .fireStation, .hospital,
-             .fullMoonTomorrow, .fullMoonSoon, .owned, .newest: 4
+             .fullMoonTomorrow, .fullMoonSoon, .owned, .newest, .shopVisit: 4
         case let .catTale(tale, _): tale == .doorstepCat ? 5 : 4
         case .chatter, .tonight, .moonPhase: 5
         }
@@ -203,7 +207,8 @@ public enum BuddyTalk {
             switch n.outcome {
             case .complete:
                 if let id = n.buildingId {
-                    c.append(n.residents > 0 ? .movedIn(buildingId: id, people: n.residents) : .newSight(buildingId: id))
+                    if n.residents > 0 { c.append(.movedIn(buildingId: id, people: n.residents)) }
+                    else { c.append(Shops.isShop(id) ? .newShop(buildingId: id) : .newSight(buildingId: id)) }
                 }
             case .unfinished:
                 if let id = n.buildingId { c.append(.waiting(buildingId: id)) }
@@ -261,9 +266,14 @@ public enum BuddyTalk {
         for tale in CatTale.allCases where tale.isAvailable(standing: standingIds) {
             c.append(.catTale(tale, name: tale.nameIndex(day: today)))
         }
+        // build 14 (14c3): one line about the newest finished shop – never on the morning it was built (`newShop` says it)
+        if let shop = standing.filter({ $0.state == .complete && Shops.isShop($0.buildingId) && $0.nightKey != today })
+            .max(by: { $0.nightKey < $1.nightKey }) {
+            c.append(.shopVisit(buildingId: shop.buildingId, nightKey: shop.nightKey))
+        }
         if i.town.buildings.count >= 2, let newest = standing.max(by: { $0.nightKey < $1.nightKey }),
            newest.nightKey != today {
-            c.append(.newest(buildingId: newest.buildingId))
+            c.append(.newest(buildingId: newest.buildingId, nightKey: newest.nightKey))
         }
         // tier 5
         for k in 0..<BuddyLine.chatterCount { c.append(.chatter(k)) }
