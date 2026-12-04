@@ -393,9 +393,13 @@ private struct MinHeightLayout: Layout {
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         guard let child = subviews.first else { return }
         // content without a Spacer stays centred, as `ViewThatFits` did (the result screen); with one it fills
-        let size = child.sizeThatFits(ProposedViewSize(width: bounds.width, height: bounds.height))
-        child.place(at: CGPoint(x: bounds.minX, y: bounds.minY + max(0, bounds.height - size.height) / 2),
-                    anchor: .topLeading, proposal: ProposedViewSize(width: bounds.width, height: size.height))
+        // 14g: never give the child less than its own ideal height – a shorter proposal squeezed flexible Texts
+        // (the result screen's date line) to one line ending in "…"
+        let ideal = child.sizeThatFits(ProposedViewSize(width: bounds.width, height: nil))
+        let size = child.sizeThatFits(ProposedViewSize(width: bounds.width, height: max(bounds.height, ideal.height)))
+        let height = max(size.height, ideal.height)
+        child.place(at: CGPoint(x: bounds.minX, y: bounds.minY + max(0, bounds.height - height) / 2),
+                    anchor: .topLeading, proposal: ProposedViewSize(width: bounds.width, height: height))
     }
 }
 
@@ -1070,6 +1074,7 @@ struct ResultView: View {
             VStack(spacing: 18) {
                 Text(verbatim: Fmt.resultDate(rec.window.key, nap: rec.isNap)).font(.headline)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)       // 14g: never cut to one line with "…"
                 if rec.isNap {
                     Text(verbatim: outcome == .complete ? "😴" : outcome == .unfinished ? "🥱" : "🧸").font(.system(size: 90))
                         .popIn(delay: 0.1)
@@ -1182,19 +1187,27 @@ struct ResultView: View {
 struct CoinReceiptView: View {
     let receipt: Economy.Receipt
     @Environment(\.dynamicTypeSize) private var typeSize
-    /// The width cap grows with the text size (the receipt is `.footnote`); 320 pt at the default size.
-    @ScaledMetric(relativeTo: .footnote) private var maxWidth: CGFloat = 320
+    /// The width cap grows with the text size (the receipt is `.footnote`); 360 pt at the default size (14g: was 320, "×1.18" fell onto its own line).
+    @ScaledMetric(relativeTo: .footnote) private var maxWidth: CGFloat = 360
 
     /// One row: label left, amount right; at accessibility sizes the amount goes under the label so nothing wraps mid-word.
-    @ViewBuilder private func row(_ label: Text, _ amount: String) -> some View {
+    /// 14g: the icon is its own view, so a label that wraps hangs under the label text, not under the icon.
+    private func labelWithIcon(_ label: Text, _ icon: String) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 4) {
+            Text(verbatim: icon)
+            label.fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    @ViewBuilder private func row(_ label: Text, _ icon: String, _ amount: String) -> some View {
         if typeSize.isAccessibilitySize {
             VStack(alignment: .leading, spacing: 2) {
-                label.fixedSize(horizontal: false, vertical: true)
+                labelWithIcon(label, icon)
                 Text(verbatim: amount).monospacedDigit()
             }.frame(maxWidth: .infinity, alignment: .leading)
         } else {
             HStack(alignment: .firstTextBaseline, spacing: 12) {
-                label.fixedSize(horizontal: false, vertical: true)
+                labelWithIcon(label, icon)
                 Spacer(minLength: 8)
                 Text(verbatim: amount).monospacedDigit().fixedSize()
             }
@@ -1234,7 +1247,7 @@ struct CoinReceiptView: View {
     var body: some View {
         VStack(spacing: 2) {
             ForEach(Array(receipt.lines.enumerated()), id: \.offset) { _, line in
-                row(Text(verbatim: "\(icon(line.kind)) \(text(line.kind))"), "+\(line.amount) 🪙")
+                row(Text(verbatim: text(line.kind).replacingOccurrences(of: " ×", with: "\u{00A0}×")), icon(line.kind), "+\(line.amount) 🪙")
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(L("\(text(line.kind)), plus \(line.amount) coins"))
             }
