@@ -70,7 +70,7 @@ shot_town()          { shoot 01-town 5 light "" -- -seedNights ${TOWN_N:-40} -op
 shot_today()         { shoot 02-today 0 light "$(pick_tz 13:50)" -- -seedNights 60 -skyCity "$CITY" -skyTime 13:50 -weather clear -weatherTemp 15; }
 # the night: the app's time zone is shifted so that the clock reads late evening; N minutes -> believable alarm time
 shot_night()         { shoot 03-night 15 light "$(pick_tz 23:10)" -- -startTestNight -testNightMinutes ${NIGHT_MIN:-450} -previewProgress 0.6 -buddy asleep -fakeVolume 0.8; }
-shot_morning()       { shoot 04-morning 10 light "" -- -seedNights 60 -showResult; }
+shot_morning()       { shoot 04-morning 10 light "" -- -seedNights 60 -seedCoinRule -showResult; }
 shot_stats()         { shoot 05-stats 0 light "" -- -seedNights 60 -openTab stats -sleepSim 18 -healthOn; }
 shot_town_night()    { shoot 06-town-night 5 dark "" -- -seedNights ${TOWN_NIGHT_N:-100} -openTab town -townFit -skyTime 21:45; }
 shot_today_evening() { shoot 07-today-evening 0 dark "$(pick_tz 22:27)" -- -seedNights 60 -skyCity "$CITY" -skyTime 22:27 -skyBody moon -skyArc 0.36 -skyMoon 0.6; }
