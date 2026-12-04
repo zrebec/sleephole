@@ -50,8 +50,9 @@ by build – the roadmap is plan §0b.
    (Ultracode), 2×2 + 2×4 (the new Long Retail Park, L3) + 4×4, the names "Nákupné centrum Felix", a Debug-only "Next building"
    switch so a shop comes tomorrow; install only what passed (plan §10 14c2 + 14c3).** **14c2 + 14c3 done overnight 1 → 2 Dec**
    (merge `ab40e43`, every test green); his night of 1 Dec 22:09 confirmed in the journal (no stricter rule – his word).
-   **Install E on his phone 2 Dec 07:06** (Debug, store identical before / after); **E1 ✓ 2 Dec, E2 ✓ 3 Dec (the shopping centre in his town)** → his checks E3 – E6 and D1 – D3 on the build page → 14e2 (Opus recommends build 16 – his word)
-   (the detector from his recordings; cut line build 16) → 14z. **His rule: released only when every test on its page is ✓.**
+   **Install E on his phone 2 Dec 07:06** (Debug, store identical before / after); **E1 ✓ 2 Dec, E2 ✓ 3 Dec (the shopping centre in his town), E3 + E4 ✓ (page 29 / 34)**; his 4 Dec "všetko OK … R14 dnes von" = his
+   yes to 14e2 + D2 / D3 → build 16 and the 14z go (plan §12 2026-12-04) → open: his E5, E6, D1; **14g proposed** (the English result
+   date line is cut off – his pick A / B / C); his yes on the review-notes field; then the upload, the testers and the PR. **His rule: released only when every test on its page is ✓.**
 
 ## Standing notes for Opus (never list them to the owner – his wish 2026-11-09)
 
