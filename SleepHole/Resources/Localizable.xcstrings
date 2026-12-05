@@ -8481,28 +8481,6 @@
         }
       }
     },
-    "Pause · free": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pause · free"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pauza · zadarmo"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pauza · zdarma"
-          }
-        }
-      }
-    },
     "Pause – the crane is resting 🌙": {
       "localizations": {
         "en": {
@@ -27107,6 +27085,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "radnice, škola, hasiči, policie, nemocnice, nákupní hala, nákupní centrum, dlouhý obchodní park"
+          }
+        }
+      }
+    },
+    "Night sounds": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Night sounds"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nočné zvuky"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noční zvuky"
           }
         }
       }

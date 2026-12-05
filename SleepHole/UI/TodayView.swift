@@ -462,7 +462,7 @@ struct NightView: View {
                 // morning: the confirm panel needs room → smaller site, so the screen still fits without scrolling
                 let compact = rec.window.canConfirm(at: now)
                 FitOrScroll {
-                VStack(spacing: compact ? 12 : 16) {
+                VStack(spacing: 12) {                // 14h: 12 (was 16 outside the morning) – the red "Cancel night" button is taller than the old footnote
                     // well below the Dynamic Island – it grows when e.g. a podcast plays (owner 2026-09-30)
                     Text(Fmt.time(now)).font(.system(size: compact ? 52 : 64, weight: .thin, design: .rounded))
                         .padding(.top, compact ? 24 : 36)
@@ -535,29 +535,16 @@ struct NightView: View {
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                     }
-                    Button { soundSheet = true } label: {
-                        if let s = model.sleepSound, s.endsAt.map({ $0 > now }) ?? true {
-                            Label(s.endsAt.map { L("\(s.ambience.title) · until \(Fmt.time($0))") } ?? L("\(s.ambience.title) · all night"),
-                                  systemImage: "waveform")
-                        } else {
-                            Label(L("Sleep sound"), systemImage: "headphones")
-                        }
-                    }
-                    .buttonStyle(.bordered)
-                    .sheet(isPresented: $soundSheet) {
-                        SleepSoundSheet().presentationDetents(DevArgs.list.contains("-openSoundSheet") ? [.large] : [.height(330)])
-                    }
-                    pauseButton(now: now)
+                    nightButtons(now: now)
                     if rec.window.canConfirm(at: now) {
                         ConfirmPanel()
                     }
                     Spacer(minLength: 0)
                         .background(GeometryReader { g in Color.clear.preference(key: NightFitKey.self, value: NightFit(slack: g.size.height)) })
                     Button(role: .destructive) { confirmAbandon = true } label: {
-                        Text(rec.isNap ? L("End nap") : L("Cancel night"))
-                            .padding(.vertical, 13).contentShape(Rectangle()).padding(.vertical, -13)   // a bigger hit area, same layout (13e2)
+                        Text(rec.isNap ? L("End nap") : L("Cancel night")).multilineTextAlignment(.center)
                     }
-                        .font(.footnote)
+                        .buttonStyle(.borderedProminent).tint(.red)   // 14h: a real button, white on red, like the others
                         .confirmationDialog(rec.isNap ? L("End the nap? It won't earn coins.")
                                                       : L("End tonight early? The building stays as a ruin – a good night repairs it later 🛠️"),
                                             isPresented: $confirmAbandon, titleVisibility: .visible) {
@@ -656,13 +643,63 @@ struct NightView: View {
         }
     }
 
-    /// "🌙 Pause" (D17): shown once the setup is over; the first pause of a night is free, the next ones cost coins.
+    /// 14h: "Night sounds" and "Pause · 0 🪙" side by side (one under the other when they do not fit – never cut).
+    /// The sheet and the dialog hang on the container, so both layouts share them.
     @ViewBuilder
-    private func pauseButton(now: Date) -> some View {
+    private func nightButtons(now: Date) -> some View {
         let block = model.pauseBlock(at: now)
+        VStack(spacing: 12) {
+            if block == nil {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 12) { soundButton(now: now); pauseButton }
+                    VStack(spacing: 12) { soundButton(now: now); pauseButton }
+                }
+            } else {
+                soundButton(now: now)
+                pauseNote(block, now: now)
+            }
+        }
+        .sheet(isPresented: $soundSheet) {
+            SleepSoundSheet().presentationDetents(DevArgs.list.contains("-openSoundSheet") ? [.large] : [.height(330)])
+        }
+        .confirmationDialog(L("Start a pause?"), isPresented: $confirmPause, titleVisibility: .visible) {
+            let price = model.nextPausePrice
+            Button(price > 0 ? L("Start the pause for \(price) 🪙") : L("Start the pause")) { model.startPause() }
+            Button(L("Cancel"), role: .cancel) {}
+        } message: {
+            let price = model.nextPausePrice
+            Text(price > 0
+                 ? L("For \(Plural.pauseLength(model.pauseLength)) you can leave SleepHole. This pause costs \(price) 🪙.")
+                 : L("For \(Plural.pauseLength(model.pauseLength)) you can leave SleepHole. The first pause of a night is free – a night without any pause pays +\(PausePolicy.undisturbedBonus) 🪙."))
+        }
+    }
+
+    private func soundButton(now: Date) -> some View {
+        Button { soundSheet = true } label: {
+            if let s = model.sleepSound, s.endsAt.map({ $0 > now }) ?? true {
+                Label(s.endsAt.map { L("\(s.ambience.title) · until \(Fmt.time($0))") } ?? L("\(s.ambience.title) · all night"),
+                      systemImage: "waveform").multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+            } else {
+                Label(L("Night sounds"), systemImage: "headphones").multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .buttonStyle(.bordered)
+    }
+
+    /// "🌙 Pause" (D17): shown once the setup is over; the first pause of a night is free ("Pause · 0 🪙"), the next ones cost coins.
+    private var pauseButton: some View {
+        Button { confirmPause = true } label: {
+            Label(L("Pause · \(model.nextPausePrice) 🪙"), systemImage: "moon.zzz.fill").multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+        }
+        .buttonStyle(.bordered)
+    }
+
+    /// The notes that stand in for the pause button (no pause fits any more / not enough coins).
+    @ViewBuilder
+    private func pauseNote(_ block: PausePolicy.Block?, now: Date) -> some View {
         let price = model.nextPausePrice
         switch block {
-        case .nap?, .collapsed?, .setup?, .running?:
+        case .nap?, .collapsed?, .setup?, .running?, nil:
             EmptyView()
         case .tooLate(let opens)?:
             // only until confirming opens – afterwards the line would be stale ("from 6:30" at 6:40)
@@ -672,19 +709,6 @@ struct NightView: View {
             }
         case .notEnoughCoins(let missing)?:
             Text(L("🌙 Next pause: \(price) 🪙 (\(missing) 🪙 short)")).font(.footnote).foregroundStyle(.secondary)
-        case nil:
-            Button { confirmPause = true } label: {
-                Label(price > 0 ? L("Pause · \(price) 🪙") : L("Pause · free"), systemImage: "moon.zzz.fill")
-            }
-            .buttonStyle(.bordered)
-            .confirmationDialog(L("Start a pause?"), isPresented: $confirmPause, titleVisibility: .visible) {
-                Button(price > 0 ? L("Start the pause for \(price) 🪙") : L("Start the pause")) { model.startPause() }
-                Button(L("Cancel"), role: .cancel) {}
-            } message: {
-                Text(price > 0
-                     ? L("For \(Plural.pauseLength(model.pauseLength)) you can leave SleepHole. This pause costs \(price) 🪙.")
-                     : L("For \(Plural.pauseLength(model.pauseLength)) you can leave SleepHole. The first pause of a night is free – a night without any pause pays +\(PausePolicy.undisturbedBonus) 🪙."))
-            }
         }
     }
 }
