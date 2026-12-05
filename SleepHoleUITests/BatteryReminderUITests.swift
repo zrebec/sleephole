@@ -108,4 +108,56 @@ final class BatteryReminderUITests: XCTestCase {
                  extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL", "-scrollToBottom"], wait: 12)
         }
     }
+
+    /// 14i: while a sound plays the sound button shows only its name, so it and the pause share one row (sk / cs / en).
+    func testWhileASoundPlaysTheSoundAndPauseShareOneRow() {
+        let cancelLabels = ["en": "Cancel night", "sk": "Zrušiť noc", "cs": "Zrušit noc"]
+        let pauseLabels = ["en": "Pause · 0 🪙", "sk": "Pauza · 0 🪙", "cs": "Pauza · 0 🪙"]
+        let timeWords = ["en": "all night", "sk": "celú noc", "cs": "celou noc"]
+        let names = ["en": "Brown noise", "sk": "Hnedý šum", "cs": "Hnědý šum"]
+        for lang in ["sk", "cs", "en"] {
+            let app = XCUIApplication()
+            app.launchArguments += ["-clearNights", "-startTestNight", "-testNightGrace", "5", "-testNightMinutes", "40",
+                                    "-fakeVolume", "0.12", "-ambience", "brown", "-screenshot", "-mute", "-lang", lang]
+            app.launch()
+            let pause = app.buttons[pauseLabels[lang]!]
+            XCTAssertTrue(pause.waitForExistence(timeout: 40), "\(lang): no pause button")
+            sleep(2)
+            let sound = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", timeWords[lang]!)).firstMatch
+            XCTAssertTrue(sound.exists, "\(lang): no sound button with the time words in its accessibility label")
+            XCTAssertTrue(sound.label.contains(names[lang]!), "\(lang): \(sound.label)")
+            XCTAssertTrue(sound.staticTexts[names[lang]!].exists, "\(lang): the visible label is not the short name")
+            XCTAssertTrue(sound.isHittable && pause.isHittable, "\(lang): buttons not hittable")
+            XCTAssertEqual(sound.frame.minY, pause.frame.minY, accuracy: 2, "\(lang): not one row")
+            let cancel = app.buttons[cancelLabels[lang]!]
+            XCTAssertTrue(cancel.isHittable, "\(lang): cancel not reachable")
+            XCTAssertLessThanOrEqual(cancel.frame.maxY, app.tabBars.firstMatch.frame.minY, "\(lang): cancel overlaps the tab bar")
+            app.terminate()
+        }
+    }
+
+    /// Screenshot aid for step 14i (skipped unless `TEST_RUNNER_SHOT_DIR` is set): the night screen with a sound playing.
+    func testShots14i() throws {
+        guard let dir = ProcessInfo.processInfo.environment["SHOT_DIR"], !dir.isEmpty else { throw XCTSkip("no SHOT_DIR") }
+        let tag = ProcessInfo.processInfo.environment["SHOT_TAG"] ?? "x"
+        let only = ProcessInfo.processInfo.environment["SHOT_SET"] ?? "all"
+        func shot(_ name: String, _ lang: String, extra: [String] = [], sheet: Bool = false) {
+            let app = XCUIApplication()
+            app.launchArguments += ["-clearNights", "-startTestNight", "-testNightGrace", "5", "-testNightMinutes", "40",
+                                    "-fakeVolume", "0.12", "-ambience", "brown", "-screenshot", "-mute", "-lang", lang] + extra
+            app.launch()
+            sleep(12)
+            if sheet { app.buttons.matching(NSPredicate(format: "label CONTAINS 'all night' OR label CONTAINS 'celú noc'")).firstMatch.tap(); sleep(2) }
+            try? app.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "\(dir)/\(tag)-\(name).png"))
+            app.terminate()
+        }
+        if only == "all" || only == "main" {
+            for l in ["en", "sk", "cs"] { shot("night-16pro-\(l)", l) }
+            shot("sheet-16pro-sk", "sk", sheet: true)
+        }
+        if only == "all" || only == "small" { shot("night-17e-sk", "sk") }
+        if only == "all" || only == "big" {
+            shot("night-axxxl-sk", "sk", extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL", "-scrollToBottom"])
+        }
+    }
 }

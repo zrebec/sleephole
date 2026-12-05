@@ -674,16 +674,22 @@ struct NightView: View {
         }
     }
 
+    /// 14i: while a sound plays the button shows only its name (the time is in the sound sheet; VoiceOver hears all of it).
     private func soundButton(now: Date) -> some View {
-        Button { soundSheet = true } label: {
-            if let s = model.sleepSound, s.endsAt.map({ $0 > now }) ?? true {
-                Label(s.endsAt.map { L("\(s.ambience.title) · until \(Fmt.time($0))") } ?? L("\(s.ambience.title) · all night"),
-                      systemImage: "waveform").multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+        let playing = model.sleepSound.flatMap { s in (s.endsAt.map { $0 > now } ?? true) ? s : nil }
+        return Button { soundSheet = true } label: {
+            if let s = playing {
+                Label(s.ambience.title, systemImage: "waveform").multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
             } else {
                 Label(L("Night sounds"), systemImage: "headphones").multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
             }
         }
         .buttonStyle(.bordered)
+        .accessibilityLabel(playing.map { Self.soundStatus($0) } ?? L("Night sounds"))
+    }
+
+    static func soundStatus(_ s: (ambience: AudioKeeper.Ambience, endsAt: Date?)) -> String {
+        s.endsAt.map { L("\(s.ambience.title) · until \(Fmt.time($0))") } ?? L("\(s.ambience.title) · all night")
     }
 
     /// "🌙 Pause" (D17): shown once the setup is over; the first pause of a night is free ("Pause · 0 🪙"), the next ones cost coins.
@@ -976,6 +982,9 @@ struct SleepSoundSheet: View {
     var body: some View {
         NavigationStack {
             Form {
+                if model.sleepSoundPlaying, let s = model.sleepSound {
+                    Label(NightView.soundStatus(s), systemImage: "waveform").foregroundStyle(.secondary)
+                }
                 if DevArgs.list.contains("-openSoundSheet") {      // screenshots (Debug only): the whole list instead of the closed menu
                     Picker(L("Sound"), selection: $ambience) {
                         ForEach(AudioKeeper.Ambience.allCases.filter { $0 != .silence }) { Text($0.title).tag($0) }
