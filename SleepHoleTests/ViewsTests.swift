@@ -321,7 +321,7 @@ struct ViewsTests {
         let (m, clock, _) = makeModel(at: date(5, 22, 25), language: language)
         m.refresh(); m.startNight()
         clock.now = date(6, 1, 0); m.refresh()
-        render(TodayView(), m)                                      // "Pause · free"
+        render(TodayView(), m)                                      // "Pause · 0 🪙"
         m.startPause()
         render(TodayView(), m)                                      // pause running, the crane rests
         clock.now = date(6, 1, 20); m.append(.leftApp); clock.now += 9; m.append(.returned)
