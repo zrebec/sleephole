@@ -32,6 +32,18 @@ final class NightRecord {
     /// The calm-hour rule the night started under (`CalmHours.currentRule`, build 8, owner 2026-10-15). nil = an older
     /// night (and every nap): it earns no calm-hour coins, so the balance never jumps. Optional, so the store migrates.
     var calmHoursRule: Int?
+    /// The coin rule the night started under (`CoinRule.current`, build 14, owner 2026-11-26). nil = a night from before
+    /// build 14 (and every nap): it keeps the old pay forever – nothing may add the marker later. Optional, so the store migrates.
+    var coinRule: Int?
+    /// W7 (build 14b2, owner 2026-11-26): when the silent pre-alarm fired – or would have, it was accepted by AlarmKit – on
+    /// this night. From then to the wake time nothing counts against the night (`SleepRules.excusedFrom`). nil = no pre-alarm
+    /// (every older night, every nap, a switch that was off); cleared when the switch goes off before it fires. Optional, so
+    /// the store migrates; it travels in the backup and the sync file.
+    var preAlarmAt: Date?
+    /// The scale of a developer night that models a real one (build 14, step 14a5): 1 / 60 = one minute stands for an hour and
+    /// a pause lasts 10 s. Set only for a debug night that does not count for the town; nil = real time (every real night,
+    /// nap and counted test night). Never synced or backed up – debug nights are neither. Optional, so the store migrates.
+    var timeScale: Double?
     /// The seconds of warning a lock-screen trip got when the night started (`SleepRules.lockScreenTolerance`, build 9,
     /// owner 2026-10-18, B33). nil = an older night (and every nap before build 9j): it keeps 10. Optional, so the store migrates.
     var lockScreenTolerance: Double?
@@ -59,7 +71,8 @@ final class NightRecord {
     /// a unique id so it never collides with the real night of the same date.
     init(window: NightWindow, buildingId: String, isDebug: Bool, setupGrace: TimeInterval, idPrefix: String? = nil,
          isNap: Bool = false, strictLockScreen: Bool? = nil, calmHoursRule: Int? = nil,
-         lockScreenTolerance: Double? = nil, accidentalTolerance: Double? = nil) {
+         lockScreenTolerance: Double? = nil, accidentalTolerance: Double? = nil, coinRule: Int? = nil,
+         timeScale: Double? = nil) {
         self.keyString = window.key.description
         let stamp = Int(Date().timeIntervalSince1970)
         self.isNap = isNap
@@ -74,8 +87,10 @@ final class NightRecord {
         self.pauses = 0
         self.strictLockScreen = strictLockScreen
         self.calmHoursRule = calmHoursRule
+        self.coinRule = coinRule
         self.lockScreenTolerance = lockScreenTolerance
         self.accidentalTolerance = accidentalTolerance
+        self.timeScale = timeScale
     }
 
     /// What every source said about this night (empty when nothing is stored).
@@ -98,6 +113,11 @@ final class NightRecord {
         if !isNap, strictLockScreen == false { r.startDeadline = SleepRules.gentleStartDeadline }
         r.lockScreenTolerance = lockScreenTolerance ?? 10
         r.accidentalTolerance = accidentalTolerance ?? 10
+        if !isNap { r.excusedFrom = preAlarmAt }         // W7: nothing counts from the pre-alarm to the wake time
+        if let timeScale, timeScale > 0 {                // a scaled developer night: its hour and its pause shrink together
+            r.hourLength = 3600 * timeScale
+            r.pauseLength = PausePolicy.duration * timeScale
+        }
         return r
     }
 
@@ -140,6 +160,7 @@ final class NightRecord {
                            startedAt: startedAt, confirmedAt: confirmedAt, pauses: pauses, bedtime: bedtime,
                            fellAsleepAt: fellAsleepAt, asleepSeconds: asleepSeconds,
                            calmHours: calm?.calm, calmHoursTotal: calm?.total,
-                           sleepEndedAt: sleepEndedAt, isTestNight: isTestNight ? true : nil)
+                           sleepEndedAt: sleepEndedAt, isTestNight: isTestNight ? true : nil,
+                           coinRule: coinRule)
     }
 }

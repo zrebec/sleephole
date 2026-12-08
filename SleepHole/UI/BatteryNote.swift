@@ -21,10 +21,10 @@ struct BatteryNote: View {
         VStack(spacing: 0) {
             if BatteryReminder.shouldRemind(level: level, plug: plug, isNap: false) {
                 Text(L("🪫 The battery is at \(BatteryReminder.percent(level))%. Put the phone on the charger so it lasts until the morning."))
-                    .font(.callout).foregroundStyle(.white).multilineTextAlignment(.center)
+                    .font(.footnote).foregroundStyle(.white).multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
-                    .padding(.horizontal, 14).padding(.vertical, 10)
-                    .background(RoundedRectangle(cornerRadius: 14).fill(Color.white.opacity(0.12)))
+                    .padding(.horizontal, 12).padding(.vertical, 6)
+                    .background(RoundedRectangle(cornerRadius: 12).fill(Color.white.opacity(0.12)))
                     .accessibilityElement(children: .combine)
             }
         }

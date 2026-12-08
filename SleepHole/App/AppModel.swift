@@ -86,6 +86,10 @@ final class AppModel {
     private let monitor = LifecycleMonitor()
     /// The diagnostic track of the running night / nap (13ab): local only, never through `append` / `save()`.
     let diag = Diagnostics()
+    #if DEBUG
+    /// 14e1 (B48): the shake recorder (Debug builds only) – it reports, it never confirms.
+    @ObservationIgnored let shake = ShakeRecording()
+    #endif
     private let lockLab = LockLab()
     private var alarmTask: Task<Void, Never>?
     /// Watches a call that was already live when the night started (13ac); nil otherwise.
@@ -112,7 +116,7 @@ final class AppModel {
     ///   -pinSetupLeft S               DEBUG only: the setup countdown on Today shows S seconds whatever the clock says (13x screenshots)
     ///   -testNightMinutes N           with -startTestNight: a debug night of N minutes (> 30 keeps the normal night layout)
     ///   -seedNights N                 SIMULATOR ONLY: replace all nights with N fake finished nights
-    ///   -showResult [unfinished|nap]  SIMULATOR ONLY, with -seedNights (nap: also -seedNap): show the result screen of the newest complete seeded night
+    ///   -showResult [unfinished|ruins|nap]  SIMULATOR ONLY, with -seedNights (nap: also -seedNap): show the result screen of the newest complete seeded night
     ///                                 (with `unfinished`: of the newest unfinished one, which was confirmed 30 min after the alarm)
     ///   -openTab town|boxes           start on the Mesto / Boxes tab
     ///   -openBoxContents [postcards|decorations|cat|skies]   DEBUG only: open Settings > Developer > Box contents at once (11b5e)
@@ -133,7 +137,14 @@ final class AppModel {
     ///                                 complete night of today – see -seedTodayNight)
     ///   -openingAt <seconds>          DEBUG only: freeze the parcel opening's timeline at that moment (0.5 wobble, 1.3 pop, 5 the end; 11b4b)
     ///   -openingStill                 DEBUG only: the parcel opening takes the Reduce Motion path (11b4b)
-    ///   -seedTodayNight complete|unfinished|none   SIMULATOR ONLY, with -seedNights: force the newest seeded night (the one
+    ///   -seedCoinRule                 SIMULATOR ONLY, with -seedNights: the seeded nights carry the coin-rule marker (build 14, pay by the
+    ///                                 player's level); without it they stay marker-less, so older screenshots keep their numbers
+    ///   -seedLastBuilding <id>        SIMULATOR ONLY, with -seedNights: the newest seeded night built that catalog id (shop screenshots, 14c2)
+    ///   -openNextBuilding             DEBUG only, with -openTab settings: open Developer → Next building at once (14c3)
+    ///   -openShopSheet                DEBUG only: the Town tab opens the newest shop's sheet at once (14c2 screenshots)
+    ///   -scrollToBottom               DEBUG only: Today's FitOrScroll starts at the bottom (screenshots)
+    ///   -seedNoShops                  SIMULATOR ONLY, with -seedNights: the seeded town holds no shop (the first shop is named Felix / Pepper)
+    ///   -seedTodayNight complete|unfinished|ruins|none   SIMULATOR ONLY, with -seedNights: force the newest seeded night (the one
     ///                                 with today's key) to be complete / unfinished / absent (shop screenshots, 11b4a)
     ///   -seedBoxBefore                SIMULATOR ONLY, with -seedNights: an earlier box (price 700, no prize coins) three days ago,
     ///                                 so the shop shows the 1 000 🪙 reserve line (11b4a screenshots)
@@ -163,7 +174,12 @@ final class AppModel {
     ///   -cityQuery Brat               pre-fill Settings → Sky → city so the real Apple Maps search runs
     ///   -riseSeconds N                set Settings → Alarm → Rise time (0, 15, 30, 45, 60, 90, 120)
     ///   -tryRise                      Settings presses "Try the rise" itself 1.5 s after it appears (screenshots, 13z)
-    ///   -scrollTo sky                 scroll Settings to the Sky section (also: alarm, alarmRise, sounds, notifications, health, icloud)
+    ///   -scrollTo sky                 scroll Settings to the Sky section (also: alarm, alarmRise, watchBuzz, sounds, notifications, health, icloud;
+    ///                                 DEBUG: developer)
+    ///   -autoConfirm                  SIMULATOR ONLY: a developer night is confirmed 10 s before its wake (result screenshots, 14a5;
+    ///                                 e.g. with -startTestNight -testNightMinutes 1)
+    ///   -safetyAlarmDemo              SIMULATOR ONLY, with -systemAlarm allowed: a safety alarm 3 h ahead is shown (Today's big switch,
+    ///                                 the result screen's card; screenshots, 14b4)
     ///   -systemAlarm allowed|denied|notAsked   SIMULATOR ONLY: pretend that consent for the system alarm (a silent
     ///                                 stand-in – nothing is ever scheduled with AlarmKit in the simulator)
     ///   -weather clear|cloudy|fog|rain|heavyRain|thunder|snow, -weatherTemp N, -weatherSnowCover   simulate the weather
@@ -178,6 +194,7 @@ final class AppModel {
     ///   -selectChartNight K           Stats: select the night K places before the newest on the sleep chart (0 = newest)
     ///   -healthOn                     switch Settings → Apple Health on for this run (with -sleepSim: seeded nights get sleep data)
     ///   -openSystemAlarmTest          with -openTab settings: open Developer → System alarm test at once
+    ///   -openPreAlarmLab              DEBUG builds only, with -openTab settings: open Developer → Pre-alarm lab at once
     ///   -openSyncTest                 DEBUG builds only, with -openTab settings: open Developer → Sync test at once
     ///   -syncFolder PATH              DEBUG builds only, phase SYNC: sync with the other devices through this plain folder
     ///                                 (one file per device; without it a real iPhone uses its iCloud container, the
@@ -225,16 +242,24 @@ final class AppModel {
                 let day = cal.date(byAdding: .day, value: i - n, to: Date())!
                 let w = settings.schedule.window(containing: cal.startOfDay(for: day) + 12 * 3600, calendar: cal)
                 let built = i                                  // ~every night builds in the demo
-                let e = BuildingPicker.pick(maxLevel: Progression.unlockedMaxLevel(builtBefore: built), catalog: catalog,
+                var e = BuildingPicker.pick(maxLevel: Progression.unlockedMaxLevel(builtBefore: built), catalog: catalog,
                                             history: history, rng: &rng)
+                if args.contains("-seedNoShops") {                  // screenshots: the first shop is still to come
+                    while Shops.isShop(e.id) {
+                        e = BuildingPicker.pick(maxLevel: Progression.unlockedMaxLevel(builtBefore: built), catalog: catalog,
+                                                history: history, rng: &rng)
+                    }
+                }
+                if i == n - 1, let forced = value("-seedLastBuilding"), let f = catalog[forced] { e = f }   // screenshots: the newest night's building
                 if e.kind == .roadLit { town.upgradeStreets() } else { town.place(e) }
                 history.append(e.id)
-                let rec = NightRecord(window: w, buildingId: e.id, isDebug: false, setupGrace: 300)
+                let rec = NightRecord(window: w, buildingId: e.id, isDebug: false, setupGrace: 300,
+                                      coinRule: args.contains("-seedCoinRule") ? CoinRule.current : nil)
                 rec.append(.started, at: w.bedtime)
                 var roll = Int.random(in: 0..<10, using: &rng)
                 if i == n - 1, let forced = value("-seedTodayNight") {   // the newest seeded night carries today's key
                     if forced == "none" { continue }
-                    roll = forced == "unfinished" ? 0 : 5
+                    roll = forced == "unfinished" ? 0 : forced == "ruins" ? 9 : 5
                 }
                 rec.append(.confirmed, at: w.wake + (roll == 0 ? 30 * 60 : 60))
                 rec.outcomeRaw = roll == 9 ? Outcome.ruins.rawValue : roll == 0 ? Outcome.unfinished.rawValue
@@ -372,6 +397,7 @@ final class AppModel {
         let memory = SystemAlarmMemory(defaults: defaults)
         systemAlarmAt = memory.at
         systemAlarmIsSafety = memory.isSafety
+        preAlarmAt = memory.preAt
         var settings = initialSettings ?? AppSettings.load()
         if initialSettings == nil { Self.applyLaunchArguments(to: &settings, context: context) }
         self.settings = settings
@@ -388,6 +414,9 @@ final class AppModel {
         #endif
         sync.attach(self)
         configureDiagnostics()
+        #if DEBUG
+        installShakePhaseObservers()
+        #endif
         configureRestScreen()
         if initialSettings == nil, let lang = Self.launchLanguage() { language = lang }
         resumeActiveNight()
@@ -398,7 +427,8 @@ final class AppModel {
         refresh()
         #if targetEnvironment(simulator)
         let wantedResult: Outcome = DevArgs.list.firstIndex(of: "-showResult").map {
-            DevArgs.list.indices.contains($0 + 1) && DevArgs.list[$0 + 1] == "unfinished" } == true ? .unfinished : .complete
+            DevArgs.list.indices.contains($0 + 1) && DevArgs.list[$0 + 1] == "unfinished" } == true ? .unfinished
+            : DevArgs.value(after: "-showResult") == "ruins" ? .ruins : .complete
         let wantsNap = DevArgs.list.firstIndex(of: "-showResult").map {
             DevArgs.list.indices.contains($0 + 1) && DevArgs.list[$0 + 1] == "nap" } == true       // with -seedNap
         if DevArgs.list.contains("-showResult"), active == nil, initialSettings == nil,
@@ -412,7 +442,10 @@ final class AppModel {
             if DevArgs.list.contains("-calmDemo"), let r = lastReceipt {     // screenshots: a night with 7 of 8 calm hours
                 var lines = r.lines.filter { if case .calmHours = $0.kind { false } else { true } }
                 let calm = Economy.Receipt.Line(kind: .calmHours(calm: 7, total: 8), amount: 7 * Economy.calmHourBonus)
-                lines.insert(calm, at: min(lines.count, lines.firstIndex { if case .streak = $0.kind { true } else { false } } ?? lines.count))
+                // the old rule's receipt ends with the streak line, a marked night's with the multiplier line: the calm line goes before it
+                // (the multiplier's amount stays as the ledger priced it – a demo, the lines add up to what is shown)
+                lines.insert(calm, at: min(lines.count, lines.firstIndex {
+                    switch $0.kind { case .streak, .multiplier: true; default: false } } ?? lines.count))
                 lastReceipt = Economy.Receipt(lines: lines)
                 lastReward = lines.reduce(0) { $0 + $1.amount }
             }
@@ -431,8 +464,16 @@ final class AppModel {
             startNight()
         }
         if DevArgs.list.contains("-startNap"), active == nil { startNap() }
+        #if targetEnvironment(simulator)
+        if DevArgs.list.contains("-safetyAlarmDemo"), active == nil { testSystemAlarm(after: 3 * 3600) }
+        #endif
         ticker = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
-            MainActor.assumeIsolated { self?.refresh() }
+            MainActor.assumeIsolated {
+                self?.refresh()
+                #if targetEnvironment(simulator)
+                self?.autoConfirmForScreenshots()
+                #endif
+            }
         }
         ticker?.tolerance = 0.3                   // L8: the system may coalesce the tick with other wake-ups
     }
@@ -700,6 +741,60 @@ final class AppModel {
 
     func townBuilding(for key: NightKey) -> TownBuilding? {
         townSnapshot?.buildings.first { $0.nightKey == key }
+    }
+
+    #if DEBUG
+    /// Settings → Developer → Next building (owner 2026-12-01): the building the next night builds, once. Stored in
+    /// UserDefaults only – no sync, no backup – and never part of a Release build.
+    static let nextBuildingKey = "dev.nextBuildingId"
+
+    var devNextBuildingId: String? {
+        get { defaults.string(forKey: Self.nextBuildingKey) }
+        set {
+            if let newValue { defaults.set(newValue, forKey: Self.nextBuildingKey) }
+            else { defaults.removeObject(forKey: Self.nextBuildingKey) }
+        }
+    }
+
+    /// The chosen building when it exists, can be built at night (not a street light) and the player's level allows it.
+    static func nextBuildingChoice(_ id: String, catalog: Catalog, maxLevel: Int) -> CatalogEntry? {
+        guard let e = catalog[id], e.kind != .roadLit, (1...maxLevel).contains(e.level),
+              catalog.buildable(level: e.level).contains(where: { $0.id == id }) else { return nil }
+        return e
+    }
+    #endif
+
+    /// The ordinal tonight's shop would get: how many shops the town replayed from the finished real nights holds
+    /// (the same count `TownBuilder` makes when the night is finalized, so the name never changes afterwards).
+    var tonightShopOrdinal: Int { Shops.nextOrdinal(in: townSnapshot ?? buildSnapshot()) }
+
+    /// The name of a night's building (build 14): a shop is named after a cat. A night already in the town uses its
+    /// building's ordinal; tonight's night (not in the town yet) the next free one. A building without a catalog entry
+    /// has no name (nil).
+    /// `isDebug`: a developer test night is keyed by the day it starts, which may equal the key of a real finalized
+    /// night – its name never looks at the town or the records, it always gets tonight's ordinal.
+    func buildingName(id: String, nightKey: NightKey?, isDebug: Bool = false) -> String? {
+        guard let entry = catalog?[id] else { return nil }
+        guard Shops.isShop(id) else { return entry.displayName }
+        if isDebug { return entry.instanceName(shopOrdinal: tonightShopOrdinal) }
+        if let nightKey, let b = townSnapshot?.buildings.last(where: { $0.nightKey == nightKey && $0.buildingId == id }) {
+            return entry.instanceName(shopOrdinal: b.shopOrdinal)
+        }
+        // Only a night that is not in the town AND not finalized yet (the active night, an unfinalized or a debug
+        // record, or no night at all) gets the ordinal tonight's shop would get. A finalized night outside the town
+        // (missed, or ruins later excused by a joker) never builds that shop: its name must not borrow the next
+        // real shop's cat.
+        if let nightKey, active?.window.key != nightKey, nightRecord(for: nightKey) != nil { return entry.instanceName(shopOrdinal: nil) }
+        return entry.instanceName(shopOrdinal: tonightShopOrdinal)
+    }
+
+    /// The name of the NEWEST building of this catalog id in the town (the cat's sentences name "the" shop); a shop
+    /// not built yet gets tonight's name.
+    func buildingName(newest id: String) -> String? {
+        guard let entry = catalog?[id] else { return nil }
+        guard Shops.isShop(id) else { return entry.displayName }
+        let ordinal = townSnapshot?.buildings.last { $0.buildingId == id }?.shopOrdinal
+        return entry.instanceName(shopOrdinal: ordinal ?? tonightShopOrdinal)
     }
 
     /// What the night paid; the ledger is replayed once per change of the data, not once per call (L6, 13p).
@@ -1452,6 +1547,7 @@ final class AppModel {
         merged.healthOn = settings.healthOn
         merged.syncOff = settings.syncOff
         merged.systemAlarmOff = settings.systemAlarmOff
+        merged.watchBuzzOn = settings.watchBuzzOn
         guard merged != settings else { return false }
         applyingMergedSettings = true
         settings = merged
@@ -1489,23 +1585,35 @@ final class AppModel {
         defer { rest.evaluate() }          // at once when the phase leaves .building or a pause starts
         applyPendingScheduleIfDue(now: now)
         // the lock-screen warning ends with its promised seconds, at the wake time and with the night
-        if let deadline = lockWarningDeadline, now >= deadline || active.map({ now >= $0.wake }) != false {
-            endLockWarning(why: now >= deadline ? "deadline" : (active == nil ? "end" : "wake"))
+        if let deadline = lockWarningDeadline, now >= deadline || active.map({ now >= $0.rules.countingEnd(wake: $0.wake) }) != false {
+            let excused = active.map { $0.rules.countingEnd(wake: $0.wake) < $0.wake } == true       // W7: the pre-alarm has fired
+            endLockWarning(why: now >= deadline ? "deadline" : (active == nil ? "end" : excused ? "prealarm" : "wake"))
         }
         if let rec = active {
             fireSetupEndWarningIfDue(now: now)
+            withdrawWarningsAtPreAlarm(now: now, rec: rec)
             setEarlyFlags(canStartEarly: false, tonightPlayed: false)
             if !diag.setupEndNoted, diag.record === rec, let g = graceEnds, now >= g {
                 diag.setupEndNoted = true
                 diag.notePower("setup")
             }
             let log = rec.log
+            #if DEBUG
+            startShakeRecorderIfDue(rec, now: now)          // 14e1: from the moment confirming opens
+            #endif
             if log.confirmedAt != nil || now > log.window.confirmLateUntil {
                 finalize(rec)
             } else if now >= log.window.wake {
                 if !log.has(.alarmFired) { ringAlarm() } else { startAlarmSound() }
+                // W7 safety net: a late or relaunched app (the alarm has fired already) still ends the pre-alarm at the wake time
+                if preAlarmAt != nil, PreAlarmPlan.shouldEnd(now: now, wake: log.window.wake) { endPreAlarm(why: "wake") }
+                if preAlarmKeepAliveToken != nil, now >= log.window.wake + Self.preAlarmKeepAliveMax {
+                    endPreAlarmKeepAlive(why: "limit")
+                }
                 setPhase(.alarm)
             } else {
+                endPreAlarmIfConsentLost()
+                beginPreAlarmKeepAliveIfDue(now: now, rec: rec)
                 setPhase(.building)
             }
             return
@@ -1586,14 +1694,27 @@ final class AppModel {
             maxLevel: Progression.unlockedMaxLevel(builtBefore: builtNights), catalog: catalog,
             history: real.map(\.buildingId), rng: &rng)
         #if DEBUG
+        var devNote: String?
         if DevArgs.list.contains("-forceBuilding"), let had = real.last.flatMap({ catalog[$0.buildingId] }) { entry = had }
+        // Developer builds only (owner 2026-12-01): "Next building" – the next night of any kind builds the chosen
+        // building once; the key is cleared in every case, valid or not.
+        if let chosen = devNextBuildingId {
+            let used = Self.nextBuildingChoice(chosen, catalog: catalog,
+                                               maxLevel: Progression.unlockedMaxLevel(builtBefore: builtNights))
+            if let used { entry = used }
+            devNextBuildingId = nil
+            devNote = "nextBuilding id=\(chosen) used=\(used == nil ? 0 : 1)"
+        }
         #endif
+        let scale = isDebug ? Self.timeScale(testNight: window, schedule: settings.schedule.window(containing: now, calendar: calendar)) : nil
         let rec = NightRecord(window: window, buildingId: entry.id, isDebug: isDebug,
                               setupGrace: debugWindow != nil ? debugGrace : settings.setupGrace,
                               idPrefix: isBonus ? "bonus" : nil, strictLockScreen: settings.strictMode,
                               calmHoursRule: CalmHours.currentRule,
                               lockScreenTolerance: SleepRules.lockScreenToleranceNow,
-                              accidentalTolerance: SleepRules.accidentalToleranceNow)
+                              accidentalTolerance: SleepRules.accidentalToleranceNow,
+                              coinRule: CoinRule.current,      // build 14: every night started now (never a nap) pays by rule 1
+                              timeScale: scale)                // 14a5: only a developer night that does not count for the town
         rec.append(.started, at: now)
         context.insert(rec)
         save()
@@ -1602,6 +1723,9 @@ final class AppModel {
         diagOpen(rec)                               // the track opens first: the services' own lines are kept
         startServices(for: rec)
         diagBegin(rec)
+        #if DEBUG
+        if let devNote { diag.note("dev", devNote) }
+        #endif
         armAlarm(for: rec, setupEnds: rec.window.setupEnds(start: now, rules: rec.rules))
         fx("fx_sleep", volume: 0.6)
         say(.goodNight, after: Motion.t(1.4))
@@ -1660,6 +1784,29 @@ final class AppModel {
         shownResult = nil
         refresh(now: now)
     }
+
+    /// The scale of a developer night against the user's own schedule (14a5): the test night's length ÷ the schedule's night
+    /// length – 1/60 for an 8-minute night on an 8 h schedule (1 min = 1 h, a pause of 10 s). nil for a degenerate window.
+    static func timeScale(testNight: NightWindow, schedule: NightWindow) -> Double? {
+        let test = testNight.wake.timeIntervalSince(testNight.bedtime)
+        let real = schedule.wake.timeIntervalSince(schedule.bedtime)
+        return test > 0 && real > 0 ? test / real : nil
+    }
+
+    /// The scale a developer night of `minutes` would get tonight (for the caption under the developer buttons).
+    func testNightScale(minutes: Double) -> Double? {
+        let now = clock.now
+        let probe = NightWindow(key: NightKey(date: now, calendar: calendar), bedtime: now, wake: now + minutes * 60)
+        return Self.timeScale(testNight: probe, schedule: settings.schedule.window(containing: now, calendar: calendar))
+    }
+
+    #if targetEnvironment(simulator)
+    /// Screenshots only (`-autoConfirm`): a developer night is confirmed 10 s before its wake time, so its result can be shot.
+    private func autoConfirmForScreenshots() {
+        guard DevArgs.list.contains("-autoConfirm"), let rec = active, rec.isDebug, clock.now >= rec.wake - 10 else { return }
+        confirm()
+    }
+    #endif
 
     func cancelFastNight() {
         debugWindow = nil
@@ -1846,6 +1993,51 @@ final class AppModel {
     @ObservationIgnored private var systemAlarmQueue: Task<Void, Never>?
     @ObservationIgnored private var consentTask: Task<Void, Never>?
 
+    // MARK: the silent pre-alarm (W7, build 14b1 – the lab; build 14b2 – every night behind a Settings switch)
+
+    /// When the silent pre-alarm is set to fire (nil = none). Since 14b2 every night (never a nap) gets one while the
+    /// per-device switch "Apple Watch buzz before the alarm" is on; a Developer test night also with the Developer toggle.
+    /// Persisted like `systemAlarmAt` so a relaunched app can still end it. The NIGHT's marker is `NightRecord.preAlarmAt`
+    /// (it stays after the pre-alarm is gone: rule 12 – nothing counts from the fire time to the wake time).
+    private(set) var preAlarmAt: Date? {
+        didSet { SystemAlarmMemory(defaults: defaults).preAt = preAlarmAt }
+    }
+    /// The keep-alive of the pre-alarm (its OWN token – the Strict lock warning has `keepAliveToken`), nil = none open.
+    @ObservationIgnored private var preAlarmKeepAliveToken: Int?
+    /// The keep-alive was begun (or tried) for this night: it begins once, an expiry is not retried (it is a measurement).
+    @ObservationIgnored private var preAlarmKeepAliveUsed = false
+    /// Rule 12 (14b2): the warnings that were pending when the pre-alarm fired have been withdrawn (once per night).
+    @ObservationIgnored private var preAlarmExcuseApplied = false
+    @ObservationIgnored private var watchBuzzConsentTask: Task<Void, Never>?
+    /// Tests set these; nil = the Developer toggles in UserDefaults (never read under test).
+    @ObservationIgnored var preAlarmTestNightsOverride: Bool?
+    @ObservationIgnored var preAlarmKeepAliveOverride: Bool?
+    static let preAlarmTestNightsKey = "dev.preAlarmTestNights"
+    static let preAlarmKeepAliveKey = "dev.preAlarmKeepAlive"
+
+    /// Developer toggle "Pre-alarm in test nights" (default on in Debug builds, never on in Release or under test).
+    var preAlarmTestNightsOn: Bool {
+        #if DEBUG
+        if let preAlarmTestNightsOverride { return preAlarmTestNightsOverride }
+        if SystemAlarms.isRunningTests { return false }
+        return defaults.object(forKey: Self.preAlarmTestNightsKey) as? Bool ?? true
+        #else
+        return false
+        #endif
+    }
+
+    /// The keep-alive of the pre-alarm: always on in a Release build (14b2); in Debug builds the Developer toggle
+    /// "Keep-alive for the pre-alarm" (default on) lets run B1 of the lab be repeated without it.
+    var preAlarmKeepAliveOn: Bool {
+        #if DEBUG
+        if let preAlarmKeepAliveOverride { return preAlarmKeepAliveOverride }
+        if SystemAlarms.isRunningTests { return false }
+        return defaults.object(forKey: Self.preAlarmKeepAliveKey) as? Bool ?? true
+        #else
+        return true
+        #endif
+    }
+
     // MARK: the media volume and the alarm hand-over (13ac-2, B53)
 
     /// The media volume (0…1) as the one night-long observer reports it; -1 = unknown (no night services, no reading yet).
@@ -1929,7 +2121,7 @@ final class AppModel {
     /// "I'm really up": cancels the safety alarm.
     func switchOffSafetyAlarm() {
         guard systemAlarmIsSafety else { return }
-        cancelSystemAlarm(why: "safetyOff")
+        cancelSystemAlarm(why: "safetyOff", keepingPreAlarm: preAlarmAt != nil)
     }
 
     // MARK: system alarm test (Settings → Developer → System alarm test)
@@ -1969,9 +2161,50 @@ final class AppModel {
         enqueueSystemAlarm { [weak self] in self?.systemAlarm.stopRinging() }
     }
 
+    #if DEBUG
+    // MARK: W7 lab (Settings → Developer → Pre-alarm lab, build 14b1): measurements without a night
+
+    /// Sets the silent pre-alarm `seconds` from now. With `appStopsAfter` the app ends it that long after it fires
+    /// (simulates our own alarm starting, which ends the real pre-alarm). The wait uses the wall clock: keep SleepHole open.
+    /// Returns false when nothing could be set (a night runs, or AlarmKit is not allowed).
+    @discardableResult
+    func labPreAlarm(after seconds: TimeInterval = 20, appStopsAfter stopAfter: TimeInterval? = nil) -> Bool {
+        guard active == nil, systemAlarm.consent == .allowed else { return false }
+        let at = clock.now + seconds
+        enqueueSystemAlarm { [weak self] in _ = await self?.systemAlarm.schedulePreAlarm(at: at) }
+        if let stopAfter {
+            Task { [weak self] in
+                try? await Task.sleep(for: .seconds(seconds + stopAfter))
+                self?.labStopPreAlarm()
+            }
+        }
+        return true
+    }
+
+    /// Ends ONLY the pre-alarm (the test alarm and any other alarm stay).
+    func labStopPreAlarm() {
+        enqueueSystemAlarm { [weak self] in self?.systemAlarm.endPreAlarm() }
+    }
+
+    /// "Real alarm + pre-alarm": the Developer test system alarm at +45 s AND the pre-alarm at +20 s, to see that stopping
+    /// one leaves the other (the two are stopped separately: `labStopPreAlarm()` and `labStopTestAlarmOnly()`).
+    @discardableResult
+    func labRealAndPreAlarm() -> Bool {
+        guard canTestSystemAlarm, testSystemAlarm(after: 45) else { return false }
+        return labPreAlarm(after: 20)
+    }
+
+    /// Ends ONLY the test (backup-style) alarm – `cancelTestSystemAlarm()` would end every alarm of the app.
+    func labStopTestAlarmOnly() {
+        guard testAlarmAt != nil else { return }
+        cancelSystemAlarm(why: "lab", keepingPreAlarm: true)
+    }
+    #endif
+
     /// The app became active: with no night / nap running, opening SleepHole silences a ringing safety / test alarm.
     func appBecameActive() {
         if active != nil { rereadMediaVolume() }        // 13ad: the observer may have missed a change (B53's stale reading)
+        endPreAlarmIfConsentLost()                      // W7: the Settings app may have switched AlarmKit off meanwhile
         guard active == nil else { return }
         stopRingingSystemAlarms()
         Task { await refreshSleepIfIdle() }
@@ -2051,6 +2284,7 @@ final class AppModel {
     /// Waits until every system alarm call so far has finished (tests).
     func systemAlarmIdle() async {
         await consentTask?.value
+        await watchBuzzConsentTask?.value
         await systemAlarmQueue?.value
     }
 
@@ -2081,12 +2315,169 @@ final class AppModel {
         }
     }
 
-    private func cancelSystemAlarm(why: String = "other") {
+    /// `keepingPreAlarm`: only THE alarm goes, a waiting pre-alarm stays (`cancel()` ends every alarm of the app). The
+    /// switches pass `preAlarmAt != nil`, so without a pre-alarm it is the old `cancel()`.
+    private func cancelSystemAlarm(why: String = "other", keepingPreAlarm: Bool = false) {
         if systemAlarmAt != nil { diag.note("sysalarm", "cancel why=\(why)") }
         systemAlarmAt = nil
         systemAlarmIsSafety = false
         testAlarmTime = nil
+        if keepingPreAlarm {
+            enqueueSystemAlarm { [weak self] in self?.systemAlarm.cancelBackup() }
+            return
+        }
+        if preAlarmAt != nil {                                 // `cancel()` ends it too: the intent follows
+            endPreAlarmKeepAlive(why: "end")
+            diag.note("prealarm", "end why=\(why == "other" ? "tidy" : why)")
+            preAlarmAt = nil
+            dropPendingPreAlarmMarker()
+        }
         enqueueSystemAlarm { [weak self] in self?.systemAlarm.cancel() }
+    }
+
+    /// W7: arms the silent pre-alarm when a night starts (never a nap): with the per-device switch "Apple Watch buzz before
+    /// the alarm" (14b2: every night, an early start included) or – in a Developer test night – with the Developer toggle.
+    /// It needs AlarmKit consent already (a night start never asks) and it does not depend on the backup switch.
+    private func armPreAlarm(for rec: NightRecord) {
+        preAlarmKeepAliveUsed = false
+        preAlarmExcuseApplied = false
+        if preAlarmAt != nil {                                 // a leftover from a night this launch never settled
+            endPreAlarmKeepAlive(why: "end")
+            preAlarmAt = nil
+            enqueueSystemAlarm { [weak self] in self?.systemAlarm.endPreAlarm() }
+        }
+        guard !rec.isNap else { return }
+        guard settings.usesWatchBuzz || (rec.isDebug && preAlarmTestNightsOn) else {
+            if rec.isDebug { diag.note("prealarm", "skip why=off") }
+            return
+        }
+        schedulePreAlarm(for: rec)
+    }
+
+    /// Sets the pre-alarm for `rec` (the guards of rule 3 after the switch): consent already allowed, `wake − lead` ahead.
+    /// AlarmKit's answer decides the night's marker: only an accepted pre-alarm excuses the seconds before the wake time.
+    private func schedulePreAlarm(for rec: NightRecord) {
+        guard systemAlarm.consent == .allowed else { diag.note("prealarm", "skip why=consent"); return }
+        guard let at = PreAlarmPlan.fireDate(wake: rec.wake, now: clock.now, isNap: rec.isNap, enabled: true) else {
+            diag.note("prealarm", "skip why=late")
+            return
+        }
+        preAlarmAt = at
+        enqueueSystemAlarm { [weak self] in
+            guard let self else { return }
+            let accepted = await self.systemAlarm.schedulePreAlarm(at: at)
+            self.diag.note("prealarm", "schedule at=\(self.wakeRelative(at)) ok=\(accepted ? 1 : 0)")
+            if accepted {
+                if self.preAlarmAt == at, self.active?.id == rec.id { rec.preAlarmAt = at; self.save() }   // rule 12's marker
+            } else if self.preAlarmAt == at {
+                self.preAlarmAt = nil
+            }
+        }
+    }
+
+    /// The marker leaves the night when its pre-alarm goes BEFORE it fired (the switch off, the consent revoked, the night
+    /// ended early): no pre-alarm, no excused seconds. Once it has fired the marker stays – it is part of what the night was.
+    private func dropPendingPreAlarmMarker() {
+        guard let rec = active, let at = rec.preAlarmAt, at > clock.now else { return }
+        rec.preAlarmAt = nil
+        save()
+    }
+
+    /// The Settings switch "Apple Watch buzz before the alarm" (W7, 14b2; per device, off by default). Off ends ONLY the
+    /// pre-alarm (the backup alarm stays); on, during a night whose pre-alarm time is still ahead, sets it. Consent never
+    /// asked → asks first; denied or unavailable → the switch stays off (Settings shows why). A nap never gets one.
+    func setWatchBuzz(on: Bool) {
+        guard settings.usesWatchBuzz != on else { return }
+        if !on {
+            settings.usesWatchBuzz = false
+            endPreAlarmKeepAlive(why: "end")
+            endPreAlarm(why: "switchedOff")
+            return
+        }
+        switch systemAlarm.consent {
+        case .allowed:
+            settings.usesWatchBuzz = true
+            armPreAlarmMidNight()
+        case .notAsked:
+            watchBuzzConsentTask = Task { @MainActor [weak self] in
+                guard let self else { return }
+                let answer = await self.systemAlarm.requestConsent()
+                guard answer == .allowed else { return }       // denied: it stays off
+                self.settings.usesWatchBuzz = true
+                self.armPreAlarmMidNight()
+            }
+        case .denied, .unavailable:
+            break                                              // stays off
+        }
+    }
+
+    /// The switch went on while a night runs: schedule the pre-alarm when it is still ahead (and not already set).
+    private func armPreAlarmMidNight() {
+        guard let rec = active, !rec.isNap, preAlarmAt == nil, rec.wake > clock.now else { return }
+        preAlarmKeepAliveUsed = false
+        schedulePreAlarm(for: rec)
+    }
+
+    /// AlarmKit consent was taken away (Settings app) while a pre-alarm waits: the app notices on its next tick / when it
+    /// becomes active, ends it and drops the marker if it had not fired.
+    private func endPreAlarmIfConsentLost() {
+        guard preAlarmAt != nil, systemAlarm.consent != .allowed else { return }
+        endPreAlarmKeepAlive(why: "end")
+        endPreAlarm(why: "consent")
+    }
+
+    /// Ends the pre-alarm (stops it when it rings, cancels it while it waits). `note: false` = the track's line was
+    /// written earlier (a night's end writes it before the track ends, see `notePreAlarmSettle`).
+    private func endPreAlarm(why: String, note: Bool = true) {
+        guard preAlarmAt != nil else { return }
+        if note { diag.note("prealarm", "end why=\(why)") }
+        preAlarmAt = nil
+        dropPendingPreAlarmMarker()
+        enqueueSystemAlarm { [weak self] in self?.systemAlarm.endPreAlarm() }
+    }
+
+    /// The keep-alive begins shortly before the pre-alarm fires, once per night (a measurement: no retry after an expiry).
+    private func beginPreAlarmKeepAliveIfDue(now: Date, rec: NightRecord) {
+        guard let fireAt = preAlarmAt, !preAlarmKeepAliveUsed, preAlarmKeepAliveToken == nil,
+              now >= PreAlarmPlan.keepAliveFrom(wake: rec.wake), now < rec.wake + Self.preAlarmKeepAliveMax else { return }
+        // 14b3: decided once per night, here. SleepHole open on an unlocked phone: iOS forwards no alert to the Watch, and
+        // the silent pre-alarm would only take our audio – so it ends before it fires (and drops the marker: a pre-alarm
+        // that never fired excuses nothing). A locked phone (the normal night) goes on as before.
+        if now < fireAt, rest.appActive() {
+            preAlarmKeepAliveUsed = true
+            diag.note("prealarm", "skip why=inFront")
+            endPreAlarm(why: "inFront", note: false)
+            return
+        }
+        guard preAlarmKeepAliveOn else { return }
+        preAlarmKeepAliveUsed = true
+        preAlarmKeepAliveToken = keepAlive.begin(name: "pre-alarm") { [weak self] in self?.preAlarmKeepAliveExpired() }
+        diag.note("prealarm", "keepalive begin")
+    }
+
+    /// The keep-alive ends at the latest this long after the wake time.
+    static let preAlarmKeepAliveMax: TimeInterval = 15
+
+    private func endPreAlarmKeepAlive(why: String) {
+        guard let token = preAlarmKeepAliveToken else { return }
+        preAlarmKeepAliveToken = nil
+        keepAlive.end(token)
+        diag.note("prealarm", "keepalive end why=\(why)")
+    }
+
+    /// iOS takes the background time away: close the task (an open one would kill the app).
+    private func preAlarmKeepAliveExpired() {
+        guard let token = preAlarmKeepAliveToken else { return }
+        preAlarmKeepAliveToken = nil
+        keepAlive.end(token)
+        diag.note("prealarm", "keepalive expired")
+    }
+
+    /// The track's lines for a night's end (written before the track ends; `settleSystemAlarm` ends the alarm itself).
+    private func notePreAlarmSettle(for rec: NightRecord) {
+        endPreAlarmKeepAlive(why: "end")
+        guard preAlarmAt != nil else { return }
+        diag.note("prealarm", "end why=\(rec.log.confirmedAt != nil ? "confirmed" : "abandoned")")
     }
 
     /// The alarm side of a night / nap that has just started. The five backup notifications are ALWAYS scheduled (belt
@@ -2106,6 +2497,7 @@ final class AppModel {
         setupEndsAt = setupEnds
         setupReminderAt = nil
         if servicesEnabled { Notifications.cancelSetupReminder() }
+        armPreAlarm(for: rec)                                 // before the guard below: it never depends on the backup switch
         guard settings.usesSystemAlarm else { return }        // switched off in Settings: no backup, no question
         switch systemAlarm.consent {
         case .allowed:
@@ -2130,7 +2522,7 @@ final class AppModel {
         guard settings.usesSystemAlarm != on else { return }
         settings.usesSystemAlarm = on
         if !on {
-            cancelSystemAlarm(why: "switchedOff")
+            cancelSystemAlarm(why: "switchedOff", keepingPreAlarm: preAlarmAt != nil)
             return
         }
         let rec = active.flatMap { $0.wake > clock.now ? $0 : nil }     // a night / nap whose own alarm has not rung yet
@@ -2196,6 +2588,7 @@ final class AppModel {
 
     private func settleSystemAlarm(for rec: NightRecord) {
         systemAlarmMoved = false
+        endPreAlarm(why: "settle", note: false)      // an early confirmation keeps the safety alarm, never the pre-alarm
         let early = !rec.isNap && rec.log.confirmedAt.map { $0 < rec.wake } == true
         if early, settings.usesSystemAlarm, systemAlarm.consent == .allowed, rec.wake > clock.now {
             scheduleSystemAlarm(at: rec.wake, safety: true)
@@ -2251,7 +2644,7 @@ final class AppModel {
         diagBegin(rec)
         // came back in time after a "SleepHole was closed" warning → the same "phew" as after "Come back!"
         if let c = closedAt, !restarted, now < rec.wake, let graceEnds, c >= graceEnds,
-           PausePolicy.activeUntil(rec.log, at: c) == nil, collapsedAt == nil {
+           PausePolicy.activeUntil(rec.log, rules: rec.rules, at: c) == nil, collapsedAt == nil {
             buzz(.relief)
         }
     }
@@ -2288,7 +2681,7 @@ final class AppModel {
         case .notAsked: "notAsked"
         case .unavailable: "unavailable"
         }
-        let alarm = "sound=\(settings.alarmSound.rawValue) start=\(settings.alarmStartPercent) end=\(settings.alarmEndPercent) rise=\(Int(settings.effectiveRiseSeconds)) sys=\(settings.usesSystemAlarm ? "on" : "off") alarmkit=\(consent)"
+        let alarm = "sound=\(settings.alarmSound.rawValue) start=\(settings.alarmStartPercent) end=\(settings.alarmEndPercent) rise=\(Int(settings.effectiveRiseSeconds)) sys=\(settings.usesSystemAlarm ? "on" : "off") alarmkit=\(consent) watch=\(settings.usesWatchBuzz ? "on" : "off")"
         if servicesEnabled {
             Task { [weak self, weak rec] in
                 let notif = await Notifications.diagnosticSummary()       // may land a moment after the other ctx lines
@@ -2440,6 +2833,7 @@ final class AppModel {
         // system alarm is armed: that one rings at once instead (decided before the move below)
         let bannerSound = Notifications.alarmScreenSound(audible: alarmIsAudible, systemAlarmArmed: systemAlarmAt != nil,
                                                          alarmFile: settings.alarmSound.fileName)
+        endPreAlarm(why: "ours")                    // W7: heard or not, its job is done at the wake time – before the 13ah move below
         diag.note("notif", "alarmScreen sound=\(bannerSound == nil ? "none" : "alarm")")   // before `append`, like the line above
         // 13ah: ours cannot be heard → the armed system alarm (it lights and rings a locked iPhone) comes NOW, not at wake + 30s.
         // `systemAlarmMoved` stays false: a volume raised to 10 % while ours plays still does the normal stand-down.
@@ -2523,6 +2917,7 @@ final class AppModel {
     /// nobody hears it – then none of that happens (the notifications stay armed, the system alarm already rings at once,
     /// see `ringAlarm`) until the volume rises (`setMediaVolume`).
     func alarmSoundStarted() {
+        endPreAlarmKeepAlive(why: "sound")             // W7: our alarm plays, the app no longer needs the extra time
         guard alarmIsAudible else {
             if !alarmInaudible {
                 alarmInaudible = true
@@ -2600,8 +2995,11 @@ final class AppModel {
 
     /// The end of the pause that is on now, if any.
     func pauseEnds(at t: Date? = nil) -> Date? {
-        active.flatMap { PausePolicy.activeUntil($0.log, at: t ?? clock.now) }
+        active.flatMap { PausePolicy.activeUntil($0.log, rules: $0.rules, at: t ?? clock.now) }
     }
+
+    /// How long a pause of the running night lasts (10 min; scaled on a developer night that models a real one, 14a5).
+    var pauseLength: TimeInterval { active?.rules.pauseLength ?? PausePolicy.duration }
 
     /// Price of the next pause tonight: the first is free, then 50, 100, 150 … (test nights never pay).
     var nextPausePrice: Int {
@@ -2753,11 +3151,18 @@ final class AppModel {
         // a `.leftApp` is stamped with the moment of `didEnterBackground`, up to 3 s before it is emitted: when a call ended
         // in between, the evaluator counts the trip from the call's end, so the warning does too
         let date = TripState.countedFrom(rec.log, at: stamped)
+        // W7 rule 12 (owner 2026-11-26): from the pre-alarm to the wake time nothing counts – no warning, no notice, no collapse
+        // (the evaluator cuts trips at `SleepRules.excusedFrom`; this is the same rule for what the app says)
+        let countsUntil = rec.rules.countingEnd(wake: rec.wake)
+        if date >= countsUntil, countsUntil < rec.wake {
+            diag.note("warn", "held why=prealarm kind=\(kind.rawValue)")
+            return
+        }
         if kind == .usedLockScreen, !rec.rules.lockScreenCollapses {
             // gentle mode (owner 2026-10-09): the lock-screen use is only logged and met with one calm reminder – no
             // system alarm, no keep-alive, no deadline, no collapse notice, no "come back" state; the building stays
-            if let graceEnds, date >= graceEnds, date < rec.wake, !alreadyCollapsed,
-               PausePolicy.activeUntil(rec.log, at: date) == nil {
+            if let graceEnds, date >= graceEnds, date < countsUntil, !alreadyCollapsed,
+               PausePolicy.activeUntil(rec.log, rules: rec.rules, at: date) == nil {
                 lockRemindersSent += 1
                 if servicesEnabled { Notifications.lockScreenReminder() }
             } else if let graceEnds, date < graceEnds {
@@ -2767,11 +3172,11 @@ final class AppModel {
             return
         }
         // no vibration here: the app is in the background now and iOS only lets the notification vibrate
-        if let pauseEnds = PausePolicy.activeUntil(rec.log, at: date) {
+        if let pauseEnds = PausePolicy.activeUntil(rec.log, rules: rec.rules, at: date) {
             // inside a pause (D17) leaving is free – only remind when it is about to end
             if servicesEnabled { Notifications.pauseEnding(at: pauseEnds) }
             scheduleProjectedCollapseNotice(after: date)      // out when the pause runs out → it can collapse then
-        } else if let graceEnds, date >= graceEnds, !alreadyCollapsed, date < rec.wake {
+        } else if let graceEnds, date >= graceEnds, !alreadyCollapsed, date < countsUntil {
             // nothing counts after the wake time (away intervals are clipped to it): picking up the ringing
             // phone must not produce "Come back … or the building collapses"
             // a trip that starts with budget left is a full one (18 s for new nights); with the budget used up there is no time
@@ -2806,7 +3211,9 @@ final class AppModel {
                 nudgeLive = true
                 diag.note("warn", "nudge scheduled at=+0s secs=\(Int(left)) kind=lock")
                 if servicesEnabled { Notifications.lockScreenNudge(tolerance: left) }
-                startLockWarning(shown: left, ringFor: tripAllowance, at: date)
+                // a pre-alarm night: the warning never rings into the excused seconds (rule 12)
+                let ringFor = countsUntil < rec.wake ? min(tripAllowance, max(1, countsUntil.timeIntervalSince(date))) : tripAllowance
+                startLockWarning(shown: left, ringFor: ringFor, at: date)
             } else {
                 waitingForReturn = true
                 lastWarning = .comeBack
@@ -2853,7 +3260,7 @@ final class AppModel {
     private func scheduleSetupEndWarning(_ kind: NightEventKind, rec: NightRecord) {
         guard let graceEnds else { return }
         let fire = graceEnds + rec.rules.noticeDelay
-        guard fire < rec.wake else { return }
+        guard fire < rec.rules.countingEnd(wake: rec.wake) else { return }
         // what an earlier event of the same trip scheduled is replaced, never doubled (one warning per trip)
         if let old = setupEndWarning {
             if servicesEnabled { old.kind == .closedByOwner ? Notifications.cancelClosed() : Notifications.cancelNudge() }
@@ -2895,6 +3302,21 @@ final class AppModel {
         }
     }
 
+    /// W7 rule 12: the pre-alarm has fired – whatever the app had pending for a trip in progress is withdrawn (a "come back"
+    /// warning set for later, the collapse notice, the lock-screen warning that is ringing). Once per night; nothing new is
+    /// scheduled from now on (`warnForTrip`). A notice that was delivered before the fire time stays delivered.
+    private func withdrawWarningsAtPreAlarm(now: Date, rec: NightRecord) {
+        guard !preAlarmExcuseApplied, let fire = rec.preAlarmAt, now >= fire else { return }
+        preAlarmExcuseApplied = true
+        let pending = nudgeLive || setupEndWarning != nil || collapseNoticeAt != nil || lockWarningDeadline != nil
+        guard pending else { return }
+        diag.note("warn", "withdrawn why=prealarm")
+        cancelPendingNudge(why: "prealarm")
+        cancelCollapseNotice(why: "prealarm")
+        endLockWarning(why: "prealarm")
+        waitingForReturn = false
+    }
+
     /// The moment of the setup-end warning has come (driven by `refresh`): the notification is the OS's; here the app's own
     /// state follows – the count, the "come back" state and, in Strict mode, the lock warning for a lock-screen use.
     private func fireSetupEndWarningIfDue(now: Date) {
@@ -2902,7 +3324,7 @@ final class AppModel {
         setupEndWarning = nil
         setupEndTask?.cancel()
         setupEndTask = nil
-        guard let rec = active, now < rec.wake, now < w.fireAt + w.seconds else { return }    // already over: nothing to warn about
+        guard let rec = active, now < rec.rules.countingEnd(wake: rec.wake), now < w.fireAt + w.seconds else { return }    // already over: nothing to warn about
         switch w.kind {
         case .closedByOwner:
             break                                                   // the process is dead; the notice was the OS's
@@ -3041,6 +3463,9 @@ final class AppModel {
 
 
     private func finalize(_ rec: NightRecord) {
+        #if DEBUG
+        stopShakeRecorder(rec, now: clock.now)       // 14e1: before the track's `end` line
+        #endif
         let before = builtNights
         let coinsBefore = coins
         let achievedBefore = Set(achievements.map(\.achievement))
@@ -3058,6 +3483,7 @@ final class AppModel {
         noteAlarmEnd(by: rec.log.confirmedAt != nil ? "confirm" : "timeout")
         if alarmTries > 0 { diag.note("alarm.sound", "retries=\(alarmRetries) tries=\(alarmTries)") }
         noteSystemAlarmSettle(for: rec)
+        notePreAlarmSettle(for: rec)
         stopServices()
         diag.end()
         diag.prune(records())                        // the last 30 days keep their track (one pass, one save)
@@ -3080,12 +3506,16 @@ final class AppModel {
         }
         if !rec.isDebug { writeAutoBackup() }
         if servicesEnabled, !rec.isDebug, !rec.isNap { Task { await refreshSleepIfIdle() } }   // the watch may not have synced yet: read again later
-        let entry = rec.isDebug || rec.isNap ? nil
-            : Economy.ledger(coreResults(), calendar: calendar, breaks: streakBreaks, catalog: catalog, boxes: boxes())
-                .last { $0.key.description == rec.keyString }
-        lastReceipt = entry.flatMap { Economy.Receipt($0, calmTotal: rec.result?.calmHoursTotal) }
-            .map { $0.addingAchievements(newAchievements.reduce(0) { $0 + $1.reward }) }   // achievements pay coins too
-            .flatMap { $0.total == lastReward ? $0 : nil }
+        if rec.isDebug {
+            lastReceipt = rec.isNap ? nil : previewReceipt(for: rec)        // 14a5: shown, never paid (`lastReward` stays 0)
+        } else {
+            let entry = rec.isNap ? nil
+                : Economy.ledger(coreResults(), calendar: calendar, breaks: streakBreaks, catalog: catalog, boxes: boxes())
+                    .last { $0.key.description == rec.keyString }
+            lastReceipt = entry.flatMap { Economy.Receipt($0, calmTotal: rec.result?.calmHoursTotal) }
+                .map { $0.addingAchievements(newAchievements.reduce(0) { $0 + $1.reward }) }   // achievements pay coins too
+                .flatMap { $0.total == lastReward ? $0 : nil }
+        }
         phase = .result
         if servicesEnabled {
             switch result.outcome {
@@ -3103,6 +3533,19 @@ final class AppModel {
             if !newAchievements.isEmpty { fx("fx_sparkle", after: Motion.t(1.8)) }
         }
     }
+
+    /// What a developer night would pay (14a5): the real ledger over the stored nights PLUS this night's own result, with no
+    /// lucky night. A preview only – nothing is stored, the balance, the town and the level do not change. The night is the
+    /// last entry of its key (the ledger orders by key, then by position, and the test night comes last).
+    func previewReceipt(for rec: NightRecord) -> Economy.Receipt? {
+        guard let result = rec.result else { return nil }
+        let entry = Economy.ledger(coreResults() + [result], calendar: calendar, breaks: streakBreaks, catalog: catalog, boxes: [])
+            .last { $0.key.description == rec.keyString }
+        return entry.flatMap { Economy.Receipt($0, calmTotal: result.calmHoursTotal) }
+    }
+
+    /// The receipt on the result screen is a preview (a developer night: the coins are not added).
+    var receiptIsPreview: Bool { shownResult?.isDebug == true && lastReceipt != nil }
 
     private func save() {
         try? context.save()

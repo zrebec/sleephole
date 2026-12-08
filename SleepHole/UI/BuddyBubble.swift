@@ -73,7 +73,8 @@ struct BuddyBubble: View {
     }
 
     private func text(_ line: BuddyLine) -> String {
-        Self.gluingTrailingEmoji(BuddyTalkText.text(for: line) { id in model.catalog?[id]?.displayName ?? L("building") })
+        Self.gluingTrailingEmoji(BuddyTalkText.text(for: line, buildingName: { id in model.buildingName(newest: id) ?? L("building") },
+                           instanceName: { id, key in model.buildingName(id: id, nightKey: key) ?? L("building") }))
     }
 
     /// A trailing emoji ("… posed for it 🐾") never wraps onto a line of its own: the space before it becomes a

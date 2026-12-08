@@ -61,7 +61,9 @@ struct BackupStatsTests {
         let b = store()
         let (m2, _) = model(b, at: date(9, 12))
         try m2.restore(try BackupFile.decode(data))
-        #expect(m2.records().count == 4 && m2.builtNights == 4 && m2.coins == 400 + 4 * 30 + 4 * 35 + 50 + 50)   // + no-pause bonuses + 7 calm hours a night + 2 achievements
+        #expect(m2.records().count == 4 && m2.builtNights == 4 && m2.coins == 777 + 50 + 50)
+        // build 14: each night 100 + level 1 bonus 20 + no pause 30 + 7 calm hours 35 = 185, × 1.02 / 1.04 / 1.06 / 1.08
+        // = 189 + 192 + 196 + 200 = 777, + 2 achievements (before build 14: 400 + 4 × 30 + 4 × 35 + 50 + 50 = 760 + 100)
         #expect(m2.onboardingDone && m2.settings.alarmSound == .ode)
         #expect(m2.townSnapshot?.buildings.map(\.buildingId) == m1.townSnapshot?.buildings.map(\.buildingId))
         #expect(m2.records().first?.log.has(.confirmedByCode) == true)
@@ -72,6 +74,33 @@ struct BackupStatsTests {
         #expect(b1.changeWeekStart != nil && m2.changeWeekStart == b1.changeWeekStart)           // build 8: the change week
         // a restore is the user's own act: the restored name is stamped with the moment of the restore (not the old stamp)
         #expect(b2.townNameChangedAt == date(9, 12) && b2.schedulePromptMonth == b1.schedulePromptMonth)
+    }
+
+    /// W7 (build 14b2): the pre-alarm marker and the per-device switch travel in the backup; a backup from before 14b2 loads.
+    @Test func theBackupKeepsThePreAlarmMarkerAndAnOldOneLoadsWithout() throws {
+        let (m1, c1) = model(store(), at: date(1, 12))
+        night(m1, c1, day: 1)
+        let rec = try #require(m1.records().first)
+        rec.preAlarmAt = rec.wake - 30
+        m1.settings.usesWatchBuzz = true
+        let data = try m1.makeBackup().encoded()
+        let (m2, _) = model(store(), at: date(9, 12))
+        try m2.restore(try BackupFile.decode(data))
+        #expect(m2.records().first?.preAlarmAt == rec.wake - 30)
+        #expect(m2.records().first?.rules.excusedFrom == rec.wake - 30)
+        #expect(m2.settings.usesWatchBuzz)
+        // an older build's backup: the key is simply absent
+        var json = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        var nights = try #require(json["nights"] as? [[String: Any]])
+        for i in nights.indices { nights[i].removeValue(forKey: "preAlarmAt") }
+        json["nights"] = nights
+        var settings = try #require(json["settings"] as? [String: Any])
+        settings.removeValue(forKey: "watchBuzzOn")
+        json["settings"] = settings
+        let old = try BackupFile.decode(JSONSerialization.data(withJSONObject: json))
+        let (m3, _) = model(store(), at: date(9, 12))
+        try m3.restore(old)
+        #expect(m3.records().first?.preAlarmAt == nil && m3.records().first?.rules.excusedFrom == nil && !m3.settings.usesWatchBuzz)
     }
 
     @Test func restoreClearsAMissingTownNameAndLanguage() throws {            // B12: the backup is the whole truth
@@ -184,7 +213,9 @@ struct BackupStatsTests {
         for d in 1...5 { night(m, clock, day: d) }                        // 5th night → level 2
         #expect(m.levelUp == nil)                                         // acknowledged
         let s = m.stats
-        #expect(s.builtNights == 5 && s.coins == 500 + 5 * 30 + 5 * 35 && s.maxLevel == 2 && s.currentStreak == 5)
+        // build 14: five nights of 185 (100 + 20 + 30 + 35) × 1.02 / 1.04 / 1.06 / 1.08 / 1.10 = 189 + 192 + 196 + 200 + 204 = 981
+        // (before build 14: 500 + 5 × 30 + 5 × 35 = 825)
+        #expect(s.builtNights == 5 && s.coins == 981 && s.maxLevel == 2 && s.currentStreak == 5)
         #expect(s.averageStart == TimeOfDay(22, 25) && s.averageWake == TimeOfDay(6, 31))   // started 22:25, confirmed 6:31
         render(StatsView(), m)
         render(CalendarGrid(days: s.calendar), m)
@@ -225,7 +256,7 @@ struct BackupStatsTests {
         let k2 = NightKey("2026-10-02")!, k3 = NightKey("2026-10-03")!, k9 = NightKey("2026-10-09")!
         #expect(m.nightRecord(for: k2) != nil && m.nightRecord(for: k9) == nil)
         #expect(m.napRecord(before: k3)?.isNap == true && m.napRecord(before: k2) == nil)
-        #expect(m.townBuilding(for: k2)?.state == .complete && m.coinsEarned(for: k2) == 130 + 35)
+        #expect(m.townBuilding(for: k2)?.state == .complete && m.coinsEarned(for: k2) == 189)     // build 14: (100 + 20 + 30 + 35) × 1.02 = 188.7 → 189 (before: 130 + 35)
         let r = NightReport(log: m.nightRecord(for: k2)!.log)
         #expect(r.setupTrips.count == 1 && r.screenChecks.count == 1 && r.confirmMethod == .code)
         for k in [k2, k3, k9] { render(NightDetail(key: k), m) }

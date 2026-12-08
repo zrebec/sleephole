@@ -1197,50 +1197,6 @@
         }
       }
     },
-    "A finished night pays %@–%@ 🪙, +%lld without a pause, +%lld for every calm hour. Your town gets residents and taller buildings.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A finished night pays %@–%@ 🪙, +%lld without a pause, +%lld for every calm hour. Your town gets residents and taller buildings."
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hotová noc %@–%@ 🪙, bez pauzy +%lld, každá pokojná hodina +%lld. V meste pribúdajú obyvatelia a vyššie budovy."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hotová noc vynese %@–%@ 🪙, bez pauzy +%lld, každá klidná hodina +%lld. Ve městě přibývají obyvatelé a vyšší budovy."
-          }
-        }
-      }
-    },
-    "A finished night: %@ 🪙 (level 1), %@ (2), %@ (3), %@ (4). Unfinished: half.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A finished night: %@ 🪙 (level 1), %@ (2), %@ (3), %@ (4). Unfinished: half."
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hotová noc: %@ 🪙 (úroveň 1), %@ (2), %@ (3), %@ (4). Rozostavaná: polovica."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hotová noc: %@ 🪙 (úroveň 1), %@ (2), %@ (3), %@ (4). Nedokončená: polovina."
-          }
-        }
-      }
-    },
     "A moment to get ready": {
       "localizations": {
         "en": {
@@ -1637,28 +1593,6 @@
         }
       }
     },
-    "Every building has residents and the town grows with them.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Every building has residents and the town grows with them."
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Každá budova má obyvateľov a mesto podľa nich rastie."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Každá budova má obyvatele a město s nimi roste."
-          }
-        }
-      }
-    },
     "Every night builds something": {
       "localizations": {
         "en": {
@@ -2029,28 +1963,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zatím žádné noční oblohy. Obloha, kterou vyhraješ, rozjasní tvoje noci."
-          }
-        }
-      }
-    },
-    "No pause +%lld, every calm hour +%lld, every %lldth finished night in a row +%lld.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No pause +%lld, every calm hour +%lld, every %lldth finished night in a row +%lld."
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bez pauzy +%lld, každá pokojná hodina +%lld, každá %lld. hotová noc v rade +%lld."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bez pauzy +%lld, každá klidná hodina +%lld, každá %lld. hotová noc v řadě +%lld."
           }
         }
       }
@@ -8569,28 +8481,6 @@
         }
       }
     },
-    "Pause · free": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pause · free"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pauza · zadarmo"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pauza · zdarma"
-          }
-        }
-      }
-    },
     "Pause – the crane is resting 🌙": {
       "localizations": {
         "en": {
@@ -9183,28 +9073,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nic se neděje – zkus to zítra znovu 🌙"
-          }
-        }
-      }
-    },
-    "Quick night (4 min, %llds setup)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quick night (4 min, %llds setup)"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rýchla noc (4 min, príprava %llds)"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rychlá noc (4 min, příprava %llds)"
           }
         }
       }
@@ -13955,28 +13823,6 @@
         }
       }
     },
-    "parks, lit streets, museums, libraries": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "parks, lit streets, museums, libraries"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "parky, osvetlené ulice, múzeá, knižnice"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "parky, osvětlené ulice, muzea, knihovny"
-          }
-        }
-      }
-    },
     "rang at %@": {
       "localizations": {
         "en": {
@@ -14083,28 +13929,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "sprites/catalog.json chybí v balíku appky"
-          }
-        }
-      }
-    },
-    "town hall, school, fire station, police, hospital": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "town hall, school, fire station, police, hospital"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "radnica, škola, hasiči, polícia, nemocnica"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "radnice, škola, hasiči, policie, nemocnice"
           }
         }
       }
@@ -25831,6 +25655,1458 @@
           "stringUnit": {
             "state": "translated",
             "value": "Noc z neděle %@ na pondělí %@"
+          }
+        }
+      }
+    },
+    "Finished night": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finished night"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hotová noc"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hotová noc"
+          }
+        }
+      }
+    },
+    "Unfinished night (half)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unfinished night (half)"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozostavaná noc (polovica)"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nedokončená noc (polovina)"
+          }
+        }
+      }
+    },
+    "Your level %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your level %lld"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoj level %lld"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoje úroveň %lld"
+          }
+        }
+      }
+    },
+    "Your level %lld (half)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your level %lld (half)"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoj level %lld (polovica)"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoje úroveň %lld (polovina)"
+          }
+        }
+      }
+    },
+    "Consistency: %lld of %lld nights ×%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consistency: %lld of %lld nights ×%@"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vytrvalosť: %1$lld z %2$lld nocí ×%3$@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vytrvalost: %1$lld z %2$lld nocí ×%3$@"
+          }
+        }
+      }
+    },
+    "A finished night pays %@–%@ 🪙 by your level, +%lld without a pause, +%lld for every calm hour, and up to %@ more for consistency. Your town gets residents and taller buildings.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A finished night pays %@–%@ 🪙 by your level, +%lld without a pause, +%lld for every calm hour, and up to %@ more for consistency. Your town gets residents and taller buildings."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hotová noc %@–%@ 🪙 podľa tvojej úrovne, bez pauzy +%lld, každá pokojná hodina +%lld a za vytrvalosť až o %@ viac. V meste pribúdajú obyvatelia a vyššie budovy."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hotová noc vynese %@–%@ 🪙 podle tvé úrovně, bez pauzy +%lld, každá klidná hodina +%lld a za vytrvalost až o %@ víc. Ve městě přibývají obyvatelé a vyšší budovy."
+          }
+        }
+      }
+    },
+    "A finished night: %@ 🪙 plus your level – +%lld (level 1), +%lld (2), +%lld (3), +%lld (4). Unfinished: half.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A finished night: %@ 🪙 plus your level – +%lld (level 1), +%lld (2), +%lld (3), +%lld (4). Unfinished: half."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hotová noc: %@ 🪙 a k tomu tvoja úroveň – +%lld (úroveň 1), +%lld (2), +%lld (3), +%lld (4). Rozostavaná: polovica."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hotová noc: %@ 🪙 a k tomu tvoje úroveň – +%lld (úroveň 1), +%lld (2), +%lld (3), +%lld (4). Nedokončená: polovina."
+          }
+        }
+      }
+    },
+    "No pause +%lld, every calm hour +%lld.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No pause +%lld, every calm hour +%lld."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bez pauzy +%lld, každá pokojná hodina +%lld."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bez pauzy +%lld, každá klidná hodina +%lld."
+          }
+        }
+      }
+    },
+    "Consistency: every built night of the last %lld (tonight included) adds %@ to the whole night – up to +%@. A night protected by a joker counts too.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consistency: every built night of the last %lld (tonight included) adds %@ to the whole night – up to +%@. A night protected by a joker counts too."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vytrvalosť: každá postavená noc z posledných %lld (aj tá dnešná) pridá k celej noci %@ – najviac +%@. Počíta sa aj noc chránená žolíkom."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vytrvalost: každá postavená noc z posledních %lld (i ta dnešní) přidá k celé noci %@ – nejvýš +%@. Počítá se i noc chráněná žolíkem."
+          }
+        }
+      }
+    },
+    "From now on every night pays +%lld 🪙 for your level.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From now on every night pays +%lld 🪙 for your level."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odteraz ti každá noc vynesie +%lld 🪙 za tvoj level."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odteď ti každá noc vynese +%lld 🪙 za tvou úroveň."
+          }
+        }
+      }
+    },
+    "Quick night (8 min, %llds setup)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick night (8 min, %llds setup)"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rýchla noc (8 min, príprava %llds)"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rychlá noc (8 min, příprava %llds)"
+          }
+        }
+      }
+    },
+    "Test night – the coins are not added.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test night – the coins are not added."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skúšobná noc – mince sa nepripíšu."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zkušební noc – mince se nepřipíšou."
+          }
+        }
+      }
+    },
+    "A test night that doesn't count runs on a scale of your schedule: in the quick night an hour lasts %@, a pause %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A test night that doesn't count runs on a scale of your schedule: in the quick night an hour lasts %@, a pause %@."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skúšobná noc, ktorá sa nepočíta, beží v mierke tvojho rozvrhu: v rýchlej noci trvá hodina %@, pauza %@."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zkušební noc, která se nepočítá, běží v měřítku tvého rozvrhu: v rychlé noci trvá hodina %@, pauza %@."
+          }
+        }
+      }
+    },
+    "Your alarm rings in a moment ☀️": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your alarm rings in a moment ☀️"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoj budík o chvíľu zazvoní ☀️"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvůj budík za chvíli zazvoní ☀️"
+          }
+        }
+      }
+    },
+    "Pre-alarm lab": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pre-alarm lab"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laboratórium predbudíka"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laboratoř předbudíku"
+          }
+        }
+      }
+    },
+    "Silent pre-alarm in 20s": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silent pre-alarm in 20s"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tichý predbudík o 20s"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tichý předbudík za 20s"
+          }
+        }
+      }
+    },
+    "Silent pre-alarm in 20s – the app stops it %llds later": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silent pre-alarm in 20s – the app stops it %llds later"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tichý predbudík o 20s – appka ho zastaví o %llds neskôr"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tichý předbudík za 20s – appka ho zastaví o %llds později"
+          }
+        }
+      }
+    },
+    "Stop the pre-alarm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop the pre-alarm"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zastaviť predbudík"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zastavit předbudík"
+          }
+        }
+      }
+    },
+    "Real alarm + pre-alarm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Real alarm + pre-alarm"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skutočný budík + predbudík"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skutečný budík + předbudík"
+          }
+        }
+      }
+    },
+    "Stop the real alarm only": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop the real alarm only"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zastaviť iba skutočný budík"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zastavit jen skutečný budík"
+          }
+        }
+      }
+    },
+    "“Real alarm + pre-alarm” sets the test system alarm at +45s and the pre-alarm at +20s. The two stop separately: “Stop the pre-alarm” leaves the real alarm, “Stop the real alarm only” leaves the pre-alarm. Keep SleepHole open until the pre-alarm has fired when the app stops it.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Real alarm + pre-alarm” sets the test system alarm at +45s and the pre-alarm at +20s. The two stop separately: “Stop the pre-alarm” leaves the real alarm, “Stop the real alarm only” leaves the pre-alarm. Keep SleepHole open until the pre-alarm has fired when the app stops it."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Skutočný budík + predbudík“ nastaví skúšobný systémový budík na +45s a predbudík na +20s. Zastavujú sa oddelene: „Zastaviť predbudík“ nechá skutočný budík, „Zastaviť iba skutočný budík“ nechá predbudík. Keď ho zastavuje appka, nechaj SleepHole otvorený, kým predbudík nezazvoní."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Skutečný budík + předbudík“ nastaví zkušební systémový budík na +45s a předbudík na +20s. Zastavují se odděleně: „Zastavit předbudík“ nechá skutečný budík, „Zastavit jen skutečný budík“ nechá předbudík. Když ho zastavuje appka, nech SleepHole otevřený, dokud předbudík nezazvoní."
+          }
+        }
+      }
+    },
+    "Alarms of the app": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarms of the app"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Budíky aplikácie"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Budíky aplikace"
+          }
+        }
+      }
+    },
+    "Real alarm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Real alarm"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skutočný budík"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skutečný budík"
+          }
+        }
+      }
+    },
+    "Warning alarm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warning alarm"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varovný budík"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varovný budík"
+          }
+        }
+      }
+    },
+    "Pre-alarm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pre-alarm"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Predbudík"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Předbudík"
+          }
+        }
+      }
+    },
+    "Other alarm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other alarm"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iný budík"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jiný budík"
+          }
+        }
+      }
+    },
+    "waiting": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "čaká"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "čeká"
+          }
+        }
+      }
+    },
+    "ringing": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ringing"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zvoní"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zvoní"
+          }
+        }
+      }
+    },
+    "countdown": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "countdown"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "odpočet"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "odpočet"
+          }
+        }
+      }
+    },
+    "paused": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "paused"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pozastavený"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pozastavený"
+          }
+        }
+      }
+    },
+    "Refresh the list": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh the list"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obnoviť zoznam"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obnovit seznam"
+          }
+        }
+      }
+    },
+    "Pre-alarm in test nights": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pre-alarm in test nights"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Predbudík v skúšobných nociach"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Předbudík ve zkušebních nocích"
+          }
+        }
+      }
+    },
+    "Keep-alive for the pre-alarm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep-alive for the pre-alarm"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udržiavanie appky pri predbudíku"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udržování appky u předbudíku"
+          }
+        }
+      }
+    },
+    "Checklist": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checklist"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrolný zoznam"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrolní seznam"
+          }
+        }
+      }
+    },
+    "A1. Silent pre-alarm in 20s, lock the iPhone, Apple Watch on the wrist. Does the Watch buzz, and for how long (stopwatch)? Haptic only, or also a tone? Does the iPhone light up, show a full-screen alarm, make a sound or vibrate?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A1. Silent pre-alarm in 20s, lock the iPhone, Apple Watch on the wrist. Does the Watch buzz, and for how long (stopwatch)? Haptic only, or also a tone? Does the iPhone light up, show a full-screen alarm, make a sound or vibrate?"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A1. Tichý predbudík o 20s, zamkni iPhone, Apple Watch na zápästí. Bzučia hodinky a ako dlho (stopky)? Iba vibrácia, alebo aj tón? Rozsvieti sa iPhone, ukáže budík na celú obrazovku, vydá zvuk alebo zavibruje?"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A1. Tichý předbudík za 20s, zamkni iPhone, Apple Watch na zápěstí. Bzučí hodinky a jak dlouho (stopky)? Jen vibrace, nebo i tón? Rozsvítí se iPhone, ukáže budík na celou obrazovku, vydá zvuk nebo zavibruje?"
+          }
+        }
+      }
+    },
+    "A2. The same with Sleep Focus on (the Watch in sleep mode).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A2. The same with Sleep Focus on (the Watch in sleep mode)."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A2. To isté so zapnutým režimom Spánok (hodinky v režime spánku)."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A2. Totéž se zapnutým režimem Spánek (hodinky v režimu spánku)."
+          }
+        }
+      }
+    },
+    "A3. Stop it on the Watch: does the iPhone's alert go too? Then stop it on the iPhone: does the Watch go too? With “Real alarm + pre-alarm”: is the real alarm still in the list after the pre-alarm was stopped?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A3. Stop it on the Watch: does the iPhone's alert go too? Then stop it on the iPhone: does the Watch go too? With “Real alarm + pre-alarm”: is the real alarm still in the list after the pre-alarm was stopped?"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A3. Zastav ho na hodinkách: zmizne aj upozornenie na iPhone? Potom ho zastav na iPhone: zmizne aj na hodinkách? So „Skutočný budík + predbudík“: je skutočný budík po zastavení predbudíka stále v zozname?"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A3. Zastav ho na hodinkách: zmizí i upozornění na iPhonu? Pak ho zastav na iPhonu: zmizí i na hodinkách? Se „Skutečný budík + předbudík“: je skutečný budík po zastavení předbudíku stále v seznamu?"
+          }
+        }
+      }
+    },
+    "A4. Leave it alone: when does it end by itself?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A4. Leave it alone: when does it end by itself?"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A4. Nechaj ho tak: kedy skončí sám?"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A4. Nech ho být: kdy skončí sám?"
+          }
+        }
+      }
+    },
+    "A5. The same with the ring / silent switch on silent.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A5. The same with the ring / silent switch on silent."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A5. To isté s prepínačom zvonenie / ticho nastaveným na ticho."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A5. Totéž s přepínačem vyzvánění / ticho nastaveným na ticho."
+          }
+        }
+      }
+    },
+    "A6. The Watch off the wrist: what does the iPhone show?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A6. The Watch off the wrist: what does the iPhone show?"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A6. Hodinky mimo zápästia: čo ukáže iPhone?"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A6. Hodinky mimo zápěstí: co ukáže iPhone?"
+          }
+        }
+      }
+    },
+    "A7. SleepHole open and unlocked when it fires: what is shown, does the app leave the foreground?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A7. SleepHole open and unlocked when it fires: what is shown, does the app leave the foreground?"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A7. SleepHole otvorený a odomknutý, keď predbudík zazvoní: čo sa ukáže, opustí appka popredie?"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A7. SleepHole otevřený a odemčený, když předbudík zazvoní: co se ukáže, opustí appka popředí?"
+          }
+        }
+      }
+    },
+    "B1. Developer → Quick night, gentle mode, a sleep sound playing, iPhone locked: the Watch buzzes %llds before the wake time, our alarm rings on time, the pre-alarm disappears.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "B1. Developer → Quick night, gentle mode, a sleep sound playing, iPhone locked: the Watch buzzes %llds before the wake time, our alarm rings on time, the pre-alarm disappears."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "B1. Vývojár → Rýchla noc, jemný režim, hrá zvuk na spanie, iPhone zamknutý: hodinky zabzučia %llds pred časom budenia, náš budík zazvoní načas, predbudík zmizne."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "B1. Vývojář → Rychlá noc, jemný režim, hraje zvuk ke spaní, iPhone zamknutý: hodinky zabzučí %llds před časem buzení, náš budík zazvoní včas, předbudík zmizí."
+          }
+        }
+      }
+    },
+    "Apple Watch buzz before the alarm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watch buzz before the alarm"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watch zavibruje pred budíkom"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watch zavibrují před budíkem"
+          }
+        }
+      }
+    },
+    "Your Apple Watch vibrates %@ before SleepHole's alarm, so waking up is gentler. The iPhone stays silent, but its screen may light up. Nothing you do in those %@ counts against the night. Needs the system alarm to be allowed. Without an Apple Watch, leave it off.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Apple Watch vibrates %@ before SleepHole's alarm, so waking up is gentler. The iPhone stays silent, but its screen may light up. Nothing you do in those %@ counts against the night. Needs the system alarm to be allowed. Without an Apple Watch, leave it off."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watch zavibruje %@ pred budíkom SleepHole, aby bolo prebúdzanie jemnejšie. iPhone zostane potichu, no jeho obrazovka sa môže rozsvietiť. Nič, čo v tých %@ urobíš, sa noci nepočíta. Potrebuje povolený systémový budík. Bez Apple Watch ho nechaj vypnutý."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watch zavibrují %@ před budíkem SleepHole, aby bylo probouzení jemnější. iPhone zůstane potichu, ale jeho obrazovka se může rozsvítit. Nic, co v těch %@ uděláš, se noci nepočítá. Potřebuje povolený systémový budík. Bez Apple Watch ho nech vypnutý."
+          }
+        }
+      }
+    },
+    "A quick night (Developer) then sets the silent pre-alarm %llds before its wake time. A real night gets one only with the switch in Settings → Alarm, a nap never. Without the keep-alive the app may be suspended while the pre-alarm rings.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A quick night (Developer) then sets the silent pre-alarm %llds before its wake time. A real night gets one only with the switch in Settings → Alarm, a nap never. Without the keep-alive the app may be suspended while the pre-alarm rings."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rýchla noc (Vývojár) potom nastaví tichý predbudík %llds pred svojím časom budenia. Skutočná noc ho má len so zapnutým prepínačom v Nastaveniach → Budík, zdriemnutie nikdy. Bez udržiavania appky môže byť appka počas zvonenia predbudíka uspatá."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rychlá noc (Vývojář) pak nastaví tichý předbudík %llds před svým časem buzení. Skutečná noc ho má jen se zapnutým přepínačem v Nastavení → Budík, zdřímnutí nikdy. Bez udržování appky může být appka během zvonění předbudíku uspána."
+          }
+        }
+      }
+    },
+    "You can switch it off on Today, after Continue.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can switch it off on Today, after Continue."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vypneš ho na obrazovke Dnes, po „Pokračovať“."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vypneš ho na obrazovce Dnes, po „Pokračovat“."
+          }
+        }
+      }
+    },
+    "Shake lab": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shake lab"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laboratórium trasenia"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laboratoř třesení"
+          }
+        }
+      }
+    },
+    "Motion is not available on this device.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Motion is not available on this device."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pohybový senzor nie je na tomto zariadení dostupný."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pohybový senzor není na tomto zařízení dostupný."
+          }
+        }
+      }
+    },
+    "Shake the phone the way you would to confirm getting up. Each burst of motion is listed with its length, samples, peak (g), main axis, direction reversals at 0.5 / 0.8 / 1.2 g and reversals per second – and what iOS itself made of the shake. Nothing is stored and nothing is confirmed.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shake the phone the way you would to confirm getting up. Each burst of motion is listed with its length, samples, peak (g), main axis, direction reversals at 0.5 / 0.8 / 1.2 g and reversals per second – and what iOS itself made of the shake. Nothing is stored and nothing is confirmed."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatras telefónom tak, ako by si potvrdzoval vstávanie. Každý nápor pohybu sa vypíše s dĺžkou, počtom vzoriek, špičkou (g), hlavnou osou, zmenami smeru pri 0,5 / 0,8 / 1,2 g a zmenami za sekundu – aj s tým, čo z trasenia urobil samotný iOS. Nič sa neukladá a nič sa nepotvrdzuje."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatřes telefonem tak, jak bys potvrzoval vstávání. Každý nápor pohybu se vypíše s délkou, počtem vzorků, špičkou (g), hlavní osou, změnami směru při 0,5 / 0,8 / 1,2 g a změnami za sekundu – i s tím, co z třesení udělal samotný iOS. Nic se neukládá a nic se nepotvrzuje."
+          }
+        }
+      }
+    },
+    "Newest first": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Newest first"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najnovšie hore"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nejnovější nahoře"
+          }
+        }
+      }
+    },
+    "Nothing yet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing yet"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatiaľ nič"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatím nic"
+          }
+        }
+      }
+    },
+    "iOS shake: began": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS shake: began"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS trasenie: začalo"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS třesení: začalo"
+          }
+        }
+      }
+    },
+    "iOS shake: ended (a shake)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS shake: ended (a shake)"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS trasenie: skončilo (je to trasenie)"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS třesení: skončilo (je to třesení)"
+          }
+        }
+      }
+    },
+    "iOS shake: cancelled": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS shake: cancelled"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS trasenie: zrušené"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS třesení: zrušeno"
+          }
+        }
+      }
+    },
+    "New in town: %@! I already know where they keep the balls of yarn 🧶": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New in town: %@! I already know where they keep the balls of yarn 🧶"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nové v meste: %@! Už viem, kde majú klbká 🧶"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nové ve městě: %@! Už vím, kde mají klubíčka 🧶"
+          }
+        }
+      }
+    },
+    "%@ – I went window-shopping there today. I bought nothing, but I sniffed everything 🛍️": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ – I went window-shopping there today. I bought nothing, but I sniffed everything 🛍️"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ – dnes som tam obzerala výklady. Nič som nekúpila, ale všetko som oňuchala 🛍️"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ – dnes jsem tam okukovala výlohy. Nic jsem nekoupila, ale všechno jsem očichala 🛍️"
+          }
+        }
+      }
+    },
+    "Next building": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next building"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ďalšia budova"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Další budova"
+          }
+        }
+      }
+    },
+    "Shops": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shops"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obchody"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obchody"
+          }
+        }
+      }
+    },
+    "Next night builds: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next night builds: %@"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ďalšia noc postaví: %@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Další noc postaví: %@"
+          }
+        }
+      }
+    },
+    "Nothing chosen – the draw is random.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing chosen – the draw is random."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nič nevybrané – žrebuje sa náhodne."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nic nevybráno – losuje se náhodně."
+          }
+        }
+      }
+    },
+    "The next night – a test night too – builds this building once, then the draw is random again. The night and its coins count as usual. A level above yours is ignored. Developer builds only.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The next night – a test night too – builds this building once, then the draw is random again. The night and its coins count as usual. A level above yours is ignored. Developer builds only."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ďalšia noc – aj testovacia – postaví túto budovu raz, potom sa zase žrebuje náhodne. Noc a jej mince sa počítajú ako zvyčajne. Úroveň nad tvojou sa ignoruje. Iba vývojárske zostavy."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Další noc – i testovací – postaví tuto budovu jednou, potom se zase losuje náhodně. Noc a její mince se počítají jako obvykle. Úroveň nad tvou se ignoruje. Pouze vývojářské sestavy."
+          }
+        }
+      }
+    },
+    "parks, lit streets, museums, libraries, retail parks": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "parks, lit streets, museums, libraries, retail parks"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "parky, osvetlené ulice, múzeá, knižnice, obchodné parky"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "parky, osvětlené ulice, muzea, knihovny, obchodní parky"
+          }
+        }
+      }
+    },
+    "shop name: %@ %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ %1$@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ %1$@"
+          }
+        }
+      }
+    },
+    "Family houses, apartment blocks, high-rises and skyscrapers have residents and the town grows with them – shops, parks and public buildings have none.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Family houses, apartment blocks, high-rises and skyscrapers have residents and the town grows with them – shops, parks and public buildings have none."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rodinné domy, bytové domy, výškové budovy a mrakodrapy majú obyvateľov a mesto podľa nich rastie – obchody, parky a verejné budovy ich nemajú."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rodinné domy, bytové domy, výškové budovy a mrakodrapy mají obyvatele a město s nimi roste – obchody, parky a veřejné budovy je nemají."
+          }
+        }
+      }
+    },
+    "town hall, school, fire station, police, hospital, shopping hall, shopping centre, long retail park": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "town hall, school, fire station, police, hospital, shopping hall, shopping centre, long retail park"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "radnica, škola, hasiči, polícia, nemocnica, nákupná hala, nákupné centrum, dlhý obchodný park"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "radnice, škola, hasiči, policie, nemocnice, nákupní hala, nákupní centrum, dlouhý obchodní park"
+          }
+        }
+      }
+    },
+    "Night sounds": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Night sounds"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nočné zvuky"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noční zvuky"
           }
         }
       }

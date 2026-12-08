@@ -65,6 +65,34 @@ public enum SyncMerge {
         return (a.outcome?.rawValue ?? "") <= (b.outcome?.rawValue ?? "")
     }
 
+    /// The coin-rule marker (build 14, `NightResult.coinRule`) a merged night ends with. Two copies of the SAME run (the same
+    /// non-nil start) end with the higher non-nil marker whichever copy won – a device from before build 14 sends the run back
+    /// without it, and the marker must never be lost (it would silently reprice the night). Two copies of DIFFERENT runs keep
+    /// the winner's marker as it is (nil stays nil). Idempotent: merging the same pair again gives the same value.
+    public static func coinRule(kept: Int?, other: Int?, sameRun: Bool) -> Int? {
+        guard sameRun else { return kept }
+        switch (kept, other) {
+        case let (k?, o?): return max(k, o)
+        case (let k?, nil): return k
+        case (nil, let o?): return o
+        case (nil, nil): return nil
+        }
+    }
+
+    /// The pre-alarm marker (build 14b2, `NightResult`-side `NightRecord.preAlarmAt`) a merged night ends with. Two copies of the
+    /// SAME run end with the earlier non-nil marker whichever copy won (a device from before 14b2 sends the run back without
+    /// it, and it must never be lost: the night's trips would be judged differently). Two copies of DIFFERENT runs keep the
+    /// winner's marker as it is. Idempotent.
+    public static func preAlarmAt(kept: Date?, other: Date?, sameRun: Bool) -> Date? {
+        guard sameRun else { return kept }
+        switch (kept, other) {
+        case let (k?, o?): return min(k, o)
+        case (let k?, nil): return k
+        case (nil, let o?): return o
+        case (nil, nil): return nil
+        }
+    }
+
     /// For two different dates (either may be missing): the earlier one wins, a date beats no date.
     private static func earlierWins(_ a: Date?, _ b: Date?) -> Bool {
         switch (a, b) {

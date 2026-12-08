@@ -48,7 +48,7 @@ struct LevelUpCard: View {
     let onClose: () -> Void
 
     var body: some View {
-        let samples = Array((model.catalog?.buildable(level: level) ?? []).filter { $0.kind != .roadLit }.prefix(3))
+        let samples = Array((model.catalog?.buildable(level: level) ?? []).filter { $0.kind != .roadLit && !Shops.isShop($0.id) }.prefix(3))
         VStack(spacing: 14) {
             Text(verbatim: "🎉").font(.system(size: 54)).accessibilityHidden(true)
             Text(L("Level \(level) unlocked!")).font(.largeTitle.bold())
@@ -58,6 +58,7 @@ struct LevelUpCard: View {
                 ForEach(samples) { BuildingImage(id: $0.id, maxHeight: 90) }
             }
             Text(L("From tonight these buildings can be built too.")).font(.footnote).cardCaption()
+            Text(L("From now on every night pays +\(Economy.levelBonus(level: level)) 🪙 for your level.")).font(.footnote).cardCaption()
             Button(L("Great!"), action: onClose).buttonStyle(.borderedProminent).controlSize(.large)
         }
         .padding(24)

@@ -117,6 +117,12 @@ enum Fmt {
     /// A whole percent in the app's language: "30%" in English, "30 %" (non-breaking space) in Slovak and Czech (13v).
     static func percent(_ p: Int) -> String { Lang.current.usesContinentalFormats ? "\(p)\u{00A0}%" : "\(p)%" }
 
+    /// The consistency multiplier of a night's receipt (14a1): the percent as a factor with two decimals, always –
+    /// 114 → "1.14" in English, "1,14" in Slovak and Czech; 110 → "1.10", 120 → "1.20".
+    static func multiplier(percent p: Int) -> String {
+        "\(p / 100)\(Lang.current.usesContinentalFormats ? "," : ".")\(String(format: "%02d", p % 100))"
+    }
+
     /// "30. 9." / "9/30"
     static func dayMonth(_ k: NightKey) -> String {
         Lang.current.usesContinentalFormats ? "\(k.day). \(k.month)." : "\(k.month)/\(k.day)"
@@ -129,7 +135,9 @@ enum Fmt {
         cal.timeZone = TimeZone(secondsFromGMT: 0)!
         let wake = cal.date(from: DateComponents(year: k.year, month: k.month, day: k.day, hour: 12))!
         let wd = cal.component(.weekday, from: wake)   // 1 = Sunday … 7 = Saturday
-        let to = fullDate(k)
+        // B62: spaces INSIDE a date are non-breaking, so a line wraps only between words, never inside a date
+        let nb = { (d: String) in d.replacingOccurrences(of: " ", with: "\u{00A0}") }
+        let to = nb(fullDate(k))
         if nap {
             switch wd {
             case 2: return L("Monday \(to)")
@@ -143,7 +151,7 @@ enum Fmt {
         }
         let start = cal.date(byAdding: .day, value: -1, to: wake)!
         let sc = cal.dateComponents([.year, .month, .day], from: start)
-        let from: String
+        var from: String
         if Lang.current.usesContinentalFormats {
             from = dayMonth(NightKey(year: sc.year!, month: sc.month!, day: sc.day!))
         } else {
@@ -152,6 +160,7 @@ enum Fmt {
             style.timeZone = cal.timeZone
             from = start.formatted(style)
         }
+        from = nb(from)
         switch wd {
         case 2: return L("Night from Sunday \(from) to Monday \(to)")
         case 3: return L("Night from Monday \(from) to Tuesday \(to)")
@@ -205,4 +214,15 @@ enum Fmt {
 extension CatalogEntry {
     /// Building name in the current UI language.
     var displayName: String { name(Lang.current.rawValue) }
+
+    /// The name of ONE built (or tonight's) building. A shop is named after a cat (owner 2026-12-01): "Pepper Shopping
+    /// Centre" in English, "Nákupné centrum Felix" in Slovak / Czech (the name is never declined). Every other building,
+    /// and a shop without an ordinal, keeps the plain type name.
+    func instanceName(shopOrdinal: Int?) -> String {
+        guard Shops.isShop(id), let n = shopOrdinal else { return displayName }
+        return Self.shopName(type: displayName, cat: BuddyTalkText.catName(Shops.catNameIndex(ordinal: n)))
+    }
+
+    /// The one localized format: the English text puts the cat first, the Slovak and Czech texts the type first.
+    static func shopName(type: String, cat: String) -> String { L("shop name: \(cat) \(type)") }
 }

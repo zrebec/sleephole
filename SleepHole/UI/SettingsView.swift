@@ -23,8 +23,12 @@ struct SettingsView: View {
     @State private var soundTest = DevArgs.list.contains("-openSoundTest")
     /// Dev aid: `-openSystemAlarmTest` opens Developer → System alarm test at once (screenshots).
     @State private var systemAlarmTest = DevArgs.list.contains("-openSystemAlarmTest")
+    @State private var preAlarmLab = DevArgs.list.contains("-openPreAlarmLab")
+    /// Dev aid: `-openShakeLab` opens Developer → Shake lab at once (screenshots).
+    @State private var shakeLab = DevArgs.list.contains("-openShakeLab")
     /// Dev aid: `-openWeatherTest` opens Developer → Weather test at once (screenshots).
     @State private var weatherTest = DevArgs.list.contains("-openWeatherTest")
+    @State private var nextBuildingTest = DevArgs.list.contains("-openNextBuilding")   // screenshots
     /// Dev aid: `-openSyncTest` opens Developer → Sync test at once (screenshots).
     @State private var syncTest = DevArgs.list.contains("-openSyncTest")
     /// Dev aid: `-openTextsView` opens Developer → Texts at once (screenshots).
@@ -360,11 +364,35 @@ struct SettingsView: View {
                     }
                     .disabled(model.active != nil)
                     if let rise = SoundFX.riseHolder.state { RisePreviewLine(state: rise) }
+                    // W7 (build 14b2): a silent system alarm `PreAlarmPlan.lead` (25s) before the wake time lets an Apple Watch buzz first
+                    switch alarmConsent {
+                    case .allowed, .notAsked:
+                        Toggle(L("Apple Watch buzz before the alarm"), isOn: Binding(
+                            get: { model.settings.usesWatchBuzz },
+                            set: { on in
+                                model.setWatchBuzz(on: on)
+                                if on, alarmConsent == .notAsked {       // switching it on asks iOS right away
+                                    Task {
+                                        await model.systemAlarmIdle()
+                                        alarmConsent = model.systemAlarm.consent
+                                    }
+                                }
+                            }))
+                            .id("watchBuzz")
+                    case .denied, .unavailable:
+                        HStack {
+                            Text(L("Apple Watch buzz before the alarm"))
+                            Spacer()
+                            Text(alarmConsent.title).foregroundStyle(.secondary)
+                        }
+                        .id("watchBuzz")
+                    }
                 } header: {
                     Text(L("Alarm")).id("alarm")
                 } footer: {
                     VStack(alignment: .leading, spacing: 6) {
                         Text(model.settings.alarmSound.detail)
+                        Text(L("Your Apple Watch vibrates \(Self.secondsText(Int(PreAlarmPlan.lead))) before SleepHole's alarm, so waking up is gentler. The iPhone stays silent, but its screen may light up. Nothing you do in those \(Self.secondsText(Int(PreAlarmPlan.lead))) counts against the night. Needs the system alarm to be allowed. Without an Apple Watch, leave it off."))
                         Text(L("The percentages are a share of the phone's media volume (the buttons on the side) – SleepHole can't turn that up itself. SleepHole's alarm rings for \(Int(SleepRules.forNewNights.alarmDuration / 60)) min; then the system alarm takes over, if it is on."))
                     }
                 }
@@ -406,10 +434,11 @@ struct SettingsView: View {
 
                 #if DEBUG                                  // developer tools never ship to testers (TestFlight = Release)
                 Section(L("Developer")) {
-                    NavigationLink(L("Plans and proposals")) { PlansView() }
+                    NavigationLink(L("Plans and proposals")) { PlansView() }.id("developer")
                     NavigationLink(L("Texts")) { TextsView() }
                     NavigationLink(L("Parcel contents")) { BoxContentsView() }
-                    Button(L("Quick night (4 min, \(Int(AppModel.debugGrace))s setup)")) { model.startTestNight() }
+                    NavigationLink(L("Next building")) { NextBuildingView() }
+                    Button(L("Quick night (8 min, \(Int(AppModel.debugGrace))s setup)")) { model.startTestNight(minutes: 8) }
                         .disabled(nightRunning)
                     Button(L("Test night (30 min, \(Int(AppModel.debugGrace))s setup)")) { model.startTestNight(minutes: 30) }
                         .disabled(nightRunning)
@@ -417,11 +446,17 @@ struct SettingsView: View {
                         .disabled(nightRunning)
                     Toggle(L("Next test night counts for the town"), isOn: $model.nextTestNightCounts)
                         .disabled(nightRunning)
+                    if let scale = model.testNightScale(minutes: 8) {         // 14a5: the quick night models a real one
+                        Text(L("A test night that doesn't count runs on a scale of your schedule: in the quick night an hour lasts \(Plural.pauseLength(3600 * scale)), a pause \(Plural.pauseLength(PausePolicy.duration * scale))."))
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
                     NavigationLink(L("Night journal")) { NightLogView() }
                     NavigationLink(L("Detection test (F2)")) { DetectionTestView() }
                     NavigationLink(L("Vibration test")) { VibrationTestView() }
                     NavigationLink(L("Sound effects test")) { SoundEffectsTestView() }
                     NavigationLink(L("System alarm test")) { SystemAlarmTestView() }
+                    NavigationLink(L("Pre-alarm lab")) { PreAlarmLabView() }
+                    NavigationLink(L("Shake lab")) { ShakeLabView() }
                     NavigationLink(L("Weather test")) { WeatherTestView() }
                     NavigationLink(L("Sync test")) { SyncTestView() }
                     Button(L("Show the guide and first night again")) { model.resetGuide() }
@@ -438,8 +473,12 @@ struct SettingsView: View {
                                                  end: model.settings.alarmEndLevel, rise: model.settings.effectiveRiseSeconds)
                     }
                 }
+                #if DEBUG
+                if target == "developer" { proxy.scrollTo("developer", anchor: .top) }
+                #endif
                 if target == "alarm" { proxy.scrollTo("alarm", anchor: .top) }
                 if target == "alarmRise" { proxy.scrollTo("alarmRise", anchor: .top) }
+                if target == "watchBuzz" { proxy.scrollTo("watchBuzz", anchor: UnitPoint(x: 0.5, y: 0.35)) }
                 if target == "sounds" { proxy.scrollTo("sounds", anchor: UnitPoint(x: 0.5, y: -0.004)) }
                 if target == "health" { proxy.scrollTo("health", anchor: .top) }
                 if target == "icloud" { proxy.scrollTo("icloud", anchor: .top) }
@@ -460,7 +499,10 @@ struct SettingsView: View {
             #if DEBUG
             .navigationDestination(isPresented: $soundTest) { SoundEffectsTestView() }
             .navigationDestination(isPresented: $systemAlarmTest) { SystemAlarmTestView() }
+            .navigationDestination(isPresented: $preAlarmLab) { PreAlarmLabView() }
+            .navigationDestination(isPresented: $shakeLab) { ShakeLabView() }
             .navigationDestination(isPresented: $weatherTest) { WeatherTestView() }
+            .navigationDestination(isPresented: $nextBuildingTest) { NextBuildingView() }
             .navigationDestination(isPresented: $syncTest) { SyncTestView() }
             .navigationDestination(isPresented: $textsView) { TextsView() }
             .navigationDestination(isPresented: $boxContents) { BoxContentsView() }

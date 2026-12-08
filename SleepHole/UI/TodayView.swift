@@ -283,17 +283,36 @@ struct ExpiryCard: View {
 /// After an early "I'm up" (phase F6b, bug B11): the system alarm stays on at the wake time in case the owner falls
 /// asleep again – until he switches it off. Shown on Today and on the result screen.
 struct SafetyAlarmCard: View {
+    /// `.result`: information only (step 14b4 – a half-asleep user must not confirm and switch off on one screen);
+    /// `.today`: the big, hard-to-miss switch.
+    enum Placement { case result, today }
+
     @Environment(AppModel.self) private var model
     let at: Date
+    var placement: Placement = .today
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Label(L("Safety alarm at \(Fmt.time(at))"), systemImage: "alarm.fill")
-                .font(.headline)
+                .font(placement == .today ? .title2.bold() : .headline)
             Text(L("You confirmed early – the alarm stays on in case you fall asleep again."))
                 .font(.subheadline).cardCaption()
-            Button(L("I'm really up – switch it off")) { model.switchOffSafetyAlarm() }
-                .buttonStyle(.bordered)
+            switch placement {
+            case .result:
+                Text(L("You can switch it off on Today, after Continue."))
+                    .font(.subheadline.weight(.semibold)).cardCaption()
+            case .today:
+                Button { model.switchOffSafetyAlarm() } label: {
+                    Text(L("I'm really up – switch it off"))
+                        .font(.title3.weight(.semibold))
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .tint(.indigo)
+            }
         }
         .padding()
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -338,6 +357,15 @@ extension View {
 struct FitOrScroll<Content: View>: View {
     @ViewBuilder let content: () -> Content
 
+    /// Screenshot aid `-scrollToBottom`: Debug builds only, always false in Release.
+    static var scrollToBottomForShots: Bool {
+        #if DEBUG
+        DevArgs.list.contains("-scrollToBottom")
+        #else
+        false
+        #endif
+    }
+
     var body: some View {
         GeometryReader { geo in
             ScrollView {
@@ -345,6 +373,7 @@ struct FitOrScroll<Content: View>: View {
             }
             .scrollBounceBehavior(.basedOnSize)
             .scrollDismissesKeyboard(.interactively)
+            .defaultScrollAnchor(Self.scrollToBottomForShots ? .bottom : nil)   // DEBUG screenshots: the end of the screen
         }
     }
 }
@@ -364,9 +393,13 @@ private struct MinHeightLayout: Layout {
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         guard let child = subviews.first else { return }
         // content without a Spacer stays centred, as `ViewThatFits` did (the result screen); with one it fills
-        let size = child.sizeThatFits(ProposedViewSize(width: bounds.width, height: bounds.height))
-        child.place(at: CGPoint(x: bounds.minX, y: bounds.minY + max(0, bounds.height - size.height) / 2),
-                    anchor: .topLeading, proposal: ProposedViewSize(width: bounds.width, height: size.height))
+        // 14g: never give the child less than its own ideal height – a shorter proposal squeezed flexible Texts
+        // (the result screen's date line) to one line ending in "…"
+        let ideal = child.sizeThatFits(ProposedViewSize(width: bounds.width, height: nil))
+        let size = child.sizeThatFits(ProposedViewSize(width: bounds.width, height: max(bounds.height, ideal.height)))
+        let height = max(size.height, ideal.height)
+        child.place(at: CGPoint(x: bounds.minX, y: bounds.minY + max(0, bounds.height - height) / 2),
+                    anchor: .topLeading, proposal: ProposedViewSize(width: bounds.width, height: height))
     }
 }
 
@@ -402,7 +435,8 @@ struct NightView: View {
     private func refit() {
         guard siteNatural > 0, contentNatural > 0, room > 0 else { return }
         let natural = Double(contentNatural + siteNatural * (1 - CGFloat(siteScale)))
-        let s = NightLayout.siteScale(natural: natural, available: Double(room), siteHeight: Double(siteNatural))
+        let s = NightLayout.siteScale(natural: natural, available: Double(room), siteHeight: Double(siteNatural),
+                                         minScale: NightLayout.nightMinSiteScale)
         let rounded = (s * 200).rounded() / 200
         if abs(rounded - siteScale) > 0.001 { siteScale = rounded }
     }
@@ -428,7 +462,7 @@ struct NightView: View {
                 // morning: the confirm panel needs room → smaller site, so the screen still fits without scrolling
                 let compact = rec.window.canConfirm(at: now)
                 FitOrScroll {
-                VStack(spacing: compact ? 12 : 16) {
+                VStack(spacing: 12) {                // 14h: 12 (was 16 outside the morning) – the red "Cancel night" button is taller than the old footnote
                     // well below the Dynamic Island – it grows when e.g. a podcast plays (owner 2026-09-30)
                     Text(Fmt.time(now)).font(.system(size: compact ? 52 : 64, weight: .thin, design: .rounded))
                         .padding(.top, compact ? 24 : 36)
@@ -457,7 +491,7 @@ struct NightView: View {
                             .scaleEffect(compact ? 0.6 : siteScale, anchor: .top)
                             .frame(height: compact ? 190 : (siteScale < 1 ? siteNatural * siteScale : nil),
                                    alignment: .top)
-                        let buildingName = model.catalog?[rec.buildingId]?.displayName ?? ""
+                        let buildingName = model.buildingName(id: rec.buildingId, nightKey: rec.window.key, isDebug: rec.isDebug) ?? ""
                         let inSetup = model.graceEnds.map { $0 > now } ?? false
                         if inSetup && model.isNewInTown(rec) {
                             // same line as the name – nothing below may move during the setup (11b6 lesson)
@@ -483,7 +517,7 @@ struct NightView: View {
                             rerollSection(now: now)
                             BatteryNote()
                         } else if let pauseEnds {
-                            PauseCountdown(remaining: pauseEnds.timeIntervalSince(now))
+                            PauseCountdown(remaining: pauseEnds.timeIntervalSince(now), length: model.pauseLength)
                         } else {
                             Text(L("Lock your phone and good night 🌙")).font(.callout).foregroundStyle(.secondary)
                             budgetNote(now: now)
@@ -501,29 +535,16 @@ struct NightView: View {
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                     }
-                    Button { soundSheet = true } label: {
-                        if let s = model.sleepSound, s.endsAt.map({ $0 > now }) ?? true {
-                            Label(s.endsAt.map { L("\(s.ambience.title) · until \(Fmt.time($0))") } ?? L("\(s.ambience.title) · all night"),
-                                  systemImage: "waveform")
-                        } else {
-                            Label(L("Sleep sound"), systemImage: "headphones")
-                        }
-                    }
-                    .buttonStyle(.bordered)
-                    .sheet(isPresented: $soundSheet) {
-                        SleepSoundSheet().presentationDetents(DevArgs.list.contains("-openSoundSheet") ? [.large] : [.height(330)])
-                    }
-                    pauseButton(now: now)
+                    nightButtons(now: now)
                     if rec.window.canConfirm(at: now) {
                         ConfirmPanel()
                     }
                     Spacer(minLength: 0)
                         .background(GeometryReader { g in Color.clear.preference(key: NightFitKey.self, value: NightFit(slack: g.size.height)) })
                     Button(role: .destructive) { confirmAbandon = true } label: {
-                        Text(rec.isNap ? L("End nap") : L("Cancel night"))
-                            .padding(.vertical, 13).contentShape(Rectangle()).padding(.vertical, -13)   // a bigger hit area, same layout (13e2)
+                        Text(rec.isNap ? L("End nap") : L("Cancel night")).multilineTextAlignment(.center)
                     }
-                        .font(.footnote)
+                        .buttonStyle(.borderedProminent).tint(.red)   // 14h: a real button, white on red, like the others
                         .confirmationDialog(rec.isNap ? L("End the nap? It won't earn coins.")
                                                       : L("End tonight early? The building stays as a ruin – a good night repairs it later 🛠️"),
                                             isPresented: $confirmAbandon, titleVisibility: .visible) {
@@ -622,13 +643,69 @@ struct NightView: View {
         }
     }
 
-    /// "🌙 Pause" (D17): shown once the setup is over; the first pause of a night is free, the next ones cost coins.
+    /// 14h: "Night sounds" and "Pause · 0 🪙" side by side (one under the other when they do not fit – never cut).
+    /// The sheet and the dialog hang on the container, so both layouts share them.
     @ViewBuilder
-    private func pauseButton(now: Date) -> some View {
+    private func nightButtons(now: Date) -> some View {
         let block = model.pauseBlock(at: now)
+        VStack(spacing: 12) {
+            if block == nil {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 12) { soundButton(now: now); pauseButton }
+                    VStack(spacing: 12) { soundButton(now: now); pauseButton }
+                }
+            } else {
+                soundButton(now: now)
+                pauseNote(block, now: now)
+            }
+        }
+        .sheet(isPresented: $soundSheet) {
+            SleepSoundSheet().presentationDetents(DevArgs.list.contains("-openSoundSheet") ? [.large] : [.height(330)])
+        }
+        .confirmationDialog(L("Start a pause?"), isPresented: $confirmPause, titleVisibility: .visible) {
+            let price = model.nextPausePrice
+            Button(price > 0 ? L("Start the pause for \(price) 🪙") : L("Start the pause")) { model.startPause() }
+            Button(L("Cancel"), role: .cancel) {}
+        } message: {
+            let price = model.nextPausePrice
+            Text(price > 0
+                 ? L("For \(Plural.pauseLength(model.pauseLength)) you can leave SleepHole. This pause costs \(price) 🪙.")
+                 : L("For \(Plural.pauseLength(model.pauseLength)) you can leave SleepHole. The first pause of a night is free – a night without any pause pays +\(PausePolicy.undisturbedBonus) 🪙."))
+        }
+    }
+
+    /// 14i: while a sound plays the button shows only its name (the time is in the sound sheet; VoiceOver hears all of it).
+    private func soundButton(now: Date) -> some View {
+        let playing = model.sleepSound.flatMap { s in (s.endsAt.map { $0 > now } ?? true) ? s : nil }
+        return Button { soundSheet = true } label: {
+            if let s = playing {
+                Label(s.ambience.title, systemImage: "waveform").multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+            } else {
+                Label(L("Night sounds"), systemImage: "headphones").multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .buttonStyle(.bordered)
+        .accessibilityLabel(playing.map { Self.soundStatus($0) } ?? L("Night sounds"))
+    }
+
+    static func soundStatus(_ s: (ambience: AudioKeeper.Ambience, endsAt: Date?)) -> String {
+        s.endsAt.map { L("\(s.ambience.title) · until \(Fmt.time($0))") } ?? L("\(s.ambience.title) · all night")
+    }
+
+    /// "🌙 Pause" (D17): shown once the setup is over; the first pause of a night is free ("Pause · 0 🪙"), the next ones cost coins.
+    private var pauseButton: some View {
+        Button { confirmPause = true } label: {
+            Label(L("Pause · \(model.nextPausePrice) 🪙"), systemImage: "moon.zzz.fill").multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+        }
+        .buttonStyle(.bordered)
+    }
+
+    /// The notes that stand in for the pause button (no pause fits any more / not enough coins).
+    @ViewBuilder
+    private func pauseNote(_ block: PausePolicy.Block?, now: Date) -> some View {
         let price = model.nextPausePrice
         switch block {
-        case .nap?, .collapsed?, .setup?, .running?:
+        case .nap?, .collapsed?, .setup?, .running?, nil:
             EmptyView()
         case .tooLate(let opens)?:
             // only until confirming opens – afterwards the line would be stale ("from 6:30" at 6:40)
@@ -638,19 +715,6 @@ struct NightView: View {
             }
         case .notEnoughCoins(let missing)?:
             Text(L("🌙 Next pause: \(price) 🪙 (\(missing) 🪙 short)")).font(.footnote).foregroundStyle(.secondary)
-        case nil:
-            Button { confirmPause = true } label: {
-                Label(price > 0 ? L("Pause · \(price) 🪙") : L("Pause · free"), systemImage: "moon.zzz.fill")
-            }
-            .buttonStyle(.bordered)
-            .confirmationDialog(L("Start a pause?"), isPresented: $confirmPause, titleVisibility: .visible) {
-                Button(price > 0 ? L("Start the pause for \(price) 🪙") : L("Start the pause")) { model.startPause() }
-                Button(L("Cancel"), role: .cancel) {}
-            } message: {
-                Text(price > 0
-                     ? L("For \(Plural.minutes(PausePolicy.duration)) you can leave SleepHole. This pause costs \(price) 🪙.")
-                     : L("For \(Plural.minutes(PausePolicy.duration)) you can leave SleepHole. The first pause of a night is free – a night without any pause pays +\(PausePolicy.undisturbedBonus) 🪙."))
-            }
         }
     }
 }
@@ -772,8 +836,7 @@ struct ConstructionSite: View {
 
     /// The scaffold over the building, anchors on the same ground point and at the building's scale (plan §3.3).
     @ViewBuilder private var scaffold: some View {
-        let fp = sprites.catalog?[shownBuildingId]?.footprint.first ?? 1
-        let id = fp == 2 ? "o-scaffold-2" : "o-scaffold-1"
+        let id = overlayId("o-scaffold")
         if let b = sprites.catalog?[shownBuildingId], let sc = sprites.catalog?[id], let image = sprites.image(for: id) {
             GeometryReader { g in
                 let r = ScaffoldGeometry.frame(buildingSize: g.size, buildingPx: b.size, buildingAnchor: b.anchor,
@@ -801,8 +864,12 @@ struct ConstructionSite: View {
         }
     }
 
-    private var siteId: String {
-        (sprites.catalog?[shownBuildingId]?.footprint.first ?? 1) == 2 ? "o-site-2" : "o-site-1"
+    private var siteId: String { overlayId("o-site") }
+
+    /// The overlay (site plate, scaffold) that fits the shown building's footprint: 1, 2, 4, 2x4 (build 14).
+    private func overlayId(_ base: String) -> String {
+        guard let catalog = sprites.catalog else { return "\(base)-1" }
+        return catalog.overlayId(base, footprintKey: catalog[shownBuildingId]?.footprintKey ?? "1")
     }
 
     /// Dev aid: `-previewBuilding l3-police` overrides the building (screenshots).
@@ -836,7 +903,7 @@ struct ConstructionSite: View {
                         .frame(width: 190)
                         .offset(x: -40 + shift, y: 6)
                     BuildingImage(id: shownBuildingId, progress: shownProgress, maxHeight: 150,
-                                  label: sprites.catalog?[shownBuildingId]?.displayName)
+                                  label: sprites.catalog?[shownBuildingId]?.displayName)  // generic type name: a decorative site preview
                         .overlay { scaffold }                       // in front of the building, like in the town
                         .frame(width: 190)
                         .offset(x: -40 + shift, y: -4)
@@ -844,6 +911,9 @@ struct ConstructionSite: View {
                 .frame(width: Self.stageSize.width, height: Self.stageSize.height)
                 Text(resting ? L("Pause – the crane is resting 🌙") : L("Building in progress"))
                     .font(.headline)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(nil)
+                    .fixedSize(horizontal: false, vertical: true)     // never cut at a large text size (B49: no text hidden)
                     .foregroundStyle(.yellow)
                     .opacity(0.45 + 0.55 * breath)
                     .scaleEffect(0.97 + 0.06 * breath)
@@ -912,6 +982,9 @@ struct SleepSoundSheet: View {
     var body: some View {
         NavigationStack {
             Form {
+                if model.sleepSoundPlaying, let s = model.sleepSound {
+                    Label(NightView.soundStatus(s), systemImage: "waveform").foregroundStyle(.secondary)
+                }
                 if DevArgs.list.contains("-openSoundSheet") {      // screenshots (Debug only): the whole list instead of the closed menu
                     Picker(L("Sound"), selection: $ambience) {
                         ForEach(AudioKeeper.Ambience.allCases.filter { $0 != .silence }) { Text($0.title).tag($0) }
@@ -1029,11 +1102,12 @@ struct ResultView: View {
 
     var body: some View {
         if let rec = model.shownResult, let outcome = rec.outcome {
-            let name = model.catalog?[rec.buildingId]?.displayName ?? L("building")
+            let name = model.buildingName(id: rec.buildingId, nightKey: rec.window.key, isDebug: rec.isDebug) ?? L("building")
             FitOrScroll {
             VStack(spacing: 18) {
                 Text(verbatim: Fmt.resultDate(rec.window.key, nap: rec.isNap)).font(.headline)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)       // 14g: never cut to one line with "…"
                 if rec.isNap {
                     Text(verbatim: outcome == .complete ? "😴" : outcome == .unfinished ? "🥱" : "🧸").font(.system(size: 90))
                         .popIn(delay: 0.1)
@@ -1068,7 +1142,7 @@ struct ResultView: View {
                             .font(.footnote).cardCaption().multilineTextAlignment(.center)
                     }
                 case .ruins, .missed, .excused:
-                    BuildingImage(id: (model.catalog?[rec.buildingId]?.footprint.first ?? 1) == 2 ? "o-ruin-2" : "o-ruin-1")
+                    BuildingImage(id: model.catalog.map { $0.overlayId("o-ruin", footprintKey: $0[rec.buildingId]?.footprintKey ?? "1") } ?? "o-ruin-1")
                     Text(L("Not this time")).font(.largeTitle.bold())
                     Text(L("That's part of the town too – new chance tomorrow 🌱")).multilineTextAlignment(.center)
                 }
@@ -1078,6 +1152,15 @@ struct ResultView: View {
                         Text(verbatim: "+\(model.lastReward) 🪙").font(.title.bold()).foregroundStyle(Color.readableYellow)
                             .popIn(delay: 0.5)
                         if !rec.isNap, let receipt = model.lastReceipt { CoinReceiptView(receipt: receipt).appearIn(delay: 0.8) }
+                    }
+                }
+                if rec.isDebug, !rec.isNap, model.receiptIsPreview, let receipt = model.lastReceipt {
+                    // 14a5: what this developer night would pay – shown, never added
+                    VStack(spacing: 6) {
+                        CoinReceiptView(receipt: receipt).appearIn(delay: 0.8)
+                        Text(verbatim: "= \(receipt.total) 🪙").font(.headline).foregroundStyle(Color.readableYellow)
+                            .appearIn(delay: 0.9)
+                        Text(L("Test night – the coins are not added.")).font(.caption).cardCaption()
                     }
                 }
                 if !rec.isDebug { NewAchievements(achievements: model.newAchievements) }
@@ -1097,7 +1180,7 @@ struct ResultView: View {
                         .symbolEffect(.bounce, options: .repeat(3), isActive: !reduceMotion)
                 }
                 if rec.isDebug { Text(L("(quick test night – doesn't count for the town)")).font(.caption).cardCaption() }
-                if let at = model.safetyAlarmAt { SafetyAlarmCard(at: at) }
+                if let at = model.safetyAlarmAt { SafetyAlarmCard(at: at, placement: .result) }
                 Button(L("Continue")) { model.acknowledgeResult() }
                     .buttonStyle(.borderedProminent).controlSize(.large)
             }
@@ -1137,19 +1220,27 @@ struct ResultView: View {
 struct CoinReceiptView: View {
     let receipt: Economy.Receipt
     @Environment(\.dynamicTypeSize) private var typeSize
-    /// The width cap grows with the text size (the receipt is `.footnote`); 320 pt at the default size.
-    @ScaledMetric(relativeTo: .footnote) private var maxWidth: CGFloat = 320
+    /// The width cap grows with the text size (the receipt is `.footnote`); 360 pt at the default size (14g: was 320, "×1.18" fell onto its own line).
+    @ScaledMetric(relativeTo: .footnote) private var maxWidth: CGFloat = 360
 
     /// One row: label left, amount right; at accessibility sizes the amount goes under the label so nothing wraps mid-word.
-    @ViewBuilder private func row(_ label: Text, _ amount: String) -> some View {
+    /// 14g: the icon is its own view, so a label that wraps hangs under the label text, not under the icon.
+    private func labelWithIcon(_ label: Text, _ icon: String) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 4) {
+            Text(verbatim: icon)
+            label.fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    @ViewBuilder private func row(_ label: Text, _ icon: String, _ amount: String) -> some View {
         if typeSize.isAccessibilitySize {
             VStack(alignment: .leading, spacing: 2) {
-                label.fixedSize(horizontal: false, vertical: true)
+                labelWithIcon(label, icon)
                 Text(verbatim: amount).monospacedDigit()
             }.frame(maxWidth: .infinity, alignment: .leading)
         } else {
             HStack(alignment: .firstTextBaseline, spacing: 12) {
-                label.fixedSize(horizontal: false, vertical: true)
+                labelWithIcon(label, icon)
                 Spacer(minLength: 8)
                 Text(verbatim: amount).monospacedDigit().fixedSize()
             }
@@ -1158,7 +1249,9 @@ struct CoinReceiptView: View {
 
     private func icon(_ kind: Economy.Receipt.Kind) -> String {
         switch kind {
-        case .building, .unfinishedBuilding: "🏠"
+        case .building, .unfinishedBuilding, .night, .unfinishedNight: "🏠"
+        case .playerLevel, .playerLevelHalf: "⭐"
+        case .multiplier: "📈"
         case .withoutPause, .calmHours: "🌙"
         case .streak: "🔥"
         case .luckyNight: "🍀"
@@ -1170,6 +1263,12 @@ struct CoinReceiptView: View {
         switch kind {
         case .building(let level): L("Building, level \(level)")
         case .unfinishedBuilding(let level): L("Unfinished building, level \(level) (half)")
+        case .night: L("Finished night")
+        case .unfinishedNight: L("Unfinished night (half)")
+        case .playerLevel(let level): L("Your level \(level)")
+        case .playerLevelHalf(let level): L("Your level \(level) (half)")
+        case .multiplier(let nights, let percent):
+            L("Consistency: \(nights) of \(Economy.consistencyWindow) nights ×\(Fmt.multiplier(percent: percent))")
         case .withoutPause: L("Without a pause")
         case .calmHours(let calm, let total): L("Calm hours \(calm) of \(total)")
         case .streak(let run): L("Night \(run) in a row")
@@ -1181,7 +1280,7 @@ struct CoinReceiptView: View {
     var body: some View {
         VStack(spacing: 2) {
             ForEach(Array(receipt.lines.enumerated()), id: \.offset) { _, line in
-                row(Text(verbatim: "\(icon(line.kind)) \(text(line.kind))"), "+\(line.amount) 🪙")
+                row(Text(verbatim: text(line.kind).replacingOccurrences(of: " ×", with: "\u{00A0}×")), icon(line.kind), "+\(line.amount) 🪙")
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(L("\(text(line.kind)), plus \(line.amount) coins"))
             }

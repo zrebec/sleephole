@@ -388,3 +388,26 @@ then answer. Remove items here when they are done.
    – then the journal first, 1.1 (13) (`MARKETING_VERSION` 1.1 – 1.0 is approved), the Release archive check, the upload,
    "What to Test" EN + SK by Opus, Kamaráti + SE, the PR `build/13` → `main`. **His "Áno" is given; he wants no questions
    about the release itself** – only a problem stops it.
+
+## The build 14 agenda item as of 2026-11-29 morning (moved here verbatim when it was shortened)
+
+2. **Build 14 – IN WORK since 2026-11-26 (`build/14` from `main` `7236820`; plan §10 REL "Build 14", §0b row 14).** His approval
+   on https://claude.ai/artifact/1kreWXd8ufRTT2qdqkV4s6 (`state/answers` v24): **go** for 14-0, 14a1 – 14a5 (coins + B62 + the quick night) and
+   14c3 (after 14c2); **approved, waiting for his word:** 14b1 / 14b2a / 14b2b (W7 – his lead **25s** (was 30s, changed 27 Nov), and nothing counts from
+   the pre-alarm to the alarm on nights that had one), 14d (B49), 14e1 / 14e2 (B48), 14c1 / 14c2 (shops), 14z (release). His
+   picks: full scope (~2 weeks, cut line: the shake detector → build 16), receipt "Vytrvalosť … ×1,14" + "Tvoj level 4", all
+   three extras, Debug installs A – D in the day, the later shop UX (Shop tab, cat + badge + morning line). **Done: 14a complete (2026-11-26)** – 14-0, 14a1 (the rule + receipt lines), 14a2 (the simulation; his yes – formula frozen),
+   14a3 (the marker; backup, sync), 14a4 (guide, rules, level-up line, README; B62), 14a5 (the quick night 8 min models a real
+   night – 1 min = 1 h, a 10s pause, a preview receipt; a counted night never scaled). **Install A on his phone 2026-11-26 ~11:09**
+   (the store identical before / after; his balance under build A 1 490 🪙). His day tests ~11:13 – 11:46: all fine (302 / 296 / 262, B62
+   confirmed; his schedule is 21:30 – 6:00 = 8.5 h, so a quick-night hour is 56s). **W7 started on his word (~11:50): today
+   14b1 lab (done, merged `10bd4a6`) → install B (after 15:00) → his measurement; 14b2 + install C tomorrow; W7's first real night 27 → 28 Nov (his pick).**
+   **r1 – r2 done 27 Nov: the first coin night paid 302 🪙 (7 of 8 calm hours – a 9 s lock-screen use after the setup), his OK.**
+   **Install B (14b1 alone) on his phone 27 Nov ~09:32, store identical** – his A1 – A7 + B1 done (B1: our alarm on time; A4: the pre-alarm never ends by itself; A7: the lab's app-stop failed). Gate
+   green ~10:25 (B1 untouched: our alarm +1.0s; the keep-alive expired at wake + 0.24s → his pick ~10:40: lead 25s); his yes on
+   rule 12 and tonight 27 → 28 = the first W7 real night. **14b2 done (merged `9dd4820`, lead 25s, rule 12); install C pre-built**
+   → **NOT installed on 27 Nov (the phone never came back) – the night 27 → 28 ran on install B, no W7; complete, 7 / 7 calm, 302
+   expected.** His remark 28 Nov: the phone did not charge overnight and was warm (journal: 65 % from 22:40 to 06:00 while
+   `charging`, `thermal=serious` 05:19; SleepHole's lines as on earlier nights) – his Settings → Battery answer pending. Next:
+   **install C on his phone 28 Nov 06:44**; his C1, C3, B2 ✓, C2 (phone unlocked: no Watch buzz, alarm +2.0s) → **14b3 done (merged `83460ed`): the power heartbeat + no pre-alarm while SleepHole is open on screen; install C+ built 08:17** → on his phone 08:23; his C2 again ✓, B3 works but his finding → **14b4 (his word): the safety alarm switch only on Today, big and blue – merged `e5b80c4`, install C++ on his phone 10:36**; B3 ✓ 11:15 → **the first W7 real night 28 → 29 ✓ (29 Nov: Watch buzz at wake − 25s, `prealarm end why=ours` 06:00:00, our alarm on time, confirmed 06:00:20, complete; charged 75 → 100 %, thermal nominal, ~9s CPU / 30 min in the background) – page 25 / 25 ✓, W7 (14b1 – 14b4) DONE**. **His word ~11:40 on 28 Nov: 14d + 14e1 after the W7 morning (install D) – next; 14c1 started today on his ask – 7 shop candidates rendered (`4c59e3a`, step branch, not merged), his pick on https://claude.ai/artifact/V2YGsUGFuwfGM88usAfTtw (store `state/answers`, prefix `sh14.`). His ideas ~12:10 (a 4×4 centre, cat names, town needs) → 3 more renders + Opus's options A / B / C on the page v2 (A: build 14 ships without shops, a "living town" build right after) – his answer decides build 14's scope.** **His rule: build 14 is released only when every test on its page is ✓** (marks green / orange / red since v7). The build 14 page https://claude.ai/artifact/6JuUbzwX7xmrkNdo88UtsA (tests a1 – a7 now, r1 – r2 on
+   27 Nov; store `state/answers`, prefix `b14.`). Then 14b1 / 14d / 14e1 on his word.
