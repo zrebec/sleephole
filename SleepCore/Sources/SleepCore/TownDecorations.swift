@@ -45,29 +45,12 @@ public enum TownDecorations {
         let base = TownRender.margin
         guard !wanted.isEmpty else { return Layout(placed: [], margin: base) }
 
-        let roads = town.drawnRoads, occupied = town.occupied
-        let cells = occupied.union(roads)
-        let (cmin, cmax) = (cells.map(\.col).min() ?? 0, cells.map(\.col).max() ?? 0)
-        let (rmin, rmax) = (cells.map(\.row).min() ?? 0, cells.map(\.row).max() ?? 0)
-        let usedBlocks = Set(occupied.map { TownLayout.block($0) })
-        var townBlock: [Cell: Bool] = [:]
-        func isTown(_ b: Cell) -> Bool {
-            if let v = townBlock[b] { return v }
-            let v = usedBlocks.contains(b) || TownLayout.ring(of: b).isSubset(of: roads)
-            townBlock[b] = v
-            return v
-        }
+        let grass = Grass(town: town)
 
         for margin in base... {
-            let (c0, c1, r0, r1) = (cmin - margin, cmax + margin, rmin - margin, rmax + margin)
+            let (c0, c1, r0, r1) = grass.area(margin: margin)
             let mid = Double((c0 - r1) + (c1 - r0)) / 2                      // the middle of the front edge, as col − row
-            var free: [Cell] = []
-            for c in c0...c1 {
-                for r in r0...r1 {
-                    let cell = Cell(c, r)
-                    if !TownLayout.isRoad(cell), !isTown(TownLayout.block(cell)) { free.append(cell) }
-                }
-            }
+            var free = grass.freeCells(margin: margin)
             free.sort {
                 let a = (-($0.col + $0.row), abs(Double($0.col - $0.row) - mid), $0.col)
                 let b = (-($1.col + $1.row), abs(Double($1.col - $1.row) - mid), $1.col)
@@ -85,5 +68,44 @@ public enum TownDecorations {
             if placed.count == wanted.count { return Layout(placed: placed, margin: margin) }
         }
         fatalError("unreachable: the margin grows until everything fits")
+    }
+
+    /// The grass around a town, shared by the parcel decorations and the seasonal ones (`TownSeasonal`): the cells where
+    /// something may stand – never a road cell of the grid, never a block that has a building or whose street ring is drawn.
+    struct Grass {
+        let roads: Set<Cell>
+        let usedBlocks: Set<Cell>
+        let cmin: Int, cmax: Int, rmin: Int, rmax: Int
+
+        init(town: TownLayout) {
+            roads = town.drawnRoads
+            let occupied = town.occupied
+            let cells = occupied.union(roads)
+            (cmin, cmax) = (cells.map(\.col).min() ?? 0, cells.map(\.col).max() ?? 0)
+            (rmin, rmax) = (cells.map(\.row).min() ?? 0, cells.map(\.row).max() ?? 0)
+            usedBlocks = Set(occupied.map { TownLayout.block($0) })
+        }
+
+        /// The grass area `TownRender` draws with this margin: (c0, c1, r0, r1).
+        func area(margin: Int) -> (Int, Int, Int, Int) { (cmin - margin, cmax + margin, rmin - margin, rmax + margin) }
+
+        func freeCells(margin: Int) -> [Cell] {
+            let (c0, c1, r0, r1) = area(margin: margin)
+            var townBlock: [Cell: Bool] = [:]
+            func isTown(_ b: Cell) -> Bool {
+                if let v = townBlock[b] { return v }
+                let v = usedBlocks.contains(b) || TownLayout.ring(of: b).isSubset(of: roads)
+                townBlock[b] = v
+                return v
+            }
+            var free: [Cell] = []
+            for c in c0...c1 {
+                for r in r0...r1 {
+                    let cell = Cell(c, r)
+                    if !TownLayout.isRoad(cell), !isTown(TownLayout.block(cell)) { free.append(cell) }
+                }
+            }
+            return free
+        }
     }
 }
