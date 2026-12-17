@@ -95,13 +95,24 @@ public enum Boxes {
     }
 
     /// Boxes bought in the calendar month of `key` (by the box's night key).
+    /// Christmas gifts (price 0) are not counted.
     public static func count(inMonthOf key: NightKey, boxes: [BoxPurchase]) -> Int {
-        boxes.filter { $0.nightKey.year == key.year && $0.nightKey.month == key.month }.count
+        boxes.filter { !isGift($0) && $0.nightKey.year == key.year && $0.nightKey.month == key.month }.count
     }
 
     /// A box already bought after the night `key` ("one a day").
+    /// Christmas gifts (price 0) are not counted.
     public static func bought(on key: NightKey, boxes: [BoxPurchase]) -> Bool {
-        boxes.contains { $0.nightKey == key }
+        boxes.contains { !isGift($0) && $0.nightKey == key }
+    }
+
+    /// A Christmas gift (build 15, owner 2026-12-17) is an ordinary record with `price == 0` – no new stored field, so
+    /// the marker survives every backup and sync. A bought parcel never costs 0 (`BoxRules.floorPrice` is 400).
+    public static func isGift(_ box: BoxPurchase) -> Bool { box.price == 0 }
+
+    /// The gifts opened on the calendar day `day` (their night key is the day they were opened on).
+    public static func gifts(on day: NightKey, boxes: [BoxPurchase]) -> Int {
+        boxes.filter { isGift($0) && $0.nightKey == day }.count
     }
 
     /// The ids of the collectibles of that kind won so far (a duplicate adds nothing).
