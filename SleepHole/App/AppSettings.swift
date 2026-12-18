@@ -44,6 +44,14 @@ struct AppSettings: Codable, Equatable {
         get { healthOn == true }
         set { healthOn = newValue ? true : nil }
     }
+    /// Build 15 (the Christmas update): set when the user switched "Snow in the town" off. nil = on (the default; snow lies from
+    /// 1 December to 31 January). An ordinary setting – it travels in the backup and the sync. Optional so settings saved by
+    /// older builds still load with the snow on.
+    var snowOff: Bool?
+    var snowInTown: Bool {
+        get { snowOff != true }
+        set { snowOff = newValue ? nil : true }
+    }
     /// Phase SYNC: set when the user switched syncing with their other devices off ON THIS DEVICE. nil = on (the
     /// default). Per device, like `healthOn`: a merge keeps the local value, toggling it is no change that gets a
     /// stamp – but unlike `healthOn` it is never put into a sync file. Optional so settings saved by older builds still load.

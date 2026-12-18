@@ -57,6 +57,7 @@ final class AppModel {
                 if changed || settings.usesSync != oldValue.usesSync { sync.noteLocalChange() }
             }
             settings.save()
+            if settings.snowOff != oldValue.snowOff { refreshSeason() }     // 15d: the switch applies at once, night or not
             if active != nil, settings.volume != oldValue.volume {
                 appVolumeNote.change(from: Self.percent(Double(oldValue.volume)), to: Self.percent(Double(settings.volume)))
             }
@@ -408,6 +409,9 @@ final class AppModel {
         if initialSettings == nil { Self.applyLaunchArguments(to: &settings, context: context) }
         self.settings = settings
         self.window = settings.schedule.window(containing: clock.now, calendar: calendar)
+        appliedDateSnow = Seasons.snow(on: seasonDay)                 // 15d: before the first town is built
+        snowShown = settings.snowInTown && appliedDateSnow
+        lastSeasonDay = seasonDay
         loadProgress()
         #if DEBUG
         if initialSettings == nil { debugScheduleState = Self.launchScheduleState() }
@@ -426,6 +430,10 @@ final class AppModel {
         configureRestScreen()
         if initialSettings == nil, let lang = Self.launchLanguage() { language = lang }
         resumeActiveNight()
+        if let started = active?.startedAt {         // 15d: a relaunch during a night keeps the look of the day it STARTED on
+            appliedDateSnow = Seasons.snow(on: seasonDateOverride ?? Seasons.day(of: started, calendar: calendar))
+            snowShown = settings.snowInTown && appliedDateSnow          // the town is built right below
+        }
         if DevArgs.list.contains("-forgiveNight") { forgiveNight() }
         if DevArgs.list.contains("-revokeForgiveness") { revokeForgiveness() }
         tidySystemAlarm(now: clock.now, atLaunch: true)
@@ -1419,6 +1427,31 @@ final class AppModel {
         seasonDateOverride ?? Seasons.day(of: clock.now, calendar: calendar)
     }
 
+    // MARK: - the winter look (15d)
+
+    /// Snow lies in the town and on every sprite: the Settings switch AND the season (1 Dec – 31 Jan by `seasonDay`).
+    /// Stored and observed → the tabs and the sprite library follow it.
+    private(set) var snowShown = false
+    /// The season's part of the look as it was last applied. A change of the DATE waits while a night or its result is on
+    /// screen (a night that starts on 31 January ends snowy); the user's own switch never waits.
+    /// Settings shows the "Snow in the town" switch while it is true (also with the switch off, so the snow can be turned back on).
+    private(set) var appliedDateSnow = false
+    @ObservationIgnored private var lastSeasonDay: NightKey?
+    /// Called synchronously when `snowShown` changes, before the town is rebuilt – the app points the sprite library at the
+    /// right set there, so no view draws the old set in between.
+    @ObservationIgnored var snowSink: ((Bool) -> Void)?
+
+    /// Recomputes `snowShown`; rebuilds the town (new `townVersion`) when it changed.
+    func refreshSeason() {
+        lastSeasonDay = seasonDay
+        if active == nil && shownResult == nil { appliedDateSnow = Seasons.snow(on: seasonDay) }
+        let now = settings.snowInTown && appliedDateSnow
+        guard now != snowShown else { return }
+        snowShown = now
+        snowSink?(now)
+        rebuildTown()
+    }
+
     // MARK: - the Christmas gifts (15g)
 
     /// Debug only: Settings → Developer → "Gift day today" (UserDefaults only, never synced, never in Release) and the launch
@@ -1684,6 +1717,11 @@ final class AppModel {
         defer { rest.evaluate() }          // at once when the phase leaves .building or a pause starts
         let today = NightKey(date: now, calendar: calendar)
         if dayStamp != today { dayStamp = today }
+        // 15d: one comparison a second – the season day changed, or a date change that waited for the end of a night
+        let season = seasonDay
+        if season != lastSeasonDay || (active == nil && shownResult == nil && appliedDateSnow != Seasons.snow(on: season)) {
+            refreshSeason()
+        }
         applyPendingScheduleIfDue(now: now)
         // the lock-screen warning ends with its promised seconds, at the wake time and with the night
         if let deadline = lockWarningDeadline, now >= deadline || active.map({ now >= $0.rules.countingEnd(wake: $0.wake) }) != false {

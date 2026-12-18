@@ -52,13 +52,14 @@ struct TownIslandView: View {
             CGRect(origin: point(ScenePoint(x: f.minX, y: f.maxY)), size: CGSize(width: f.width * k, height: f.height * k))
         }
 
+        let palette = IslandEdge.palette(winter: model.snowShown)
         let (left, right) = IslandEdge.faces(left: point(island.left), bottom: point(island.bottom), right: point(island.right),
                                              depth: Self.soilDepth * k)
         var top = Path()
         top.addLines([point(island.top), point(island.right), point(island.bottom), point(island.left)])
-        gc.fill(top, with: .color(IslandEdge.meadow))
-        gc.fill(left, with: .color(IslandEdge.leftSoil))
-        gc.fill(right, with: .color(IslandEdge.rightSoil))
+        gc.fill(top, with: .color(palette.meadow))
+        gc.fill(left, with: .color(palette.leftSoil))
+        gc.fill(right, with: .color(palette.rightSoil))
 
         var craneDrawn = crane == nil
         for s in island.sprites {

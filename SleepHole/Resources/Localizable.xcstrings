@@ -27308,6 +27308,50 @@
           }
         }
       }
+    },
+    "Snow in the town": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snow in the town"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sneh v meste"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sníh ve městě"
+          }
+        }
+      }
+    },
+    "From 1 December to 31 January snow lies in the town and falls gently. Around Christmas the town is decorated.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From 1 December to 31 January snow lies in the town and falls gently. Around Christmas the town is decorated."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Od 1. decembra do 31. januára leží v meste sneh a jemne sneží. Okolo Vianoc pribudne výzdoba."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Od 1. prosince do 31. ledna leží ve městě sníh a jemně sněží. Kolem Vánoc přibude výzdoba."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

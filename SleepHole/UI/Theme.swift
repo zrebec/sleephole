@@ -510,9 +510,17 @@ private struct AppearIn: ViewModifier {
 
 /// The brown soil under a floating island: the left and right faces below the ground diamond's lower edges.
 enum IslandEdge {
-    static let leftSoil = Color(red: 0.55, green: 0.38, blue: 0.24)
-    static let rightSoil = Color(red: 0.42, green: 0.28, blue: 0.18)
-    static let meadow = Color(red: 0.45, green: 0.70, blue: 0.36)
+    struct Palette {
+        let leftSoil: Color, rightSoil: Color, meadow: Color
+    }
+    static let summer = Palette(leftSoil: Color(red: 0.55, green: 0.38, blue: 0.24),
+                                rightSoil: Color(red: 0.42, green: 0.28, blue: 0.18),
+                                meadow: Color(red: 0.45, green: 0.70, blue: 0.36))
+    /// Build 15: the meadow is the ground-snow colour of the snowy tiles (#f4f8ff), the soil a little cooler and darker.
+    static let winter = Palette(leftSoil: Color(red: 0.47, green: 0.36, blue: 0.28),
+                                rightSoil: Color(red: 0.34, green: 0.25, blue: 0.20),
+                                meadow: Color(red: 244 / 255, green: 248 / 255, blue: 255 / 255))
+    static func palette(winter isWinter: Bool) -> Palette { isWinter ? winter : summer }
 
     /// Points in a y-DOWN coordinate space; `depth` is how far the soil hangs.
     static func faces(left: CGPoint, bottom: CGPoint, right: CGPoint, depth: CGFloat) -> (Path, Path) {

@@ -88,6 +88,15 @@ struct SettingsView: View {
                     Text(L("System follows the iPhone's light / dark setting. The night screen is always dark."))
                 }
 
+                // 15d: the winter look has its own switch, shown only while snow lies (1 Dec – 31 Jan)
+                if model.appliedDateSnow {
+                    Section {
+                        Toggle(L("Snow in the town"), isOn: $model.settings.snowInTown)
+                    } footer: {
+                        Text(L("From 1 December to 31 January snow lies in the town and falls gently. Around Christmas the town is decorated."))
+                    }
+                }
+
                 SkySection()
 
                 Section {

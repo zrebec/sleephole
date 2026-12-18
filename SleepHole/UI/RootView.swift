@@ -30,12 +30,15 @@ struct RootView: View {
         // `.id(language)`: a language switch rebuilds every screen so all `L(...)` texts are re-read at once
         // (the selected tab survives).
         let lang = model.language
+        // 15d: the tabs that draw the town are rebuilt when the look changes (snow on / off), like for a language change;
+        // Settings keeps `.id(lang)` so that it does not jump when the switch is tapped
+        let look = "\(lang.rawValue)-\(model.snowShown ? "snow" : "summer")"
         TabView(selection: $tab) {
-            Tab(L("Today"), systemImage: "moon.stars.fill", value: 0) { TodayView().id(lang) }
-            Tab(L("Town"), systemImage: "building.2.fill", value: 1) { TownTab().id(lang) }
-            Tab(L("Parcels"), systemImage: "gift.fill", value: 4) { BoxShopView().id(lang) }
+            Tab(L("Today"), systemImage: "moon.stars.fill", value: 0) { TodayView().id(look) }
+            Tab(L("Town"), systemImage: "building.2.fill", value: 1) { TownTab().id(look) }
+            Tab(L("Parcels"), systemImage: "gift.fill", value: 4) { BoxShopView().id(look) }
                 .badge(model.giftsLeft)                                 // 15g: the gifts still to open today (0 = no badge)
-            Tab(L("Stats"), systemImage: "chart.bar.fill", value: 2) { StatsView().id(lang) }
+            Tab(L("Stats"), systemImage: "chart.bar.fill", value: 2) { StatsView().id(look) }
             Tab(L("Settings"), systemImage: "gearshape.fill", value: 3) { SettingsView().id(lang) }
         }
         .environment(\.locale, lang.locale)
