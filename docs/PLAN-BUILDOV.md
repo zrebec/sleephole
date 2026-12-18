@@ -327,6 +327,10 @@ skúška). Skúška pohybu cez noc – od nej závisí +11 🪙, keď telefón l
 - **Meno mačky na tabuli obchodu (tvoje slovo 2. 12. po teste E1):** obchody majú všeobecnú tabuľu „OBCHODY“ (tvoj
   výber 29. 11.); appka by na ňu sama napísala meno obchodu (Felix, …, v jazyku appky) – bez nových obrázkov. Claude
   navrhuje build 18 (živé mesto), na tvoje slovo.
+- **Počítadlo balíčkov a ich história (tvoja pripomienka 18. 12. po darčekoch):** „Balíček 2 z 9 tento mesiac“ je číslo
+  ďalšieho balíčka, darčeky sa nerátajú – text ale mätie; jasnejšie napr. „Kúpené tento mesiac: 1 z 9“ (navrhujem 15h,
+  na tvoje slovo) a zoznam otvorených balíčkov (dátum, cena alebo darček, výhra) – navrhujem build 16
+- **Ostrejší sneh v detailoch (tvoja pripomienka 18. 12.):** doladiť zasnežené obrázky – na budúce Vianoce
 - maják ako ozdoba mesta „na pobrežie“ (tvoje slovo 28. 10. pri výbere 12 ozdôb do balíčkov) – je už vykreslený, počká na pobrežie alebo vodu v meste
 
 ## Vydanie v App Store
