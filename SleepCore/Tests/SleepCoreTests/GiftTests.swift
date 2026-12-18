@@ -189,4 +189,103 @@ import Testing
             #expect(Seasons.day(of: noon, calendar: c) == NightKey(year: 2026, month: 12, day: 24))
         }
     }
+
+    // MARK: a gift never raises the ordinary parcel's price (owner 2026-12-18)
+
+    /// December 2026 list: `n - 1` parcels bought earlier in the month (and one in November when it must not be the first ever),
+    /// plus a gift of `giftPayout` coins on the 24th.
+    func december(number n: Int, firstEver: Bool, gift giftPayout: Int?) -> [BoxPurchase] {
+        var list: [BoxPurchase] = []
+        if !firstEver || n > 1 { list.append(bought("nov", "2026-11-05")) }
+        for i in 0..<(n - 1) { list.append(bought("d\(i)", "2026-12-\(String(format: "%02d", i + 1))", at: TimeInterval(i + 1))) }
+        if let g = giftPayout { list.append(gift("gift", "2026-12-24", payout: g, at: 99)) }
+        return list
+    }
+
+    func offer(_ boxes: [BoxPurchase], balance: Int, today: String = "2026-12-24") -> BoxOffer {
+        BoxRules.offer(today: key(today), todaysNight: .complete, boxes: boxes, balance: balance)
+    }
+
+    func figures(_ o: BoxOffer) -> (price: Int, number: Int)? {
+        switch o {
+        case .available(let p, let n), .notEnoughCoins(let p, _, let n): (p, n)
+        default: nil
+        }
+    }
+
+    @Test func aCoinGiftDoesNotRaiseTheFloorPrice() {
+        #expect(offer(december(number: 1, firstEver: true, gift: nil), balance: 1_880) == .available(price: 400, boxNumber: 1))
+        #expect(offer(december(number: 1, firstEver: true, gift: 800), balance: 2_680) == .available(price: 400, boxNumber: 1))
+    }
+
+    @Test func aCoinGiftDoesNotRaiseAPriceAboveTheFloor() {
+        #expect(offer(december(number: 1, firstEver: false, gift: nil), balance: 5_000) == .available(price: 1_000, boxNumber: 1))
+        #expect(offer(december(number: 1, firstEver: false, gift: 1_200), balance: 6_200) == .available(price: 1_000, boxNumber: 1))
+    }
+
+    @Test func theSameHoldsForTheFourthAndSeventhParcel() {
+        #expect(offer(december(number: 4, firstEver: false, gift: nil), balance: 5_000) == .available(price: 2_000, boxNumber: 4))
+        #expect(offer(december(number: 4, firstEver: false, gift: 1_200), balance: 6_200) == .available(price: 2_000, boxNumber: 4))
+        #expect(offer(december(number: 7, firstEver: false, gift: nil), balance: 5_000) == .available(price: 3_000, boxNumber: 7))
+        #expect(offer(december(number: 7, firstEver: false, gift: 1_200), balance: 6_200) == .available(price: 3_000, boxNumber: 7))
+    }
+
+    @Test func theGiftCoinsCanPayForTheParcel() {
+        #expect(offer(december(number: 1, firstEver: false, gift: nil), balance: 300) == .notEnoughCoins(price: 400, missing: 1_100, boxNumber: 1))
+        #expect(offer(december(number: 1, firstEver: false, gift: 1_200), balance: 1_500) == .available(price: 400, boxNumber: 1))
+        #expect(offer(december(number: 1, firstEver: true, gift: nil), balance: 300) == .notEnoughCoins(price: 400, missing: 100, boxNumber: 1))
+        #expect(offer(december(number: 1, firstEver: true, gift: 1_200), balance: 1_500) == .available(price: 400, boxNumber: 1))
+    }
+
+    @Test func theMissingCoinsStaySelfConsistentWithGifts() {
+        for n in [1, 4, 7] {
+            for firstEver in [true, false] where !(firstEver && n > 1) {
+                for g in [0, 100, 400, 800, 1_200, 2_400] {
+                    let list = december(number: n, firstEver: firstEver, gift: g == 0 ? nil : g)
+                    for balance in stride(from: 0, through: 6_000, by: 7) {
+                        guard case .notEnoughCoins(_, let m, _) = offer(list, balance: balance) else { continue }
+                        #expect(m > 0)
+                        guard case .available = offer(list, balance: balance + m) else {
+                            Issue.record("n \(n) first \(firstEver) gift \(g) balance \(balance): +\(m) is not enough"); continue
+                        }
+                        if case .available = offer(list, balance: balance + m - 1) {
+                            Issue.record("n \(n) first \(firstEver) gift \(g) balance \(balance): \(m - 1) already enough")
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Test func theNextMonthTheGiftCoinsCountAgain() {
+        let list = december(number: 1, firstEver: false, gift: 1_200)
+        #expect(offer(list, balance: 6_200, today: "2027-01-10") == .available(price: 1_240, boxNumber: 1))
+        // a gift of another year never lowers a December price
+        let old = [bought("nov", "2026-11-05"), gift("old", "2025-12-24", payout: 1_200)]
+        #expect(offer(old, balance: 6_200) == .available(price: 1_240, boxNumber: 1))
+        #expect(Boxes.giftCoins(inMonthOf: key("2026-12-01"), boxes: list) == 1_200)
+        #expect(Boxes.giftCoins(inMonthOf: key("2027-01-10"), boxes: list) == 0)
+    }
+
+    @Test func aGiftWithoutCoinsChangesNothingAndGiftCoinsAboveTheBalanceClampToTheFloor() {
+        #expect(offer(december(number: 1, firstEver: false, gift: 0), balance: 5_000) == .available(price: 1_000, boxNumber: 1))
+        #expect(offer(december(number: 1, firstEver: true, gift: 1_200), balance: 300) == .notEnoughCoins(price: 400, missing: 100, boxNumber: 1))
+    }
+
+    @Test func aGiftOnlyMovesTheBalanceNeverThePriceOrTheNumber() {
+        for n in [1, 4, 7] {
+            for firstEver in [true, false] where !(firstEver && n > 1) {
+                for g in [100, 400, 800, 1_200, 2_400] {
+                    for balance in stride(from: 0, through: 7_000, by: 37) {
+                        let withGift = offer(december(number: n, firstEver: firstEver, gift: g), balance: balance)
+                        let without = offer(december(number: n, firstEver: firstEver, gift: nil), balance: balance - g)
+                        #expect(figures(withGift)?.price == figures(without)?.price && figures(withGift)?.number == figures(without)?.number)
+                        if case .available = without, case .notEnoughCoins = withGift {
+                            Issue.record("the gift made an affordable parcel unaffordable (n \(n), gift \(g), balance \(balance))")
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

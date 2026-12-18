@@ -62,7 +62,7 @@ struct CollectionCard: View {
 
     /// "Parcels bought": every parcel ever bought, newest first.
     private var boughtLink: some View {
-        let title = L("Parcels bought"), count = "\(boxes.count)"
+        let title = L("Parcels bought"), count = "\(boxes.filter { !Boxes.isGift($0) }.count)"     // a gift is not a bought parcel (15g)
         return NavigationLink {
             BoughtParcelsView()
         } label: {
@@ -254,8 +254,8 @@ struct BoughtParcelsView: View {
     private func row(_ box: BoxPurchase) -> some View {
         let text = BoxPrizeText.make(for: box, catalog: model.catalog)
         let date = [text.kind, Fmt.fullDate(box.nightKey)].compactMap { $0 }.joined(separator: " · ")      // "Postcard · 26 Oct"
-        var caption = L("Price \(box.price) 🪙")
-        if box.payout > 0 { caption += " · " + L("+\(box.payout) 🪙 back") }
+        var caption = Boxes.isGift(box) ? L("Gift") : L("Price \(box.price) 🪙")
+        if box.payout > 0 { caption += " · " + (Boxes.isGift(box) ? L("+\(box.payout) 🪙") : L("+\(box.payout) 🪙 back")) }
         return HStack(spacing: 10) {
             Text(verbatim: text.emoji).font(.title2).frame(width: emojiWidth)
             VStack(alignment: .leading, spacing: 2) {

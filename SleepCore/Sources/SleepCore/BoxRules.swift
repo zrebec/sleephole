@@ -65,6 +65,7 @@ public enum BoxRules {
     }
 
     /// max(400, share of the balance) rounded down to 10; nil after the 9th box. No affordability check.
+    /// (`offer` passes the balance WITHOUT the coins of this month's Christmas gifts – owner 2026-12-18.)
     public static func price(balance: Int, boxNumber n: Int) -> Int? {
         guard let pct = percent(boxNumber: n) else { return nil }
         return max(floorPrice, max(balance, 0) * pct / 100) / 10 * 10
@@ -79,12 +80,14 @@ public enum BoxRules {
     /// The price depends on the balance and is rounded down to 10, so affordability is NOT monotone in the balance
     /// (box 7: 2480 ok, 2489 not, 2490 ok) – the search therefore walks upward from the balance instead of solving
     /// for it. Negative balances count as 0. nil after the 9th box.
-    public static func coinsMissing(balance: Int, boxNumber n: Int, firstEver: Bool) -> Int? {
+    /// `unpriced`: coins of the balance that do not count for the PRICE (this month's gift coins); affordability uses the
+    /// whole balance.
+    public static func coinsMissing(balance: Int, boxNumber n: Int, firstEver: Bool, unpriced: Int = 0) -> Int? {
         guard percent(boxNumber: n) != nil else { return nil }
         let start = max(balance, 0)
         for d in 0...100_000 {
             let b = start + d
-            if let p = price(balance: b, boxNumber: n), canAfford(balance: b, price: p, firstEver: firstEver) { return d }
+            if let p = price(balance: max(b - unpriced, 0), boxNumber: n), canAfford(balance: b, price: p, firstEver: firstEver) { return d }
         }
         return nil
     }
@@ -92,6 +95,8 @@ public enum BoxRules {
     /// What may be bought on the day `today` (the purchase day's date as a night key – the night that ended this morning
     /// has this key). `todaysNight`: that night's outcome after jokers; nil when no finished REAL night has this key
     /// (naps and test nights never count – the caller passes only real nights). Checked in this order.
+    /// The PRICE is a share of the balance without the coins paid out by gifts of `today`'s month (owner 2026-12-18: "a gift
+    /// must affect neither the number of parcels nor raise prices"); affordability still uses the real balance.
     public static func offer(today: NightKey, todaysNight: Outcome?, boxes: [BoxPurchase], balance: Int) -> BoxOffer {
         if Boxes.bought(on: today, boxes: boxes) { return .alreadyBoughtToday }
         let inMonth = Boxes.count(inMonthOf: today, boxes: boxes)
@@ -99,10 +104,12 @@ public enum BoxRules {
         if todaysNight != .complete { return .needsCompleteNight }
         let number = inMonth + 1
         let bal = max(balance, 0)
-        let price = self.price(balance: bal, boxNumber: number)!
+        let unpriced = Boxes.giftCoins(inMonthOf: today, boxes: boxes)
+        let price = self.price(balance: max(bal - unpriced, 0), boxNumber: number)!
         let firstEver = !boxes.contains { !Boxes.isGift($0) }
         if canAfford(balance: bal, price: price, firstEver: firstEver) { return .available(price: price, boxNumber: number) }
-        return .notEnoughCoins(price: price, missing: coinsMissing(balance: bal, boxNumber: number, firstEver: firstEver) ?? 0,
+        return .notEnoughCoins(price: price, missing: coinsMissing(balance: bal, boxNumber: number, firstEver: firstEver,
+                                                     unpriced: unpriced) ?? 0,
                                boxNumber: number)
     }
 

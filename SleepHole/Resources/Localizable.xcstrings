@@ -27110,6 +27110,204 @@
           }
         }
       }
+    },
+    "Christmas gift": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Christmas gift"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vianočný darček"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vánoční dárek"
+          }
+        }
+      }
+    },
+    "On 24 and 25 December 2 gift parcels a day wait for you here. Free.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On 24 and 25 December 2 gift parcels a day wait for you here. Free."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24. a 25. decembra ťa tu čakajú 2 darčekové balíčky denne. Zdarma."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24. a 25. prosince tu na tebe čekají 2 dárkové balíčky denně. Zdarma."
+          }
+        }
+      }
+    },
+    "Today 2 free parcels wait for you here. They cost no coins and don't count towards the nine a month.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today 2 free parcels wait for you here. They cost no coins and don't count towards the nine a month."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dnes ťa tu čakajú 2 balíčky zdarma. Nestoja žiadne mince a nerátajú sa do deviatich za mesiac."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dnes tu na tebe čekají 2 balíčky zdarma. Nestojí žádné mince a nepočítají se do devíti za měsíc."
+          }
+        }
+      }
+    },
+    "Open a gift": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open a gift"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otvoriť darček"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otevřít dárek"
+          }
+        }
+      }
+    },
+    "1 more gift for today.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 more gift for today."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ešte 1 darček na dnes."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ještě 1 dárek na dnes."
+          }
+        }
+      }
+    },
+    "Today's gifts are opened. Two more will be here tomorrow.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's gifts are opened. Two more will be here tomorrow."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dnešné darčeky sú otvorené. Zajtra tu budú ďalšie dva."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dnešní dárky jsou otevřené. Zítra tu budou další dva."
+          }
+        }
+      }
+    },
+    "The gifts are opened. Merry Christmas!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The gifts are opened. Merry Christmas!"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darčeky sú otvorené. Veselé Vianoce!"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dárky jsou otevřené. Veselé Vánoce!"
+          }
+        }
+      }
+    },
+    "Gift": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gift"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darček"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dárek"
+          }
+        }
+      }
+    },
+    "Gift day today": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gift day today"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darčekový deň dnes"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dárkový den dnes"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
