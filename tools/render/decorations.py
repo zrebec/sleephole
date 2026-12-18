@@ -18,6 +18,8 @@ Usage (repo root; the renderer needs the Bash sandbox DISABLED – inside it Mod
     python3 tools/render/decorations.py --install     # ship: copy the 12 PNGs into assets/sprites/L0/ and add their 12
                                                       # entries to assets/sprites/catalog.json (text insert, sorted by
                                                       # file like the rest, nothing else touched; idempotent)
+    python3 tools/render/decorations.py --recipes-only out.json   # only write the 12 shipped recipes (TOP12 order) to
+                                                      # out.json – nothing rendered, nothing else written (make_snow.sh)
 
 Needs the raw Kenney bundle (git-ignored) and Pillow. Models are placed with the helpers of make_recipes.py (imported,
 never modified). Decorations have no ground plate: they stand on the town's grass tile (t-grass-a / t-grass-b).
@@ -450,6 +452,10 @@ def main():
     args = sys.argv[1:]
     if "--install" in args:
         return install()
+    if "--recipes-only" in args:
+        rc = sorted((r for r in recipes() if r["id"] in TOP12), key=lambda r: TOP12.index(r["id"]))
+        json.dump(rc, open(args[args.index("--recipes-only") + 1], "w"), indent=1, ensure_ascii=False)
+        return
     os.makedirs(OUT + "/renders", exist_ok=True)
     rc = [r for r in recipes() if r["id"] in TOP12]
     rc.sort(key=lambda r: TOP12.index(r["id"]))
