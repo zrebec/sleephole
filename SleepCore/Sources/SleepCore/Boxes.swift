@@ -110,6 +110,13 @@ public enum Boxes {
     /// the marker survives every backup and sync. A bought parcel never costs 0 (`BoxRules.floorPrice` is 400).
     public static func isGift(_ box: BoxPurchase) -> Bool { box.price == 0 }
 
+    /// The coins paid out by the Christmas gifts of the calendar month of `key`. The ordinary parcel's price ignores them for
+    /// that month (owner 2026-12-18: "it is a gift – it must affect neither the number of parcels nor raise prices").
+    public static func giftCoins(inMonthOf key: NightKey, boxes: [BoxPurchase]) -> Int {
+        boxes.filter { isGift($0) && $0.nightKey.year == key.year && $0.nightKey.month == key.month }
+            .reduce(0) { $0 + $1.payout }
+    }
+
     /// The gifts opened on the calendar day `day` (their night key is the day they were opened on).
     public static func gifts(on day: NightKey, boxes: [BoxPurchase]) -> Int {
         boxes.filter { isGift($0) && $0.nightKey == day }.count

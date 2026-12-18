@@ -438,6 +438,7 @@ struct SettingsView: View {
                     NavigationLink(L("Texts")) { TextsView() }
                     NavigationLink(L("Parcel contents")) { BoxContentsView() }
                     NavigationLink(L("Next building")) { NextBuildingView() }
+                    Toggle(L("Gift day today"), isOn: Binding(get: { model.devGiftDay }, set: { model.devGiftDay = $0 }))
                     Button(L("Quick night (8 min, \(Int(AppModel.debugGrace))s setup)")) { model.startTestNight(minutes: 8) }
                         .disabled(nightRunning)
                     Button(L("Test night (30 min, \(Int(AppModel.debugGrace))s setup)")) { model.startTestNight(minutes: 30) }

@@ -34,6 +34,7 @@ struct RootView: View {
             Tab(L("Today"), systemImage: "moon.stars.fill", value: 0) { TodayView().id(lang) }
             Tab(L("Town"), systemImage: "building.2.fill", value: 1) { TownTab().id(lang) }
             Tab(L("Parcels"), systemImage: "gift.fill", value: 4) { BoxShopView().id(lang) }
+                .badge(model.giftsLeft)                                 // 15g: the gifts still to open today (0 = no badge)
             Tab(L("Stats"), systemImage: "chart.bar.fill", value: 2) { StatsView().id(lang) }
             Tab(L("Settings"), systemImage: "gearshape.fill", value: 3) { SettingsView().id(lang) }
         }
@@ -72,6 +73,14 @@ struct RootView: View {
                 tab = 4
                 try? await Task.sleep(for: .seconds(1))
                 model.buyBox(seed: seed)                       // 11b4a screenshots: today's box with a chosen draw
+            } else if ["gift1", "gift2", "giftopen"].contains(a[i + 1]) {
+                tab = 4                                        // 15g screenshots: open the Christmas gifts
+                try? await Task.sleep(for: .seconds(1))
+                let seed = DevArgs.value(after: "-boxSeed", in: a).flatMap(UInt64.init)
+                for n in 1...(a[i + 1] == "gift2" ? 2 : 1) {
+                    model.openGift(seed: seed.map { $0 &+ UInt64(n) })
+                    if a[i + 1] != "giftopen" { model.openingParcel = nil }
+                }
             } else if a[i + 1] == "warning" {
                 model.showNotificationSettings()
             } else if a[i + 1] == "abandon" {

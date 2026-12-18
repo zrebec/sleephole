@@ -82,7 +82,7 @@ final class AppModel {
     private let context: ModelContext
     /// ModelContext does not retain its container – keep it alive as long as the model lives.
     private let container: ModelContainer
-    private let calendar = Calendar.current
+    private let calendar: Calendar            // `Calendar.current`; tests pass another one (a Buddhist one for the season day)
     private let monitor = LifecycleMonitor()
     /// The diagnostic track of the running night / nap (13ab): local only, never through `append` / `save()`.
     let diag = Diagnostics()
@@ -135,6 +135,10 @@ final class AppModel {
     ///                                 running night and close its result / start a pause once the setup is over
     ///   -thenTab buybox               DEBUG only: 5 s after launch (4 s, then the tab opens and 1 s more) buy today's box (with -boxSeed N: that draw seed; needs a
     ///                                 complete night of today – see -seedTodayNight)
+    ///   -seasonDate YYYY-MM-DD        DEBUG only: the season day (snow, decorations, gift days) is this Gregorian date instead of today (build 15)
+    ///   -giftDay                      DEBUG only: today is a gift day (the gift rule reads 24 December 2026; the snow keeps the real day; 15g)
+    ///   -thenTab gift1|gift2|giftopen DEBUG only: 5 s after launch open the Parcels tab and open one / two Christmas gifts and close the opening
+    ///                                 (giftopen: one gift, the opening stays on screen; 15g screenshots)
     ///   -openingAt <seconds>          DEBUG only: freeze the parcel opening's timeline at that moment (0.5 wobble, 1.3 pop, 5 the end; 11b4b)
     ///   -openingStill                 DEBUG only: the parcel opening takes the Reduce Motion path (11b4b)
     ///   -seedCoinRule                 SIMULATOR ONLY, with -seedNights: the seeded nights carry the coin-rule marker (build 14, pay by the
@@ -376,7 +380,9 @@ final class AppModel {
          protectedDataAvailable: @escaping @MainActor () -> Bool = { UIApplication.shared.isProtectedDataAvailable }, defaults: UserDefaults = .standard,
          bootDate: @escaping () -> Date? = { DeviceBoot.date() },
          syncTransport: any SyncTransport = NoSyncTransport(), syncDelay: TimeInterval = 2, syncGuideWait: TimeInterval = 4,
-         syncRetryDelay: @escaping (Int) -> TimeInterval = SyncEngine.standardRetryDelay) {
+         syncRetryDelay: @escaping (Int) -> TimeInterval = SyncEngine.standardRetryDelay,
+         calendar: Calendar = .current) {
+        self.calendar = calendar
         self.context = context
         self.container = context.container
         self.catalog = catalog
@@ -401,7 +407,7 @@ final class AppModel {
         var settings = initialSettings ?? AppSettings.load()
         if initialSettings == nil { Self.applyLaunchArguments(to: &settings, context: context) }
         self.settings = settings
-        self.window = settings.schedule.window(containing: clock.now, calendar: .current)
+        self.window = settings.schedule.window(containing: clock.now, calendar: calendar)
         loadProgress()
         #if DEBUG
         if initialSettings == nil { debugScheduleState = Self.launchScheduleState() }
@@ -409,7 +415,7 @@ final class AppModel {
         if initialSettings == nil, DevArgs.list.contains("-pendingSchedule") {
             var later = self.settings.schedule; later.bedtime = TimeOfDay(23, 0)
             self.settings.pendingSchedule = PendingSchedule(
-                schedule: later, fromNight: NightKey(date: clock.now, calendar: .current).adding(days: 3, calendar: .current))
+                schedule: later, fromNight: NightKey(date: clock.now, calendar: calendar).adding(days: 3, calendar: calendar))
         }
         #endif
         sync.attach(self)
@@ -1386,10 +1392,103 @@ final class AppModel {
                               boxes: boxes(), balance: coins)
     }
 
-    /// The box bought for today, if any.
+    /// The box bought for today, if any (a Christmas gift is never "today's parcel").
     func todaysBox() -> BoxPurchase? {
         let day = boxDay
-        return boxes().last { $0.nightKey == day }
+        return boxes().last { $0.nightKey == day && !Boxes.isGift($0) }
+    }
+
+    // MARK: - the season (build 15)
+
+    /// Debug only: the season day the launch argument `-seasonDate YYYY-MM-DD` names; tests may set it. Always nil in Release
+    /// (`DevArgs.list` is empty there).
+    @ObservationIgnored var seasonDateOverride: NightKey? = AppModel.launchSeasonDate()
+
+    /// `-seasonDate YYYY-MM-DD` → that day (nil for a missing or malformed value).
+    static func launchSeasonDate(args: [String] = DevArgs.list) -> NightKey? {
+        guard let s = DevArgs.value(after: "-seasonDate", in: args) else { return nil }
+        let p = s.split(separator: "-").compactMap { Int($0) }
+        guard p.count == 3, (1...12).contains(p[1]), (1...31).contains(p[2]) else { return nil }
+        return NightKey(year: p[0], month: p[1], day: p[2])
+    }
+
+    /// The day the season rules read (snow, decorations, gift days): the GREGORIAN date in the device's time zone, whatever
+    /// calendar the device uses – never `boxDay`, which is the record key in the device's own calendar. In Debug builds
+    /// `-seasonDate` replaces it.
+    var seasonDay: NightKey {
+        seasonDateOverride ?? Seasons.day(of: clock.now, calendar: calendar)
+    }
+
+    // MARK: - the Christmas gifts (15g)
+
+    /// Debug only: Settings → Developer → "Gift day today" (UserDefaults only, never synced, never in Release) and the launch
+    /// argument `-giftDay` make today a gift day for the gift rule alone.
+    static let giftDayKey = "dev.giftDayToday"
+    @ObservationIgnored var giftDayOverride: Bool?
+
+    /// Bumped when the Debug switch changes, so the screens that read `devGiftDay` redraw.
+    private(set) var giftDayTick = 0
+
+    var devGiftDay: Bool {
+        get {
+            _ = giftDayTick
+            #if DEBUG
+            if let giftDayOverride { return giftDayOverride }
+            if DevArgs.list.contains("-giftDay") { return true }
+            if SystemAlarms.isRunningTests && defaults === UserDefaults.standard { return false }   // never the owner's stored switch under tests
+            return defaults.bool(forKey: Self.giftDayKey)
+            #else
+            return false
+            #endif
+        }
+        set {
+            #if DEBUG
+            defaults.set(newValue, forKey: Self.giftDayKey)
+            giftDayTick += 1
+            #endif
+        }
+    }
+
+    /// The day the gift rule reads: the season day, or – with the Debug switch – 24 December 2026.
+    var giftSeasonDay: NightKey {
+        #if DEBUG
+        if devGiftDay { return NightKey(year: 2026, month: 12, day: 24) }
+        #endif
+        return seasonDay
+    }
+
+    /// The record day of the last `refresh(now:)`; it changes only when the day does, so what reads it (the gift card, the
+    /// Parcels badge) redraws at midnight and when the app returns on a new day.
+    private(set) var dayStamp: NightKey?
+
+    /// What the Parcels screen shows about the gifts: nothing while a night or a nap is running (the phone rests; the gifts wait).
+    func giftOffer() -> BoxRules.GiftOffer {
+        _ = dayStamp                                    // observed: the offer is a function of the day (see `refresh(now:)`)
+        guard active == nil else { return .none }
+        let season = giftSeasonDay
+        // an ordinary day: skip the fetch of every parcel record (the tab bar asks on each redraw); the core decides the rest
+        guard Seasons.giftDay(season) || Seasons.giftsAnnounced(on: season) else { return .none }
+        return BoxRules.giftOffer(seasonDay: season, today: boxDay, boxes: boxes())
+    }
+
+    /// Gifts still to open today (0, 1 or 2) – the Parcels tab's badge.
+    var giftsLeft: Int {
+        if case .available(let left) = giftOffer() { return left }
+        return 0
+    }
+
+    /// Opens one gift: re-checks the offer at this very moment, stores the gift under `boxDay` with price 0 and shows the
+    /// opening. Returns nil, writing nothing, in every other case.
+    @discardableResult
+    func openGift(seed: UInt64? = nil) -> BoxPurchase? {
+        guard openingParcel == nil else { return nil }      // a second tap while the first gift is opening
+        guard case .available = giftOffer() else { return nil }
+        let gift = BoxRules.giftPurchase(id: UUID().uuidString, at: clock.now, nightKey: boxDay,
+                                         seed: seed ?? UInt64.random(in: .min ... .max), boxes: boxes(),
+                                         uses: jokerState.uses, calendar: calendar)
+        recordBox(gift)
+        openingParcel = gift
+        return gift
     }
 
     /// Buys today's box: re-checks the offer at this very moment and buys only on `.available`. The seed is random
@@ -1583,6 +1682,8 @@ final class AppModel {
 
     func refresh(now: Date) {
         defer { rest.evaluate() }          // at once when the phase leaves .building or a pause starts
+        let today = NightKey(date: now, calendar: calendar)
+        if dayStamp != today { dayStamp = today }
         applyPendingScheduleIfDue(now: now)
         // the lock-screen warning ends with its promised seconds, at the wake time and with the night
         if let deadline = lockWarningDeadline, now >= deadline || active.map({ now >= $0.rules.countingEnd(wake: $0.wake) }) != false {
