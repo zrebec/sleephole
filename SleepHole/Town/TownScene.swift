@@ -8,6 +8,8 @@ final class TownScene: SKScene {
     private(set) var model: TownRenderModel?
     private let cameraNode = SKCameraNode()
     private var textures: [String: SKTexture] = [:]
+    /// The winter look (15d): the island's palette. The sprites themselves come from the providers (the library's set).
+    var winter = false
     private var velocity = CGVector.zero
     private var lastUpdate: TimeInterval = 0
     var imageProvider: ((String) -> UIImage?)?
@@ -115,12 +117,13 @@ final class TownScene: SKScene {
     private func addSoilEdge(_ model: TownRenderModel) {
         let d = TownRender.groundDiamond(model.sprites)
         let depth = 180.0
+        let palette = IslandEdge.palette(winter: winter)
         func p(_ s: ScenePoint, down: Double = 0) -> CGPoint { CGPoint(x: s.x, y: s.y - down) }
         let faces: [([CGPoint], UIColor)] = [
             // meadow under the tiles: no sky shines through the seams between road and grass sprites
-            ([p(d.top), p(d.right), p(d.bottom), p(d.left)], UIColor(IslandEdge.meadow)),
-            ([p(d.left), p(d.bottom), p(d.bottom, down: depth), p(d.left, down: depth * 0.55)], UIColor(IslandEdge.leftSoil)),
-            ([p(d.bottom), p(d.right), p(d.right, down: depth * 0.55), p(d.bottom, down: depth)], UIColor(IslandEdge.rightSoil)),
+            ([p(d.top), p(d.right), p(d.bottom), p(d.left)], UIColor(palette.meadow)),
+            ([p(d.left), p(d.bottom), p(d.bottom, down: depth), p(d.left, down: depth * 0.55)], UIColor(palette.leftSoil)),
+            ([p(d.bottom), p(d.right), p(d.right, down: depth * 0.55), p(d.bottom, down: depth)], UIColor(palette.rightSoil)),
         ]
         for (points, color) in faces {
             let path = CGMutablePath()

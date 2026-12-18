@@ -24,6 +24,9 @@ targets:
       # whole folder is bundled as "sprites/" (catalog.json + L0…L4) – keep only shippable files in it
       - path: assets/sprites
         type: folder
+      # build 15: the snowy twin of every sprite, same relative paths → "sprites-snow/" (Debug and Release)
+      - path: assets/sprites-snow
+        type: folder
       # audio files go to the bundle root (UNNotificationSound(named:) looks there)
       - path: assets/audio
         buildPhase: resources
