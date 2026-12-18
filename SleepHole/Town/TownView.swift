@@ -132,6 +132,9 @@ struct TownTab: View {
                                    onTap: { selected = $0.flatMap { snapshot?.buildings[safe: $0]?.nightKey } })
                         .ignoresSafeArea(edges: [.horizontal, .bottom])
                 }
+                if SnowfallView.isPresent(snowShown: model.snowShown) {          // 15e: above the town, below the header
+                    SnowfallView(resting: model.rest.resting, onScreen: onScreen, scenePhase: scenePhase)
+                }
                 header(snapshot)
             }
             .navigationTitle(L("Town"))

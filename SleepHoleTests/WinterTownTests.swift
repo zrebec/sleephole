@@ -32,6 +32,10 @@ import UIKit
         return (model, c.mainContext, clock)
     }
 
+    /// A test that switches the snow off writes `snowOff` into the simulator app's standard UserDefaults (`AppSettings.save`);
+    /// it calls this in a `defer` so the next screenshot after a test run still shows the snow.
+    func restoreSnowSwitch() { var s = AppSettings.load(); s.snowInTown = true; s.save() }
+
     // MARK: the folders
 
     /// The bundle's two folders (summer and snow), found by the catalog's own location.
@@ -151,6 +155,7 @@ import UIKit
     }
 
     @Test func theSwitchTurnsTheSnowOffAndOnAndOldSettingsLoadWithSnow() throws {
+        defer { restoreSnowSwitch() }
         let d = device(at: date(2026, 12, 18))
         #expect(d.model.snowShown)
         let v0 = d.model.townVersion
@@ -169,6 +174,7 @@ import UIKit
     }
 
     @Test func theSwitchSurvivesABackupAndRestore() throws {
+        defer { restoreSnowSwitch() }
         let a = device(at: date(2026, 12, 18))
         a.model.settings.snowInTown = false
         let data = try a.model.makeBackup().encoded()
@@ -232,6 +238,7 @@ import UIKit
     }
 
     @Test func theSwitchDuringANightAppliesAtOnce() {
+        defer { restoreSnowSwitch() }
         let d = device(at: date(2026, 12, 18, 22, 25))
         d.model.refresh(); d.model.startNight()
         #expect(d.model.active != nil && d.model.snowShown)
@@ -242,6 +249,7 @@ import UIKit
     }
 
     @Test func theSinkIsToldBeforeTheTownIsRebuilt() {
+        defer { restoreSnowSwitch() }
         let d = device(at: date(2026, 12, 18))
         var told: [(Bool, Int)] = []
         d.model.snowSink = { told.append(($0, d.model.townVersion)) }
@@ -393,6 +401,7 @@ import UIKit
     }
 
     @Test func settingsShowsTheSwitchWhileTheDatePartOfTheLookIsSnowy() {
+        defer { restoreSnowSwitch() }
         let on = device(at: date(2026, 12, 18))
         #expect(on.model.appliedDateSnow)
         var off = AppSettings(); off.snowInTown = false
@@ -411,6 +420,7 @@ import UIKit
     }
 
     @Test func theSwitchTravelsToAnotherDevice() throws {
+        defer { restoreSnowSwitch() }
         let a = device(at: date(2026, 12, 18))
         let b = device(at: date(2026, 12, 18))
         a.model.settings.snowInTown = false
