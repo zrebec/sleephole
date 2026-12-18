@@ -49,9 +49,17 @@ struct BuildingImage: View {
     var maxHeight: CGFloat = 220
     /// VoiceOver: nil = decorative (hidden); pass the building's name where the image is the subject.
     var label: String?
+    /// nil = follow the library's set (the snowy town); false = always the summer picture (15d2: the night's construction site).
+    var snow: Bool?
+
+    /// The picture this view draws: forced summer / snow when `snow` is set (never falls back to the other set), else the library's.
+    static func pick(_ sprites: SpriteLibrary, _ id: String, snow: Bool?) -> UIImage? {
+        if let snow { return sprites.image(for: id, language: Lang.current, snow: snow) }
+        return sprites.image(for: id)
+    }
 
     var body: some View {
-        if let image = sprites.image(for: id) {
+        if let image = Self.pick(sprites, id, snow: snow) {
             Image(uiImage: image)
                 .resizable()
                 .scaledToFit()
@@ -837,7 +845,7 @@ struct ConstructionSite: View {
     /// The scaffold over the building, anchors on the same ground point and at the building's scale (plan §3.3).
     @ViewBuilder private var scaffold: some View {
         let id = overlayId("o-scaffold")
-        if let b = sprites.catalog?[shownBuildingId], let sc = sprites.catalog?[id], let image = sprites.image(for: id) {
+        if let b = sprites.catalog?[shownBuildingId], let sc = sprites.catalog?[id], let image = Self.summerImage(sprites, id) {
             GeometryReader { g in
                 let r = ScaffoldGeometry.frame(buildingSize: g.size, buildingPx: b.size, buildingAnchor: b.anchor,
                                                scaffoldPx: sc.size, scaffoldAnchor: sc.anchor)
@@ -866,6 +874,11 @@ struct ConstructionSite: View {
 
     private var siteId: String { overlayId("o-site") }
 
+    /// 15d2: tonight's construction site is never snowy – every picture of it comes from the summer set.
+    static func summerImage(_ sprites: SpriteLibrary, _ id: String) -> UIImage? {
+        sprites.image(for: id, language: Lang.current, snow: false)
+    }
+
     /// The overlay (site plate, scaffold) that fits the shown building's footprint: 1, 2, 4, 2x4 (build 14).
     private func overlayId(_ base: String) -> String {
         guard let catalog = sprites.catalog else { return "\(base)-1" }
@@ -891,7 +904,7 @@ struct ConstructionSite: View {
             VStack(spacing: 14) {
                 // Stage: the crane's mast stands behind the building's right side; the pair is centred.
                 ZStack(alignment: .bottom) {
-                    if let crane = sprites.image(for: String(format: "o-crane-%02d", frame)) {
+                    if let crane = Self.summerImage(sprites, String(format: "o-crane-%02d", frame)) {
                         Image(uiImage: crane)
                             .resizable()
                             .scaledToFit()
@@ -899,11 +912,11 @@ struct ConstructionSite: View {
                             .offset(x: 45 + shift)
                             .accessibilityHidden(true)      // decorative: the crane is not read by VoiceOver
                     }
-                    BuildingImage(id: siteId, maxHeight: 110)       // building site under the building
+                    BuildingImage(id: siteId, maxHeight: 110, snow: false)       // building site under the building
                         .frame(width: 190)
                         .offset(x: -40 + shift, y: 6)
                     BuildingImage(id: shownBuildingId, progress: shownProgress, maxHeight: 150,
-                                  label: sprites.catalog?[shownBuildingId]?.displayName)  // generic type name: a decorative site preview
+                                  label: sprites.catalog?[shownBuildingId]?.displayName, snow: false)  // generic type name: a decorative site preview
                         .overlay { scaffold }                       // in front of the building, like in the town
                         .frame(width: 190)
                         .offset(x: -40 + shift, y: -4)
