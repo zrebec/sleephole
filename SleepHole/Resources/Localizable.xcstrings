@@ -27374,6 +27374,116 @@
           }
         }
       }
+    },
+    "2 gifts wait for you in Parcels. They cost nothing.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 gifts wait for you in Parcels. They cost nothing."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "V Balíčkoch ťa čakajú 2 darčeky. Nestoja nič."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "V Balíčcích na tebe čekají 2 dárky. Nestojí nic."
+          }
+        }
+      }
+    },
+    "1 more gift waits for you in Parcels.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 more gift waits for you in Parcels."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "V Balíčkoch ťa čaká ešte 1 darček."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "V Balíčcích na tebe čeká ještě 1 dárek."
+          }
+        }
+      }
+    },
+    "Merry Christmas! Sleep is at its sweetest today.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merry Christmas! Sleep is at its sweetest today."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veselé Vianoce! Dnes sa spí najkrajšie."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veselé Vánoce! Dnes se spí nejkrásněji."
+          }
+        }
+      }
+    },
+    "It's snowing! The town has a duvet and I have a warm coat.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's snowing! The town has a duvet and I have a warm coat."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sneží! Mesto má perinu a ja teplý kožuch."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sněží! Město má peřinu a já teplý kožich."
+          }
+        }
+      }
+    },
+    "From 1 December to 31 January the town is under snow. You can switch it off in Settings.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From 1 December to 31 January the town is under snow. You can switch it off in Settings."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Od 1. decembra do 31. januára je mesto pod snehom. Dá sa to vypnúť v Nastaveniach."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Od 1. prosince do 31. ledna je město pod sněhem. Dá se to vypnout v Nastavení."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

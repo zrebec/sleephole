@@ -398,4 +398,94 @@ import Testing
         var bag = BuddyBag()
         #expect(bag.force(l2) == l2 && bag.current == l2)
     }
+
+    // MARK: build 15 (15h) – the winter lines
+
+    private func winter(_ cal0: Calendar? = nil, year: Int = 2026, month: Int = 12, day: Int, gifts: Int = 0, snow: Bool = false) -> BuddyTalkInput {
+        let c = cal0 ?? cal
+        var g = Calendar(identifier: .gregorian); g.timeZone = c.timeZone
+        let now = g.date(from: DateComponents(year: year, month: month, day: day, hour: 10))!
+        return BuddyTalkInput(now: now, calendar: c, town: TownSnapshot(), lastNight: nil, streak: 1, bestStreak: 1,
+                              builtNights: 20, unlockedMaxLevel: 1, nextBedtime: nil, giftsLeft: gifts, snowShown: snow)
+    }
+
+    @Test func giftsLineNeedsGiftsLeftAndLeadsTheDay() {
+        #expect(!lines(winter(day: 24)).contains { if case .gifts = $0 { true } else { false } })
+        #expect(lines(winter(day: 24, gifts: 2)).contains(.gifts(left: 2)))
+        #expect(lines(winter(day: 24, gifts: 1)).contains(.gifts(left: 1)))
+        #expect(BuddyLine.gifts(left: 2).tier == 1 && BuddyLine.gifts(left: 1).isNews)
+        // the gifts lead on the first opening of a day that also has the greeting
+        for seed in 0..<200 {
+            var g = SeededGenerator(seed: UInt64(seed))
+            var bag = BuddyBag()
+            let first = bag.open(available: lines(winter(day: 24, gifts: 2)), ledToday: [], using: &g)
+            #expect(first == .gifts(left: 2))
+        }
+        // opened gifts: never again
+        for seed in 0..<200 {
+            var g = SeededGenerator(seed: UInt64(seed))
+            var bag = BuddyBag()
+            let first = bag.open(available: lines(winter(day: 24, gifts: 0)), ledToday: [], using: &g)
+            if case .gifts = first { Issue.record("gifts line with none left") }
+        }
+        // after the gifts led, the greeting may lead
+        var g = SeededGenerator(seed: 1)
+        var bag = BuddyBag()
+        #expect(bag.open(available: lines(winter(day: 24, gifts: 2)), ledToday: [BuddyLine.gifts(left: 2).newsKey], using: &g) == .merryChristmas)
+    }
+
+    @Test func merryChristmasOnlyOn24To26December() {
+        for year in [2026, 2027, 2031] {
+            for day in 24...26 { #expect(lines(winter(year: year, day: day)).contains(.merryChristmas), "\(year)-12-\(day)") }
+            for day in [23, 27] { #expect(!lines(winter(year: year, day: day)).contains(.merryChristmas)) }
+        }
+        #expect(!lines(winter(month: 11, day: 25)).contains(.merryChristmas))
+        #expect(BuddyLine.merryChristmas.tier == 2 && BuddyLine.merryChristmas.isNews)
+        // a device with another calendar greets on the Gregorian day
+        var buddhist = Calendar(identifier: .buddhist); buddhist.timeZone = TimeZone(identifier: "UTC")!
+        #expect(lines(winter(buddhist, day: 25)).contains(.merryChristmas))
+        #expect(!lines(winter(buddhist, day: 27)).contains(.merryChristmas))
+    }
+
+    @Test func giftsLeadEvenWithAMorningAfterLine() {
+        // the common case: a night finished this morning (tier 1 as well) – the gifts still lead, every time
+        let c = cal
+        var g0 = Calendar(identifier: .gregorian); g0.timeZone = c.timeZone
+        let now = g0.date(from: DateComponents(year: 2026, month: 12, day: 24, hour: 10))!
+        let morning = BuddyTalkInput.LastNight(key: NightKey(year: 2026, month: 12, day: 24), outcome: .complete,
+                                               buildingId: "l1-house-a", residents: 4)
+        let i = BuddyTalkInput(now: now, calendar: c, town: TownSnapshot(), lastNight: morning, streak: 1, bestStreak: 1,
+                               builtNights: 20, unlockedMaxLevel: 1, nextBedtime: nil, giftsLeft: 2, snowShown: false)
+        let all = lines(i)
+        #expect(all.contains(.movedIn(buildingId: "l1-house-a", people: 4)) && all.contains(.gifts(left: 2)))
+        for seed in 0..<400 {
+            var g = SeededGenerator(seed: UInt64(seed))
+            var bag = BuddyBag()
+            #expect(bag.open(available: all, ledToday: [], using: &g) == .gifts(left: 2))
+        }
+        // once the gifts have led, the morning line follows
+        var g = SeededGenerator(seed: 3)
+        var bag = BuddyBag()
+        #expect(bag.open(available: all, ledToday: [BuddyLine.gifts(left: 2).newsKey], using: &g) == .movedIn(buildingId: "l1-house-a", people: 4))
+    }
+
+    @Test func merryChristmasOnCalendarsWhoseMonthsDifferFromTheGregorianOnes() {
+        for id in [Calendar.Identifier.hebrew, .islamicUmmAlQura, .persian] {
+            var c = Calendar(identifier: id); c.timeZone = TimeZone(identifier: "UTC")!
+            #expect(lines(winter(c, day: 25)).contains(.merryChristmas), "\(id)")
+            #expect(!lines(winter(c, day: 27)).contains(.merryChristmas), "\(id)")
+        }
+    }
+
+    @Test func snowyTownOnlyWithSnowShown() {
+        #expect(lines(winter(day: 10, snow: true)).contains(.snowyTown))
+        #expect(!lines(winter(day: 10, snow: false)).contains(.snowyTown))
+        #expect(BuddyLine.snowyTown.tier == 5 && !BuddyLine.snowyTown.isNews)
+        #expect(!lines(input()).contains(.snowyTown))
+    }
+
+    @Test func winterLinesKeepTheTierOrder() {
+        let l = lines(winter(day: 24, gifts: 2, snow: true))
+        #expect(l.map(\.tier) == l.map(\.tier).sorted())
+    }
 }

@@ -13,6 +13,10 @@ enum BuddyTalkText {
         "Last night's building – %@ – lies in ruins. If tonight goes well, the builders will repair it 🔧",
         "Last night's building – %@ – lies in ruins. The builders will repair it when its turn comes 🔧",
         "Your streak was safe – the town waited for you.",
+        "2 gifts wait for you in Parcels. They cost nothing.",
+        "1 more gift waits for you in Parcels.",
+        "Merry Christmas! Sleep is at its sweetest today.",
+        "It's snowing! The town has a duvet and I have a warm coat.",
         "Bedtime is at %@. The builders are already putting on their helmets.",
         "A whole week of good nights – the town is throwing a little party 🎉",
         "%lld nights in a row! The builders are proud of you.",
@@ -130,6 +134,10 @@ enum BuddyTalkText {
                 ? L("Last night's building – \(buildingName(id)) – lies in ruins. If tonight goes well, the builders will repair it 🔧")
                 : L("Last night's building – \(buildingName(id)) – lies in ruins. The builders will repair it when its turn comes 🔧")
         case .streakSafe: L("Your streak was safe – the town waited for you.")
+        case let .gifts(left):
+            left >= 2 ? L("2 gifts wait for you in Parcels. They cost nothing.") : L("1 more gift waits for you in Parcels.")
+        case .merryChristmas: L("Merry Christmas! Sleep is at its sweetest today.")
+        case .snowyTown: L("It's snowing! The town has a duvet and I have a warm coat.")
         case let .bedtimeSoon(at): L("Bedtime is at \(Fmt.time(at)). The builders are already putting on their helmets.")
         case .week: L("A whole week of good nights – the town is throwing a little party 🎉")
         case let .streak(n): L("\(n) nights in a row! The builders are proud of you.")
