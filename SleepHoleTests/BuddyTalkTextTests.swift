@@ -18,7 +18,8 @@ struct BuddyTalkTextTests {
             .nextSize(missing: 5, .village), .firstNeighbours, .parks(2), .library, .museum, .tallest,
             .noFireStation, .noHospital, .noPolice, .noSchool, .noTownHall, .fireStation, .hospital, .tonight,
             .fullMoonTonight, .newMoonTonight, .longestNight, .shortestNight, .equinox, .fullMoonTomorrow,
-            .fullMoonSoon(days: 2), .newest(buildingId: "x", nightKey: NightKey(year: 2026, month: 9, day: 1)), .shopVisit(buildingId: "x", nightKey: NightKey(year: 2026, month: 9, day: 1))]
+            .fullMoonSoon(days: 2), .newest(buildingId: "x", nightKey: NightKey(year: 2026, month: 9, day: 1)), .shopVisit(buildingId: "x", nightKey: NightKey(year: 2026, month: 9, day: 1)),
+            .gifts(left: 2), .gifts(left: 1), .merryChristmas, .snowyTown]
         for place in OwnedPlace.allCases { l += (0..<place.variants).map { .owned(place, $0) } }
         l += CatTale.allCases.map { .catTale($0, name: 3) }
         l += MoonQuarter.allCases.map { .moonPhase($0) }
@@ -41,6 +42,35 @@ struct BuddyTalkTextTests {
         }
         // English and Slovak really differ
         #expect(zip(texts(.en), texts(.sk)).allSatisfy { $0 != $1 })
+    }
+
+    @Test func theGiftTextsAreExactAndNotSwapped() {
+        let saved = Lang.current
+        defer { Lang.current = saved }
+        Lang.current = .en
+        #expect(BuddyTalkText.text(for: .gifts(left: 2), buildingName: name) == "2 gifts wait for you in Parcels. They cost nothing.")
+        #expect(BuddyTalkText.text(for: .gifts(left: 1), buildingName: name) == "1 more gift waits for you in Parcels.")
+        Lang.current = .sk
+        #expect(BuddyTalkText.text(for: .gifts(left: 2), buildingName: name) == "V Balíčkoch ťa čakajú 2 darčeky. Nestoja nič.")
+        #expect(BuddyTalkText.text(for: .gifts(left: 1), buildingName: name) == "V Balíčkoch ťa čaká ešte 1 darček.")
+    }
+
+    @Test func theWinterTextsAreExactInEverySlovakAndCzech() {
+        let saved = Lang.current
+        defer { Lang.current = saved }
+        let expected: [(BuddyLine, AppLanguage, String)] = [
+            (.gifts(left: 2), .cs, "V Balíčcích na tebe čekají 2 dárky. Nestojí nic."),
+            (.gifts(left: 1), .cs, "V Balíčcích na tebe čeká ještě 1 dárek."),
+            (.merryChristmas, .en, "Merry Christmas! Sleep is at its sweetest today."),
+            (.merryChristmas, .sk, "Veselé Vianoce! Dnes sa spí najkrajšie."),
+            (.merryChristmas, .cs, "Veselé Vánoce! Dnes se spí nejkrásněji."),
+            (.snowyTown, .en, "It's snowing! The town has a duvet and I have a warm coat."),
+            (.snowyTown, .sk, "Sneží! Mesto má perinu a ja teplý kožuch."),
+            (.snowyTown, .cs, "Sněží! Město má peřinu a já teplý kožich.")]
+        for (line, lang, text) in expected {
+            Lang.current = lang
+            #expect(BuddyTalkText.text(for: line, buildingName: name) == text)
+        }
     }
 
     @Test func noBuddyTextPromisesACinema() {

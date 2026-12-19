@@ -956,6 +956,13 @@ final class AppModel {
             (parts.year, parts.month, parts.day) = (y, mo, d)
             now = calendar.date(from: parts) ?? now
         }
+        if let day = seasonDateOverride {       // `-seasonDate`: the cat's season lines follow it
+            var g = Calendar(identifier: .gregorian)
+            g.timeZone = calendar.timeZone
+            var parts = g.dateComponents([.hour, .minute], from: now)
+            (parts.year, parts.month, parts.day) = (day.year, day.month, day.day)
+            now = g.date(from: parts) ?? now
+        }
         #endif
         let south = settings.city.map { $0.place.latitude < 0 }
             ?? Sky.isSouthernRegion(Locale.current.region?.identifier)
@@ -963,7 +970,8 @@ final class AppModel {
             now: now, calendar: calendar, town: town, lastNight: last, streak: streak,
             bestStreak: Progression.bestStreak(results, calendar: calendar, breaks: streakBreaks),
             builtNights: builtNights, unlockedMaxLevel: Progression.unlockedMaxLevel(builtBefore: builtNights),
-            nextBedtime: window.bedtime > now ? window.bedtime : nil, southernHemisphere: south))
+            nextBedtime: window.bedtime > now ? window.bedtime : nil, southernHemisphere: south,
+            giftsLeft: giftsLeft, snowShown: snowShown))
     }
 
     /// Dev aid: `-buddyLine N` opens the buddy's bubble with the N-th available sentence (tier order, modulo the count;

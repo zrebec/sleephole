@@ -123,6 +123,7 @@ enum GuideText {
                 L("Levels: nights 1–\(t[1].minBuilt) level 1, \(t[1].minBuilt + 1)–\(t[2].minBuilt) up to level 2, \(t[2].minBuilt + 1)–\(t[3].minBuilt) up to level 3, from night \(t[3].minBuilt + 1) up to level 4."),
                 L("Family houses, apartment blocks, high-rises and skyscrapers have residents and the town grows with them – shops, parks and public buildings have none."),
                 L("Renaming the town: the first name is free, a typo fix within \(m(RenamePolicy.typoWindow)), once a year free, otherwise \(coins(RenamePolicy.price)) 🪙."),
+                L("From 1 December to 31 January the town is under snow. You can switch it off in Settings."),
             ]),
             RuleGroup(title: L("Jokers"), items: [
                 L("Bronze: \(Plural.nights(JokerTier.bronze.nights)), free once a month; it is also used by itself on the first missed night."),

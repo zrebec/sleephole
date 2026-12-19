@@ -96,6 +96,15 @@ struct GuideTests {
         #expect(Plural.hours(3 * 3600) == "3 hodiny" && Plural.hours(3600) == "1 hodinu" && Plural.hours(5 * 3600) == "5 hodín")
     }
 
+    @Test func theSnowSentenceInSlovakAndCzech() {
+        let saved = Lang.current
+        defer { Lang.current = saved }
+        Lang.current = .sk
+        #expect(GuideText.ruleGroups[5].items.last == "Od 1. decembra do 31. januára je mesto pod snehom. Dá sa to vypnúť v Nastaveniach.")
+        Lang.current = .cs
+        #expect(GuideText.ruleGroups[5].items.last == "Od 1. prosince do 31. ledna je město pod sněhem. Dá se to vypnout v Nastavení.")
+    }
+
     @Test func guideTextInEnglish() {
         Lang.current = .en
         let setup = AppSettings().setupGrace
@@ -110,6 +119,7 @@ struct GuideTests {
         #expect(g[3].items[0] == "🌙 Pause: 10 minutes outside the app. The first of a night is free, then 50, 100, 150 🪙.")
         #expect(g[5].items[0] == "A finished night: 100 🪙 plus your level – +20 (level 1), +40 (2), +60 (3), +100 (4). Unfinished: half.")
         #expect(g[5].items[1] == "No pause +30, every calm hour +5.")
+        #expect(g[5].items.last == "From 1 December to 31 January the town is under snow. You can switch it off in Settings.")
         #expect(g[5].items[2] == "Consistency: every built night of the last 10 (tonight included) adds 2% to the whole night – up to +20%. A night protected by a joker counts too.")
         #expect(g[5].items[3].contains("between the end of the setup and the alarm"))
         #expect(g[5].items[4] == "Levels: nights 1–5 level 1, 6–15 up to level 2, 16–30 up to level 3, from night 31 up to level 4.")

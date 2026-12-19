@@ -147,6 +147,26 @@ private final class GiftChangeFlag: @unchecked Sendable { var on = false }
         #expect(d.model.giftOffer() == .none && d.model.giftsLeft == 0)
     }
 
+    @Test func theCatMentionsTheGiftsOnlyWhileSomeAreLeft() {
+        let d = device(at: date(2026, 12, 24, 12))
+        func giftLine() -> BuddyLine? { d.model.buddyLines(now: d.clock.now).first { if case .gifts = $0 { true } else { false } } }
+        #expect(d.model.buddyLines(now: d.clock.now).contains(.merryChristmas))
+        #expect(giftLine() == .gifts(left: 2))
+        _ = open(d.model)
+        #expect(giftLine() == .gifts(left: 1))
+        _ = open(d.model)
+        #expect(giftLine() == nil && d.model.giftsLeft == 0)
+        // the Debug day switch makes the line appear like a real gift day
+        let e = device(at: date(2026, 10, 10, 12))
+        #expect(!e.model.buddyLines(now: e.clock.now).contains { if case .gifts = $0 { true } else { false } })
+        e.model.giftDayOverride = true
+        #expect(e.model.buddyLines(now: e.clock.now).contains(.gifts(left: 2)))
+        // -seasonDate moves the season lines
+        let f = device(at: date(2026, 10, 10, 12))
+        f.model.seasonDateOverride = NightKey(year: 2026, month: 12, day: 25)
+        #expect(f.model.buddyLines(now: f.clock.now).contains(.merryChristmas))
+    }
+
     @Test func everyGiftIsFreeAndPaysExactlyItsPayout() {
         let kinds: [(BoxDraw) -> Bool] = [
             { $0.prize == .coins && $0.payout > 0 },                                   // a coin prize

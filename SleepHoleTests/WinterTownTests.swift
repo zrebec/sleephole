@@ -173,6 +173,18 @@ import UIKit
         #expect(!device(at: date(2026, 12, 18), settings: off).model.snowShown)
     }
 
+    @Test func theCatSpeaksOfSnowOnlyWhileTheSnowShows() {
+        defer { restoreSnowSwitch() }
+        let d = device(at: date(2026, 12, 18))
+        #expect(d.model.buddyLines(now: d.clock.now).contains(.snowyTown))
+        d.model.settings.snowInTown = false
+        #expect(!d.model.buddyLines(now: d.clock.now).contains(.snowyTown))
+        d.model.settings.snowInTown = true
+        #expect(d.model.buddyLines(now: d.clock.now).contains(.snowyTown))
+        let july = device(at: date(2026, 7, 10))
+        #expect(!july.model.buddyLines(now: july.clock.now).contains(.snowyTown))
+    }
+
     @Test func theSwitchSurvivesABackupAndRestore() throws {
         defer { restoreSnowSwitch() }
         let a = device(at: date(2026, 12, 18))
