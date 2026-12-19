@@ -1443,8 +1443,19 @@ final class AppModel {
     /// calendar the device uses – never `boxDay`, which is the record key in the device's own calendar. In Debug builds
     /// `-seasonDate` replaces it.
     var seasonDay: NightKey {
-        seasonDateOverride ?? Seasons.day(of: clock.now, calendar: calendar)
+        if let seasonDateOverride { return seasonDateOverride }
+        // one Gregorian calendar, rebuilt only when the time zone changes (refresh asks once a second)
+        if seasonCalendar.timeZone != calendar.timeZone {
+            var g = Calendar(identifier: .gregorian)
+            g.timeZone = calendar.timeZone
+            seasonCalendar = g
+        }
+        return Seasons.day(of: clock.now, gregorian: seasonCalendar)
     }
+
+    @ObservationIgnored private var seasonCalendar: Calendar = {
+        var g = Calendar(identifier: .gregorian); g.timeZone = .gmt; return g
+    }()
 
     // MARK: - the winter look (15d)
 

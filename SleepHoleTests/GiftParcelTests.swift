@@ -227,9 +227,12 @@ private final class GiftChangeFlag: @unchecked Sendable { var on = false }
     @Test func aCoinGiftChangesNeitherTheNumberNorThePriceOfTheOrdinaryParcel() {
         let d = device(at: date(2026, 12, 19))
         for m in 20...24 { night(d, morning: m) }
+        // a rich player: a negative spend lifts the balance so that the ordinary price (20 % of it) is far above the 400 floor
+        d.context.insert(CoinSpend(at: date(2026, 12, 19), amount: -6_000, reason: "test-balance")); try? d.context.save()
         d.clock.now = date(2026, 12, 24, 12); d.model.refresh()
         let before = d.model.boxOffer()
         guard case .available(let price, _) = before else { Issue.record("no parcel on offer: \(before)"); return }
+        #expect(price > BoxRules.floorPrice)                                           // the gift's coins would show as a dearer price
         let coinsBefore = d.model.coins
         let gift = open(d.model, seed: seed { $0.prize == .coins && $0.payout > 0 })
         #expect((gift?.payout ?? 0) > 0 && d.model.coins == coinsBefore + (gift?.payout ?? 0))

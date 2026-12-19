@@ -69,3 +69,19 @@ import Testing
         #expect(!Seasons.snow(on: NightKey(date: edge, calendar: cal("America/Los_Angeles"))))
     }
 }
+
+/// Step 15i2 (F3): the overload with a prepared Gregorian calendar gives the same day as the per-call one.
+@Suite struct SeasonDayPreparedCalendarTests {
+    @Test func theSameDayAsTheCalendarOverloadAcrossTheEdgesAndTwoTimeZones() {
+        for zone in ["Europe/Bratislava", "Pacific/Auckland", "America/Los_Angeles"] {
+            var buddhist = Calendar(identifier: .buddhist); buddhist.timeZone = TimeZone(identifier: zone)!
+            var g = Calendar(identifier: .gregorian); g.timeZone = buddhist.timeZone
+            for (y, m, d, h) in [(2026, 11, 30, 23), (2026, 12, 1, 0), (2026, 12, 24, 0), (2026, 12, 25, 23), (2026, 12, 31, 23),
+                                 (2027, 1, 31, 23), (2027, 2, 1, 0)] {
+                let date = g.date(from: DateComponents(year: y, month: m, day: d, hour: h, minute: 30))!
+                #expect(Seasons.day(of: date, gregorian: g) == Seasons.day(of: date, calendar: buddhist))
+                #expect(Seasons.day(of: date, gregorian: g) == NightKey(year: y, month: m, day: d))
+            }
+        }
+    }
+}

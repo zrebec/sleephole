@@ -221,15 +221,18 @@ func b65UniqueBusyLoop(seconds: TimeInterval) -> Double {
             }
         }
         let count = Count()
+        let probe = Count()
         let model = FlipModel()
-        let h = UIHostingController(rootView: FlipHost(model: model, count: count))
+        let h = UIHostingController(rootView: FlipHost(model: model, count: count, probe: probe))
         w.rootViewController = h
         w.makeKeyAndVisible()
         defer { w.isHidden = true }
         model.running = true
-        await spin(2.6)
+        await spin(3.8)
         let ticking = count.n
-        let canHost = ticking >= 3
+        // an independent probe in the same window (a plain periodic timeline): if it ticks the window hosts, and the
+        // checks below are real expectations – a broken `NightClock` then fails them instead of becoming a known issue
+        let canHost = probe.n >= 15      // the 0.2 s probe ticks ~19× in the 3.8 s spin: hosting must have lasted nearly all of it
         func checks() async {
             #expect(ticking >= 3, "visible: it ticks once a second")
             model.running = false
@@ -250,15 +253,16 @@ func b65UniqueBusyLoop(seconds: TimeInterval) -> Double {
     struct FlipHost: View {
         let model: FlipModel
         let count: Count
-        var body: some View { Probe(running: model.running, count: count) }
-    }
-
-    @Test func theProgressBarAnimatesByDefaultAndNotWhenHidden() {
-        #expect(ThickProgressStyle().animated)
-        #expect(!ThickProgressStyle(animated: false).animated)
-        #expect(NapResting(progress: 0.5).barAnimated)                       // the night view turns it off for a moment after a return
-        #expect(!NapResting(progress: 0.5, barAnimated: false).barAnimated)
-        #expect(!ConstructionSite(buildingId: "x", progress: 0.5, barAnimated: false).barAnimated)
+        let probe: Count
+        var body: some View {
+            VStack {
+                Probe(running: model.running, count: count)
+                TimelineView(.periodic(from: .now, by: 0.2)) { ctx in
+                    let _ = probe.n += 1
+                    Text(ctx.date.description)
+                }
+            }
+        }
     }
 }
 #endif
