@@ -40,6 +40,8 @@ final class SpriteLibrary: @unchecked Sendable {     // the caches are guarded b
     /// Snow files known to exist (probed once, never again).
     @ObservationIgnored private var presentTwins: Set<String> = []
     @ObservationIgnored private var snowFlag = false
+    /// Counts the switches of `snow`; a `prepare` that started before a switch drops its results (F4).
+    @ObservationIgnored private var generation = 0
     @ObservationIgnored private let lock = NSLock()
 
     /// Which set `image(for:)` and `texture(for:)` hand out: the snowy twins (true) or the summer sprites. Set on the main actor.
@@ -50,6 +52,7 @@ final class SpriteLibrary: @unchecked Sendable {     // the caches are guarded b
             locked {
                 guard snowFlag != newValue else { return }
                 snowFlag = newValue
+                generation += 1
                 // turning the snow on drops the summer keys (no "snow/" prefix), turning it off drops the snow keys
                 let drop: (String) -> Bool = { $0.hasPrefix("snow/") != newValue }
                 cache = cache.filter { !drop($0.key) }
@@ -113,6 +116,7 @@ final class SpriteLibrary: @unchecked Sendable {     // the caches are guarded b
     /// `snow` is a parameter (not the flag): this runs off the main thread.
     func prepare(ids: [String], language: AppLanguage, snow: Bool = false) {
         var fresh: [SKTexture] = []
+        let startGeneration = locked { generation }
         for id in ids {
             guard let file = catalog?[id]?.file(language.rawValue), let place = location(of: file, snow: snow) else { continue }
             if locked({ textureCache[place.key] != nil }) { continue }
@@ -120,7 +124,13 @@ final class SpriteLibrary: @unchecked Sendable {     // the caches are guarded b
             guard let raw = loaded ?? UIImage(contentsOfFile: place.path) else { continue }
             let image = raw.preparingForDisplay() ?? raw          // forces the PNG decode here, not on first draw
             let texture = SKTexture(image: image)
-            locked { cache[place.key] = image; textureCache[place.key] = texture }
+            // the set was switched while this ran (the `snow` setter dropped the old one): keep nothing of it in memory
+            let kept = locked { () -> Bool in
+                guard generation == startGeneration else { return false }
+                cache[place.key] = image; textureCache[place.key] = texture
+                return true
+            }
+            if !kept { return }
             fresh.append(texture)
         }
         if !fresh.isEmpty { SKTexture.preload(fresh) {} }

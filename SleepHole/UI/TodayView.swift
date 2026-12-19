@@ -614,8 +614,9 @@ struct NightView: View {
         .onShake {
             model.shakeBeforeConfirm()
             // resting (13k): the confirm panel is not on screen, so its own shake handler is not listening – a shake
-            // still confirms getting up once that is open (`confirm()` itself refuses a shake before that)
-            if model.rest.resting { _ = model.confirm() }
+            // still confirms getting up once that is open (`confirm()` itself refuses a shake before that).
+            // Hidden (another tab, 15j): the body is no longer re-evaluated each second, so the ConfirmPanel may be absent
+            if model.rest.resting || !visible { _ = model.confirm() }
         }
         .onChange(of: confirmAbandon || soundSheet || confirmPause || confirmReroll) { _, open in
             model.rest.nightDialogOpen = open

@@ -28,6 +28,11 @@ public enum Seasons {
         return NightKey(date: date, calendar: g)
     }
 
+    /// The same day with a prepared Gregorian calendar (its time zone is the one to read) – no calendar is built per call.
+    public static func day(of date: Date, gregorian: Calendar) -> NightKey {
+        NightKey(date: date, calendar: gregorian)
+    }
+
     private static func md(_ day: NightKey) -> Int { day.month * 100 + day.day }
     private static func code(_ p: (month: Int, day: Int)) -> Int { p.month * 100 + p.day }
 

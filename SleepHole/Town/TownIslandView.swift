@@ -64,18 +64,22 @@ struct TownIslandView: View {
         var craneDrawn = crane == nil
         for s in island.sprites {
             if !craneDrawn, s.layer == .object, let crane, let craneFrame {
-                drawImage(&gc, String(format: "o-crane-%02d", crane.1), in: rect(craneFrame), reveal: 1)
+                drawImage(&gc, String(format: "o-crane-%02d", crane.1), in: rect(craneFrame), reveal: 1, crane: true)
                 craneDrawn = true
             }
             drawImage(&gc, s.spriteId, in: rect(s.frame), reveal: s.reveal)
         }
         if !craneDrawn, let crane, let craneFrame {
-            drawImage(&gc, String(format: "o-crane-%02d", crane.1), in: rect(craneFrame), reveal: 1)
+            drawImage(&gc, String(format: "o-crane-%02d", crane.1), in: rect(craneFrame), reveal: 1, crane: true)
         }
     }
 
-    private func drawImage(_ gc: inout GraphicsContext, _ id: String, in r: CGRect, reveal: Double) {
-        guard let image = sprites.image(for: id) else { return }
+    /// Tonight's crane is never snowy (owner 2026-12-18, 15d2): always the summer picture, whatever set the island uses.
+    static func craneImage(_ sprites: SpriteLibrary, _ id: String) -> UIImage? { ConstructionSite.summerImage(sprites, id) }
+
+    private func drawImage(_ gc: inout GraphicsContext, _ id: String, in r: CGRect, reveal: Double, crane: Bool = false) {
+        // tonight's construction is never snowy (15d2); the rest of the island follows the current set
+        guard let image = crane ? Self.craneImage(sprites, id) : sprites.image(for: id) else { return }
         if reveal < 1 {
             var clipped = gc
             clipped.clip(to: Path(CGRect(x: r.minX, y: r.maxY - r.height * reveal, width: r.width, height: r.height * reveal)))
