@@ -137,7 +137,12 @@ public enum TownRender {
         }
 
         // Seasonal decorations: the same kind of object, behind the town; never tappable either.
-        for d in TownSeasonal.layout(town: town.layout, decorations: deco, items: seasonal.filter { catalog[$0]?.kind == .seasonal }) {
+        let standing = sprites.filter { $0.layer == .object }.map { (frame: $0.frame, z: $0.zPosition) }
+        let seasonalFrame: (String, Cell) -> SceneRect? = { id, cell in
+            instance(id, catalog, x: Double(cell.col), z: Double(cell.row), z0: 0, layer: .object)?.frame
+        }
+        for d in TownSeasonal.layout(town: town.layout, decorations: deco, items: seasonal.filter { catalog[$0]?.kind == .seasonal },
+                                     occluders: standing, frameOf: seasonalFrame) {
             if let s = instance(d.spriteId, catalog, x: Double(d.cell.col), z: Double(d.cell.row),
                                 z0: Double(d.cell.col + d.cell.row) * 10, layer: .object) { sprites.append(s) }
         }

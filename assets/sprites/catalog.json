@@ -2139,6 +2139,153 @@
   },
   {
     "anchor" : [
+      0.408,
+      0.313
+    ],
+    "file" : "L0\/x-bench.png",
+    "footprint" : [
+      1,
+      1
+    ],
+    "id" : "x-bench",
+    "kind" : "seasonal",
+    "level" : 0,
+    "nameCS" : "Lavička s lucernou",
+    "nameEN" : "Bench with a lantern",
+    "nameSK" : "Lavička s lampášom",
+    "size" : [
+      356,
+      251
+    ]
+  },
+  {
+    "anchor" : [
+      0.376,
+      0.275
+    ],
+    "file" : "L0\/x-nutcrackers.png",
+    "footprint" : [
+      1,
+      1
+    ],
+    "id" : "x-nutcrackers",
+    "kind" : "seasonal",
+    "level" : 0,
+    "nameCS" : "Louskáčci",
+    "nameEN" : "Nutcrackers",
+    "nameSK" : "Luskáčikovia",
+    "size" : [
+      380,
+      286
+    ]
+  },
+  {
+    "anchor" : [
+      0.406,
+      0.318
+    ],
+    "file" : "L0\/x-pines.png",
+    "footprint" : [
+      1,
+      1
+    ],
+    "id" : "x-pines",
+    "kind" : "seasonal",
+    "level" : 0,
+    "nameCS" : "Smrčky se světýlky",
+    "nameEN" : "Pines with lights",
+    "nameSK" : "Smrečky so svetielkami",
+    "size" : [
+      352,
+      248
+    ]
+  },
+  {
+    "anchor" : [
+      0.393,
+      0.308
+    ],
+    "file" : "L0\/x-reindeer.png",
+    "footprint" : [
+      1,
+      1
+    ],
+    "id" : "x-reindeer",
+    "kind" : "seasonal",
+    "level" : 0,
+    "nameCS" : "Sob se saněmi",
+    "nameEN" : "Reindeer with a sleigh",
+    "nameSK" : "Sob so saňami",
+    "size" : [
+      378,
+      270
+    ]
+  },
+  {
+    "anchor" : [
+      0.395,
+      0.297
+    ],
+    "file" : "L0\/x-snowmen.png",
+    "footprint" : [
+      1,
+      1
+    ],
+    "id" : "x-snowmen",
+    "kind" : "seasonal",
+    "level" : 0,
+    "nameCS" : "Sněhuláci",
+    "nameEN" : "Snowmen",
+    "nameSK" : "Snehuliaci",
+    "size" : [
+      365,
+      265
+    ]
+  },
+  {
+    "anchor" : [
+      0.395,
+      0.313
+    ],
+    "file" : "L0\/x-stall.png",
+    "footprint" : [
+      1,
+      1
+    ],
+    "id" : "x-stall",
+    "kind" : "seasonal",
+    "level" : 0,
+    "nameCS" : "Vánoční stánek",
+    "nameEN" : "Christmas stall",
+    "nameSK" : "Vianočný stánok",
+    "size" : [
+      386,
+      274
+    ]
+  },
+  {
+    "anchor" : [
+      0.342,
+      0.234
+    ],
+    "file" : "L0\/x-tree.png",
+    "footprint" : [
+      1,
+      1
+    ],
+    "id" : "x-tree",
+    "kind" : "seasonal",
+    "level" : 0,
+    "nameCS" : "Vánoční stromeček",
+    "nameEN" : "Christmas tree",
+    "nameSK" : "Vianočný stromček",
+    "size" : [
+      417,
+      337
+    ]
+  },
+  {
+    "anchor" : [
       0.422,
       0.338
     ],

@@ -410,7 +410,9 @@ final class AppModel {
         self.settings = settings
         self.window = settings.schedule.window(containing: clock.now, calendar: calendar)
         appliedDateSnow = Seasons.snow(on: seasonDay)                 // 15d: before the first town is built
+        appliedDateDecorated = Seasons.decorated(on: seasonDay)
         snowShown = settings.snowInTown && appliedDateSnow
+        decorationsShown = settings.snowInTown && appliedDateDecorated
         lastSeasonDay = seasonDay
         loadProgress()
         #if DEBUG
@@ -431,8 +433,11 @@ final class AppModel {
         if initialSettings == nil, let lang = Self.launchLanguage() { language = lang }
         resumeActiveNight()
         if let started = active?.startedAt {         // 15d: a relaunch during a night keeps the look of the day it STARTED on
-            appliedDateSnow = Seasons.snow(on: seasonDateOverride ?? Seasons.day(of: started, calendar: calendar))
+            let startedDay = seasonDateOverride ?? Seasons.day(of: started, calendar: calendar)
+            appliedDateSnow = Seasons.snow(on: startedDay)
+            appliedDateDecorated = Seasons.decorated(on: startedDay)
             snowShown = settings.snowInTown && appliedDateSnow          // the town is built right below
+            decorationsShown = settings.snowInTown && appliedDateDecorated
         }
         if DevArgs.list.contains("-forgiveNight") { forgiveNight() }
         if DevArgs.list.contains("-revokeForgiveness") { revokeForgiveness() }
@@ -1023,7 +1028,8 @@ final class AppModel {
         let snap = buildSnapshot()
         townSnapshot = snap
         townRender = TownRender.build(snap, catalog: catalog, today: NightKey(date: clock.now, calendar: calendar),
-                                      calendar: calendar, decorations: ownedDecorations())
+                                      calendar: calendar, decorations: ownedDecorations(),
+                                      seasonal: decorationsShown ? TownSeasonal.spriteIds : [])
         townFocus = snap.buildings.last.map { IsoProjection.scenePoint(x: $0.placement.centre.x, z: $0.placement.centre.z) }
         townNewest = snap.buildings.last.map { $0.nightKey.description }
         townVersion += 1
@@ -1449,19 +1455,29 @@ final class AppModel {
     /// screen (a night that starts on 31 January ends snowy); the user's own switch never waits.
     /// Settings shows the "Snow in the town" switch while it is true (also with the switch off, so the snow can be turned back on).
     private(set) var appliedDateSnow = false
+    /// 15f: the Christmas decorations (20 Dec – 6 Jan) stand on the grass behind the town: the switch AND the decorated days.
+    private(set) var decorationsShown = false
+    /// The decorated-days part of `decorationsShown` as it was last applied (waits for the end of a night like `appliedDateSnow`).
+    private(set) var appliedDateDecorated = false
     @ObservationIgnored private var lastSeasonDay: NightKey?
     /// Called synchronously when `snowShown` changes, before the town is rebuilt – the app points the sprite library at the
     /// right set there, so no view draws the old set in between.
     @ObservationIgnored var snowSink: ((Bool) -> Void)?
 
-    /// Recomputes `snowShown`; rebuilds the town (new `townVersion`) when it changed.
+    /// Recomputes `snowShown` and `decorationsShown`; rebuilds the town (new `townVersion`) when either changed.
     func refreshSeason() {
         lastSeasonDay = seasonDay
-        if active == nil && shownResult == nil { appliedDateSnow = Seasons.snow(on: seasonDay) }
+        if active == nil && shownResult == nil {
+            appliedDateSnow = Seasons.snow(on: seasonDay)
+            appliedDateDecorated = Seasons.decorated(on: seasonDay)
+        }
         let now = settings.snowInTown && appliedDateSnow
-        guard now != snowShown else { return }
+        let decorated = settings.snowInTown && appliedDateDecorated
+        guard now != snowShown || decorated != decorationsShown else { return }
+        let snowChanged = now != snowShown
         snowShown = now
-        snowSink?(now)
+        decorationsShown = decorated
+        if snowChanged { snowSink?(now) }
         rebuildTown()
     }
 
@@ -1732,7 +1748,8 @@ final class AppModel {
         if dayStamp != today { dayStamp = today }
         // 15d: one comparison a second – the season day changed, or a date change that waited for the end of a night
         let season = seasonDay
-        if season != lastSeasonDay || (active == nil && shownResult == nil && appliedDateSnow != Seasons.snow(on: season)) {
+        if season != lastSeasonDay || (active == nil && shownResult == nil
+            && (appliedDateSnow != Seasons.snow(on: season) || appliedDateDecorated != Seasons.decorated(on: season))) {
             refreshSeason()
         }
         applyPendingScheduleIfDue(now: now)
