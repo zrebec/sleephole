@@ -444,6 +444,7 @@ struct SettingsView: View {
                 #if DEBUG                                  // developer tools never ship to testers (TestFlight = Release)
                 Section(L("Developer")) {
                     NavigationLink(L("Plans and proposals")) { PlansView() }.id("developer")
+                    MainThreadSampleRow()
                     NavigationLink(L("Texts")) { TextsView() }
                     NavigationLink(L("Parcel contents")) { BoxContentsView() }
                     NavigationLink(L("Next building")) { NextBuildingView() }

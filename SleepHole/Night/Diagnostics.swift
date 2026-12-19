@@ -56,6 +56,19 @@ final class Diagnostics {
     }
     private(set) var heartbeatInterval: TimeInterval = PowerHeartbeat.baseInterval
     private var lastUsage: UsageSample?
+    #if DEBUG
+    // B65 (15j), Debug only: the stack samples of the main thread a busy beat asks for (at most 4 per night).
+    /// Takes the samples OFF the main thread and hands the track lines to the completion on the main actor (nil = not
+    /// possible here). Tests replace it with a fake that answers at once.
+    var sampleMainThread: (@escaping @MainActor ([String]?) -> Void) -> Void = { done in
+        DispatchQueue.global(qos: .userInitiated).async {
+            let lines = MainThreadSampler.sample()
+            DispatchQueue.main.async { MainActor.assumeIsolated { done(lines) } }
+        }
+    }
+    private(set) var stackSamplesTaken = 0
+    private var lastStackNight: String?
+    #endif
     private var heartbeatTask: Task<Void, Never>?
 
     var isTracking: Bool { record != nil }
@@ -73,6 +86,9 @@ final class Diagnostics {
         setupEndNoted = false
         heartbeatInterval = PowerHeartbeat.interval(timeScale: rec.timeScale)
         lastUsage = readUsage(now())
+        #if DEBUG
+        if lastStackNight != rec.id { stackSamplesTaken = 0; lastStackNight = rec.id }     // a relaunch continues the night's count
+        #endif
         if observesSystem { observeSystem(); startHeartbeat() }
     }
 
@@ -157,6 +173,16 @@ final class Diagnostics {
         let cur = readUsage(now())
         if let prev = lastUsage {
             note("power", PowerHeartbeat.line(prev: prev, cur: cur, context: heartbeatContext(), maxLength: DiagLog.maxValueLength))
+            #if DEBUG
+            if stackSamplesTaken < PowerHeartbeat.maxStackSamplesPerNight, PowerHeartbeat.mainThreadIsBusy(prev: prev, cur: cur) {
+                stackSamplesTaken += 1
+                let rec = record
+                sampleMainThread { [weak self] lines in
+                    guard let self, self.record === rec, let lines else { return }
+                    for line in lines { self.note("stack", line) }
+                }
+            }
+            #endif
         }
         lastUsage = cur
     }

@@ -10,6 +10,9 @@ struct SleepHoleApp: App {
     @State private var model: AppModel
 
     init() {
+        #if DEBUG
+        MainThreadSampler.captureMainThread()          // B65 (15j): the main thread's port, taken on the main thread
+        #endif
         UNUserNotificationCenter.current().delegate = Notifications.foregroundDelegate     // 13ag: the alarm in the foreground
         // SYNC: with an iCloud container among the entitlements SwiftData would switch on CloudKit mirroring by itself
         // (`.automatic`) and refuse to load this store – the town travels as files (`ICloudSyncTransport`), never through
