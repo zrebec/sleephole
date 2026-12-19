@@ -264,9 +264,9 @@ def style_for(entry):
             st.update(plate=0.86)
         if sid == "t-lot":
             st.update(plate=0.80)
-    if kind in ("building", "decoration"):
+    if kind in ("building", "decoration", "seasonal"):
         st.update(roof=True)                          # rule R: roofs (parks have none – rocks, basins keep C's caps)
-    if kind == "decoration":
+    if kind in ("decoration", "seasonal"):
         st.update(band_frac=0.28)                     # small roofs: the band grows to 28 % of the roof's typical depth
     return st
 

@@ -2,8 +2,8 @@ import Foundation
 import Testing
 @testable import SleepCore
 
-/// Build 15, step 15c: where the Christmas decorations stand. The seasonal sprites are not in the catalog yet (step 15f),
-/// so the render tests add stand-in entries to a copy of the real catalog.
+/// Build 15, step 15c: where the Christmas decorations stand. The seasonal sprites joined the real catalog in step 15f; the render tests
+/// still swap in stand-in entries (256 x 256) in a copy of it.
 @Suite struct TownSeasonalTests {
     let real = try! loadRealCatalog()
     let first = NightKey("2026-10-01")!
@@ -15,7 +15,7 @@ import Testing
             CatalogEntry(id: id, level: 0, kind: .seasonal, nameSK: id, nameEN: id, nameCS: nil, footprint: [1, 1],
                          file: "x/\(id).png", fileEN: nil, fileCS: nil, size: [256, 256], anchor: [0.5, 0.2], connects: nil)
         }
-        return Catalog(entries: real.entries + stand)
+        return Catalog(entries: real.entries.filter { $0.kind != .seasonal } + stand)
     }
 
     func town(_ n: Int) -> TownSnapshot {
@@ -169,8 +169,12 @@ import Testing
         let alone = TownRender.build(t, catalog: catalog, today: today, calendar: bratislava, seasonal: ["x-tree"])
         let skipped = TownRender.build(t, catalog: catalog, today: today, calendar: bratislava, seasonal: ["x-bogus", "x-tree"])
         #expect(alone == skipped)
-        // seasonal ids missing from a catalog (before 15f) draw nothing
-        #expect(TownRender.build(t, catalog: real, today: today, calendar: bratislava, seasonal: items) == plain)
+        // the real catalog (since 15f) knows the seven ids: they are drawn; a catalog without them draws nothing
+        let shipped = TownRender.build(t, catalog: real, today: today, calendar: bratislava, seasonal: items)
+        #expect(shipped.sprites.filter { items.contains($0.spriteId) }.count == 7)
+        let without = Catalog(entries: real.entries.filter { $0.kind != .seasonal })
+        #expect(TownRender.build(t, catalog: without, today: today, calendar: bratislava, seasonal: items)
+                == TownRender.build(t, catalog: without, today: today, calendar: bratislava))
     }
 
     // MARK: the catalog kind
@@ -190,5 +194,76 @@ import Testing
         let r = NightResult(key: first, outcome: .complete, buildingId: "x-tree")
         #expect(TownBuilder.build(results: [r], catalog: catalog).buildings.isEmpty)
         #expect(BuildingPicker.candidates(level: 0, catalog: catalog).allSatisfy { $0.kind != .seasonal })
+    }
+
+    // MARK: the shipped sprites (15f)
+
+    @Test func theRealCatalogHoldsExactlyTheSevenChristmasSprites() throws {
+        let seasonal = real.entries.filter { $0.kind == .seasonal }
+        #expect(seasonal.count == 7)
+        #expect(Set(seasonal.map(\.id)) == Set(TownSeasonal.spriteIds))
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("assets")
+        func pngSize(_ url: URL) throws -> [Int] {
+            let d = try Data(contentsOf: url)
+            #expect(d.count > 24 && Array(d.prefix(4)) == [0x89, 0x50, 0x4E, 0x47])
+            func be(_ o: Int) -> Int { (0..<4).reduce(0) { $0 << 8 | Int(d[o + $1]) } }
+            return [be(16), be(20)]
+        }
+        for e in seasonal {
+            #expect(e.level == 0 && e.footprint == [1, 1], "\(e.id)")
+            #expect(!(e.nameSK ?? "").isEmpty && !(e.nameEN ?? "").isEmpty && !(e.nameCS ?? "").isEmpty, "\(e.id) names")
+            let names = ["x-tree": ("Vianočný stromček", "Christmas tree", "Vánoční stromeček"),
+                         "x-snowmen": ("Snehuliaci", "Snowmen", "Sněhuláci"),
+                         "x-stall": ("Vianočný stánok", "Christmas stall", "Vánoční stánek"),
+                         "x-reindeer": ("Sob so saňami", "Reindeer with a sleigh", "Sob se saněmi"),
+                         "x-bench": ("Lavička s lampášom", "Bench with a lantern", "Lavička s lucernou"),
+                         "x-pines": ("Smrečky so svetielkami", "Pines with lights", "Smrčky se světýlky"),
+                         "x-nutcrackers": ("Luskáčikovia", "Nutcrackers", "Louskáčci")][e.id]!
+            #expect(e.nameSK == names.0 && e.nameEN == names.1 && e.nameCS == names.2, "\(e.id) names")
+            #expect(try pngSize(root.appendingPathComponent("sprites/\(e.file)")) == e.size, "\(e.id) plain")
+            #expect(try pngSize(root.appendingPathComponent("sprites-snow/\(e.file)")) == e.size, "\(e.id) snowy")
+        }
+        for level in 1...4 { #expect(real.buildable(level: level).allSatisfy { $0.kind != .seasonal }) }
+    }
+
+    @Test func theTwelveParcelDecorationsStandOnTheSameCellsWithAndWithoutTheChristmasOnes() {
+        let t = town(30)
+        let today = first.adding(days: 30, calendar: bratislava)
+        let owned = parcel
+        let plain = TownRender.build(t, catalog: real, today: today, calendar: bratislava, decorations: owned)
+        let xmas = TownRender.build(t, catalog: real, today: today, calendar: bratislava, decorations: owned, seasonal: items)
+        func parcels(_ m: TownRenderModel) -> [SpriteInstance] {
+            m.sprites.filter { $0.spriteId.hasPrefix("d-") }
+        }
+        #expect(parcels(plain).count == 12 && parcels(plain) == parcels(xmas))
+        #expect(xmas.sprites.filter { items.contains($0.spriteId) }.count == 7)
+        #expect(xmas.sprites.filter { !items.contains($0.spriteId) }.map(\.position) == plain.sprites.map(\.position))
+    }
+
+    /// The review of 15f: in a grown town with tall buildings the decorations must not stand behind them.
+    @Test func theyAreNotHiddenBehindTheTallBuildingsOfAGrownTown() {
+        let tall = (1...4).flatMap { real.buildable(level: $0) }.filter { $0.footprint == [2, 2] || $0.footprint == [1, 1] }
+        for n in [45, 70, 100, 150] {
+            let results = (0..<n).map {
+                NightResult(key: first.adding(days: $0, calendar: bratislava), outcome: .complete, buildingId: tall[($0 * 7) % tall.count].id)
+            }
+            let t = TownBuilder.build(results: results, catalog: real)
+            let today = first.adding(days: n, calendar: bratislava)
+            let plain = TownRender.build(t, catalog: real, today: today, calendar: bratislava)
+            let xmas = TownRender.build(t, catalog: real, today: today, calendar: bratislava, seasonal: items)
+            let standing = plain.sprites.filter { $0.layer == .object }.map { (frame: $0.frame, z: $0.zPosition) }
+            let placed = xmas.sprites.filter { items.contains($0.spriteId) }
+            #expect(placed.count == 7, "n=\(n)")
+            for s in placed {
+                let cell = IsoProjection.cell(at: s.position)
+                let h = TownSeasonal.hidden(s.spriteId, cell, standing) { id, c in
+                    let e = real[id]!
+                    return SpriteInstance(spriteId: id, position: IsoProjection.scenePoint(x: Double(c.col), z: Double(c.row)),
+                                          anchor: e.anchor, size: e.size.map(Double.init), zPosition: 0, layer: .object, reveal: 1, buildingIndex: nil).frame
+                }
+                #expect(h <= 0.5, "n=\(n) \(s.spriteId) at \(cell) hidden \(h)")
+            }
+        }
     }
 }

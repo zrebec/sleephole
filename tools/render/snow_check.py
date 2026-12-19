@@ -8,9 +8,9 @@ Normally run by tools/render/make_snow.sh. Needs numpy, scipy, Pillow and tools/
 analysis masks it writes say where the roofs, crowns, frames, signs and road surfaces are; the gates measure the
 painted pixels against the shipped ones there).
 
-  G0  the renderer with SNOW_PASSES unset: catalog.json equal to the shipped one (every id), and the 238 PNGs equal
+  G0  the renderer with SNOW_PASSES unset: catalog.json equal to the shipped one (every id), and the 245 PNGs equal
       to assets/sprites up to the GPU noise the unchanged renderer shows between two runs (<= NOISE_PX pixels a file)
-  G1  238 / 238 twins, equal pixel size, no catalog.json in the snowy folder
+  G1  245 / 238 twins, equal pixel size, no catalog.json in the snowy folder
   G2  no new opaque pixel on an outermost row / column that is empty in summer; new opaque pixels <= 8 px from the
       summer silhouette
   G3  sign variants: outside the sign area (variant vs Slovak, dilated 4 px) the snowy variant equals the snowy Slovak
@@ -102,7 +102,7 @@ def g0(args, cat, t):
     worst = max(diffs)[0] if diffs else 0
     ok = not cat_bad and all(0 <= n <= NOISE_PX for n, _ in diffs)
     t.add("G0", ok, f"catalog: {len(ship) - len(cat_bad)}/{len(ship)} entries equal{' – differ: ' + ', '.join(cat_bad[:8]) if cat_bad else ''}\n"
-          f"PNGs: {238 - len(diffs)}/238 pixel-identical, {len(diffs)} differ by GPU noise only "
+          f"PNGs: {245 - len(diffs)}/245 pixel-identical, {len(diffs)} differ by GPU noise only "
           f"(max {worst} px in a file, limit {NOISE_PX}; the unchanged renderer differs from itself the same way)")
 
 
@@ -331,7 +331,7 @@ def g9(args, cat, t):
                     str(prev_a["painter"]) == str(cur_a["painter"])
                 (noisy if ci != pi else wrong if same_painter else changed).append(f)
         ok_b = not wrong
-        b_txt = (f"vs the previous full run: {ident}/238 byte-identical; {len(noisy)} differ because their passes "
+        b_txt = (f"vs the previous full run: {ident}/245 byte-identical; {len(noisy)} differ because their passes "
                  f"differ (GPU noise of the renderer){': ' + ', '.join(os.path.basename(x) for x in noisy[:6]) if noisy else ''}; "
                  + (f"{len(changed)} with byte-identical inputs differ because snow_compose.py changed since that run "
                     f"(not comparable – the next full run compares them); " if changed else "")
