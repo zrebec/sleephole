@@ -27352,6 +27352,28 @@
           }
         }
       }
+    },
+    "Sample the main thread now": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sample the main thread now"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vzorkovať hlavné vlákno teraz"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vzorkovat hlavní vlákno teď"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

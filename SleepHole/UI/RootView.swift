@@ -57,6 +57,9 @@ struct RootView: View {
         .onChange(of: model.townRequest) { _, _ in tab = 1 }
         .onChange(of: model.notificationsRequest) { _, _ in tab = 3 }     // the warning triangle on Today (no animation!)
         .onAppear { model.settings.theme.apply(); Self.solidTabBar() }
+        #if DEBUG
+        .onChange(of: tab, initial: true) { _, t in model.debugSelectedTab = UIContextNote.tabName(t) }      // B65: for the track at a lock
+        #endif
         .task {
             // dev aid (see AppModel.applyLaunchArguments): `-thenTab 1|island|abandon`
             let a = DevArgs.list

@@ -68,6 +68,30 @@ enum PowerHeartbeat {
     }
 
     private static func oneDecimal(_ x: Double) -> String { String(format: "%.1f", x) }
+
+    #if DEBUG
+    // B65 (15j), Debug builds only: when the main thread alone burns more than this share of the time between two beats
+    // (a normal beat is 5 – 12 s of 1 800 s = 0.3 – 0.7 %), the beat takes stack samples of it.
+    static let mainThreadShareThreshold = 0.04
+    /// At most this many stack samplings per night.
+    static let maxStackSamplesPerNight = 4
+
+    /// The main thread's CPU seconds between two readings; nil when there is no previous reading, or the main thread
+    /// is missing in either of them (the reading could not be taken).
+    static func mainThreadCPU(prev: UsageSample?, cur: UsageSample) -> TimeInterval? {
+        guard let prev,
+              let id = cur.threads.first(where: { $0.value.name == "main" })?.key,
+              let before = prev.threads[id] else { return nil }
+        return max(0, cur.threads[id]!.cpu - before.cpu)
+    }
+
+    /// True when the main thread's CPU between `prev` and `cur` is above `mainThreadShareThreshold` of the real time.
+    static func mainThreadIsBusy(prev: UsageSample?, cur: UsageSample) -> Bool {
+        guard let prev, let cpu = mainThreadCPU(prev: prev, cur: cur) else { return false }
+        let real = cur.at.timeIntervalSince(prev.at)
+        return real > 0 && cpu > mainThreadShareThreshold * real
+    }
+    #endif
 }
 
 /// The thin reader: mach / rusage calls, no logic. Called on the main actor, so `mach_thread_self()` is the main thread.

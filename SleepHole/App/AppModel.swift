@@ -1083,6 +1083,11 @@ final class AppModel {
     /// Settings → Guide: the replayed guide is open. A plain UI flag (never stored, backed up or synced) that lives here
     /// because a language switch rebuilds Settings (`.id(lang)`) and would reset a `@State` there (B40).
     var showGuideReplay = false
+    #if DEBUG
+    /// B65 (15j): the selected tab, mirrored from `RootView` for the track's `ui` line at a lock. Never observed: no view
+    /// redraws because of it.
+    @ObservationIgnored var debugSelectedTab = "today"
+    #endif
     // Unsaved Settings drafts (L5): plain UI state (never stored, backed up or synced) that lives here because a language
     // switch rebuilds Settings (`.id(lang)`) and would reset a `@State` there – cleared when saved or cancelled.
     var scheduleDraft: Schedule?
@@ -2838,6 +2843,9 @@ final class AppModel {
     /// the app right after, and the track must hold what happened up to there.
     func diagFromMonitor(_ k: String, _ v: String) {
         diag.note(k, v)
+        #if DEBUG
+        if k == "life", v == "data=locked" { diag.note("ui", uiContextText()) }      // B65: what was in front at a lock
+        #endif
         if k == "life", v == "background" { diag.flush() }
     }
 

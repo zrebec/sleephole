@@ -423,6 +423,16 @@ private struct NightFitKey: PreferenceKey {
     }
 }
 
+/// B65 (15j): the night screen's one-second clock. While `running` it ticks every second from now; otherwise it holds ONE
+/// entry (now), so nothing is evaluated until the screen is visible again – and then the first entry is the current time.
+struct NightClock: TimelineSchedule {
+    var running: Bool
+
+    func entries(from start: Date, mode: TimelineScheduleMode) -> AnySequence<Date> {
+        running ? AnySequence(sequence(first: start) { $0.addingTimeInterval(1) }) : AnySequence([start])
+    }
+}
+
 struct NightView: View {
     @Environment(AppModel.self) private var model
     @State private var confirmAbandon = false
@@ -438,6 +448,18 @@ struct NightView: View {
     @State private var room: CGFloat = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
+    /// B65 (15j): the night screen does no work while nobody can see it – the Today tab is not selected, the app is not
+    /// active or the rest screen covers it. `onScreen` follows the tab (like `TownTab`).
+    @State private var onScreen = true
+    /// False while hidden and for the first moments after a return: the bars jump to the current value instead of sliding
+    /// from the stale one (the first tick after a return carries the whole gap).
+    @State private var settled = false
+    @Environment(\.scenePhase) private var scenePhase
+
+    /// The ticking clock runs only while the screen is visible (Reduce Motion does not stop the clock).
+    private var visible: Bool {
+        SnowfallView.isAnimating(resting: model.rest.resting, onScreen: onScreen, scenePhase: scenePhase, reduceMotion: false)
+    }
 
     /// The floating tab bar covers the bottom of the screen; the last control must end above it.
     private func refit() {
@@ -462,7 +484,7 @@ struct NightView: View {
         if model.rest.resting {
             Color.black.ignoresSafeArea()
         } else {
-        TimelineView(.periodic(from: .now, by: 1)) { ctx in
+        TimelineView(NightClock(running: visible)) { ctx in
             let now = ctx.date
             if let rec = model.active {
                 let total = rec.wake.timeIntervalSince(rec.startedAt ?? rec.bedtime)
@@ -481,7 +503,7 @@ struct NightView: View {
                             .font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.center)
                         BuddyView(state: .asleep).frame(width: 138)         // the cat never judges
                     } else if rec.isNap {
-                        NapResting(progress: progress, buddy: model.buddyState(at: now))
+                        NapResting(progress: progress, buddy: model.buddyState(at: now), visible: visible, barAnimated: visible && settled)
                         if let graceEnds = model.graceEnds, graceEnds > now {
                             SetupCountdown(kind: .nap, left: Int(graceEnds.timeIntervalSince(now).rounded(.up)), graceEnds: graceEnds)
                         } else {
@@ -491,7 +513,7 @@ struct NightView: View {
                     } else {
                         let pauseEnds = model.pauseEnds(at: now)
                         ConstructionSite(buildingId: rec.buildingId, progress: progress, resting: pauseEnds != nil,
-                                         buddy: model.buddyState(at: now), startedAt: rec.startedAt)
+                                         buddy: model.buddyState(at: now), startedAt: rec.startedAt, visible: visible, barAnimated: visible && settled)
                             .id(rec.buildingId)
                             .transition(.opacity)
                             .animation(reduceMotion ? nil : .easeInOut(duration: Motion.t(0.5)), value: rec.buildingId)
@@ -582,8 +604,13 @@ struct NightView: View {
         }
         }
         }
-        .background { if !model.rest.resting { NightSky() } }
+        .background { if !model.rest.resting { NightSky(visible: visible) } }
         .preferredColorScheme(.dark)
+        .onAppear { onScreen = true }
+        .onDisappear { onScreen = false }
+        .task(id: visible) {
+            if visible { try? await Task.sleep(for: .seconds(1.5)); if !Task.isCancelled { settled = true } } else { settled = false }
+        }
         .onShake {
             model.shakeBeforeConfirm()
             // resting (13k): the confirm panel is not on screen, so its own shake handler is not listening – a shake
@@ -731,6 +758,10 @@ struct NightView: View {
 struct NapResting: View {
     let progress: Double
     var buddy: BuddyState = .asleep
+    /// B65: false = nobody can see the screen, the pulse and the bar's animation stop.
+    var visible = true
+    /// False for a moment after a return: the bar then jumps instead of sliding from the stale value.
+    var barAnimated = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var dimmed = false
 
@@ -739,11 +770,17 @@ struct NapResting: View {
             BuddyView(state: buddy).frame(width: 180)
             Text(L("Nap")).font(.headline).foregroundStyle(.yellow)
                 .opacity(dimmed ? 0.5 : 1)
-                .onAppear {                                  // a slow implicit pulse – no timeline
-                    guard !reduceMotion else { return }
-                    withAnimation(.easeInOut(duration: Motion.t(2.5)).repeatForever(autoreverses: true)) { dimmed = true }
+                .onChange(of: visible, initial: true) { _, v in           // a slow implicit pulse – no timeline; only while visible
+                    if v {
+                        guard !reduceMotion else { return }
+                        withAnimation(.easeInOut(duration: Motion.t(2.5)).repeatForever(autoreverses: true)) { dimmed = true }
+                    } else {
+                        var t = Transaction()
+                        t.disablesAnimations = true
+                        withTransaction(t) { dimmed = false }               // stops the repeat
+                    }
                 }
-            ProgressView(value: progress).progressViewStyle(ThickProgressStyle(title: L("Nap progress"))).frame(maxWidth: 240)
+            ProgressView(value: progress).progressViewStyle(ThickProgressStyle(title: L("Nap progress"), animated: visible && barAnimated)).frame(maxWidth: 240)
         }
     }
 }
@@ -757,6 +794,8 @@ struct ThickProgressStyle: ProgressViewStyle {
     /// 13z: colours of the fill and the track; the defaults are the night screen's look (yellow on a soft white track).
     var fill: Color = .yellow.opacity(0.8)
     var track: Color = .white.opacity(0.18)
+    /// B65 (15j): false while nobody can see the bar – no implicit animation is started then.
+    var animated = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// The spoken value, e.g. "42 %" – the locale's own percent format (sk / cs write a space before the sign).
@@ -779,7 +818,7 @@ struct ThickProgressStyle: ProgressViewStyle {
             }
         }
         .frame(height: Self.height)
-        .animation(reduceMotion ? nil : .linear(duration: 0.9), value: f)
+        .animation(reduceMotion || !animated ? nil : .linear(duration: 0.9), value: f)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(title)
         .accessibilityValue(Self.percentText(configuration.fractionCompleted))
@@ -823,6 +862,9 @@ struct ConstructionSite: View {
     /// The sleep buddy beside the site (nil = none). It sits OUTSIDE the timeline below, so the 20 fps crane
     /// does not re-draw it, and it scales with the site in the compact morning layout.
     var buddy: BuddyState?
+    /// B65 (15j): false = nobody can see the site (another tab, the app not active): the crane's timeline is paused.
+    var visible = true
+    var barAnimated = true
     static let frames = 16
     static let stageSize = CGSize(width: 320, height: 260)
     static let buddyWidth: CGFloat = 110
@@ -833,7 +875,10 @@ struct ConstructionSite: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var scaffoldReveal: Double
 
-    init(buildingId: String, progress: Double, resting: Bool = false, buddy: BuddyState? = nil, startedAt: Date? = nil) {
+    init(buildingId: String, progress: Double, resting: Bool = false, buddy: BuddyState? = nil, startedAt: Date? = nil,
+         visible: Bool = true, barAnimated: Bool = true) {
+        self.visible = visible
+        self.barAnimated = barAnimated
         self.buildingId = buildingId
         self.progress = progress
         self.resting = resting
@@ -897,7 +942,7 @@ struct ConstructionSite: View {
     }
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 0.05, paused: reduceMotion)) { ctx in
+        TimelineView(.animation(minimumInterval: 0.05, paused: reduceMotion || !visible)) { ctx in
             let t = ctx.date.timeIntervalSinceReferenceDate
             let frame = (resting || reduceMotion) ? 0 : Int(t / Self.frameDuration) % Self.frames
             let breath = reduceMotion ? 0.5 : (1 + sin(t * 2 * .pi / 4)) / 2   // 0…1, 4 s period; still: the middle
@@ -931,7 +976,7 @@ struct ConstructionSite: View {
                     .opacity(0.45 + 0.55 * breath)
                     .scaleEffect(0.97 + 0.06 * breath)
                 ProgressView(value: shownProgress)
-                    .progressViewStyle(ThickProgressStyle(title: L("Night progress")))
+                    .progressViewStyle(ThickProgressStyle(title: L("Night progress"), animated: visible && barAnimated))
                     .frame(maxWidth: 260)
             }
             .frame(maxWidth: .infinity)
@@ -956,6 +1001,8 @@ struct ConstructionSite: View {
 
 /// Calm night background: deep blue gradient with a few softly twinkling stars.
 struct NightSky: View {
+    /// B65 (15j): false = nobody can see the sky, the twinkling stops.
+    var visible = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private struct Star { let x, y, size, phase: Double }
     private static let stars: [Star] = {
@@ -967,7 +1014,7 @@ struct NightSky: View {
     }()
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 0.1, paused: reduceMotion)) { ctx in
+        TimelineView(.animation(minimumInterval: 0.1, paused: reduceMotion || !visible)) { ctx in
             let t = reduceMotion ? 0 : ctx.date.timeIntervalSinceReferenceDate     // still: a fixed phase
             Canvas { gc, size in
                 for s in Self.stars {
