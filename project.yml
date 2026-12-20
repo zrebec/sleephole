@@ -12,9 +12,9 @@ packages:
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "1.1"
-    # every upload to App Store Connect / TestFlight needs a higher CURRENT_PROJECT_VERSION (builds 1 to 13 are uploaded; 1.0 (10) is approved, so builds 13 and 14 go up as 1.1)
-    CURRENT_PROJECT_VERSION: "14"
+    MARKETING_VERSION: "1.2"
+    # every upload to App Store Connect / TestFlight needs a higher CURRENT_PROJECT_VERSION (builds 1 to 14 are uploaded; 1.0 (10) is approved, builds 13 and 14 went up as 1.1, build 15 – the Christmas update – as 1.2)
+    CURRENT_PROJECT_VERSION: "15"
 targets:
   SleepHole:
     type: application
