@@ -1,9 +1,9 @@
 # tools/promo – SleepHole promo video (X / YouTube)
 
-Deterministic motion-graphics renderer: dark-blue sleepy look, real build-13 screenshots in the drawn phone frame of
+Deterministic motion-graphics renderer: dark-blue sleepy look, real app screenshots in the drawn phone frame of
 `tools/store/compose.py` (imported, not modified), the app's own isometric sprites, a synthesised ambient bed
 (numpy) plus the app's `fx_*.caf` sounds, two-pass `loudnorm` (about -16 LUFS, TP below -1.5 dB). Everything on screen is
-text, so it works muted. Texts: `copy.json`, keyed by language (add `sk` / `cs` blocks, no code change).
+text, so it works muted. Texts: `copy.json`, keyed by language (`en`, `sk`; add a `cs` block, no code change). The signs on the sprites follow `--lang`.
 
 ```
 python3 tools/promo/make_promo.py --format landscape --lang en --shots build/store/raw-2026-11/en/large --out build/promo --thumb
@@ -31,4 +31,4 @@ Inputs: screenshots `01-town 03-night 04-morning 05-stats 07-today-evening 08-so
 | 24.6-27.8 | Phone: 01-town | Your nights become a town. / Every finished night adds a building. |
 | 27.6-33.0 | Three phones (vertical: a fan, postcard phone big in front): 05-stats, 12-postcard, 08-sounds | Streaks & stats / 30 postcards – almost all backed by a real study / Rain, noise or a sound story |
 | 32.8-35.6 | Promise | No account. No ads. No tracking. |
-| 35.4-44.0 | Call to action, fade out 43.1-44.0 | Join the free beta on TestFlight / departures.to/apps/23674 / English · Slovenčina · Čeština |
+| 35.4-44.0 | Call to action, fade out 43.1-44.0 | Free on the App Store / Search for SleepHole / English · Slovenčina · Čeština |

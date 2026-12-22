@@ -21,3 +21,8 @@ Needs Pillow + numpy and the macOS font Avenir Next.
 
 Raw screenshots: plain simulator screenshots of the app (`build/store/<locale>/<large|medium>/`, git-ignored),
 named `01-town`, `02-today`, `03-night`, `04-morning`, `05-stats`, `07-today-evening`, `08-sounds`, `12-postcard` (.png).
+
+## In-App Event images
+
+`python3 tools/store/event.py --sprites <snowy sprites dir with L0..L4> --out build/store/event-snow` writes
+`event-card.png` (1920x1080) and `event-details.png` (1080x1920), RGB, no text / logo / phone frame / Christmas decorations.

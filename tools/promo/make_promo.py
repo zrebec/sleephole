@@ -30,6 +30,7 @@ import panorama as pano  # noqa: E402  (glow, paste_clip)
 FFMPEG = "/opt/homebrew/bin/ffmpeg" if os.path.exists("/opt/homebrew/bin/ffmpeg") else "ffmpeg"
 FPS = 30
 SPRITES = os.path.join(ROOT, "assets", "sprites")
+SIGNS = "en"   # sprite sign language; "sk" = the default files
 AUDIO = os.path.join(ROOT, "assets", "audio")
 ICON = os.path.join(ROOT, "SleepHole", "Resources", "Assets.xcassets", "AppIcon.appiconset", "icon-1024.png")
 HEAVY, BOLD, MEDIUM = C.HEAVY, C.BOLD, C.MEDIUM
@@ -246,8 +247,8 @@ def phone_tile(shot_path, height):
 
 def load_sprite(cat, sid, tint, k):
     path = os.path.join(SPRITES, cat[sid]["file"])
-    var = path[:-4] + ".en.png"
-    if os.path.exists(var):
+    var = path[:-4] + "." + SIGNS + ".png"
+    if SIGNS != "sk" and os.path.exists(var):
         path = var
     im = Image.open(path).convert("RGBA")
     arr = np.asarray(im).astype(np.float32)
@@ -963,8 +964,9 @@ def thumbnail(fm, copy, out_path):
     blit(img, cx["ph"]["town"], 1665, 520, 1.0, angle=-3)
     ic = make_icon(190)
     blit(img, ic, 200, 150, 1.0)
-    items = [("SleepHole", fnt(HEAVY, 150), CREAM, 0), ("Sleep on time.", fnt(HEAVY, 78), SUBC, 10),
-             ("Grow a town.", fnt(HEAVY, 78), SUBC, 4)]
+    sub = copy["thumb"]["sub"].split("\n")
+    items = [(copy["thumb"]["title"], fnt(HEAVY, 150), CREAM, 0)]
+    items += [(line, fnt(HEAVY, 78), SUBC, 10 if i == 0 else 4) for i, line in enumerate(sub)]
     ti, tw, th = text_tile(items, "l")
     blit(img, ti, 90 - TP + ti.width / 2 + 40, 520 - 40 + ti.height / 2 - 120, 1.0)
     fo = fnt(HEAVY, 48)
@@ -999,6 +1001,8 @@ def main():
     os.makedirs(os.path.join(out, "frames"), exist_ok=True)
     fm = Fmt(a.format)
     copy = json.load(open(os.path.join(HERE, "copy.json"), encoding="utf-8"))[a.lang]
+    global SIGNS
+    SIGNS = a.lang
     CTX.update(build_ctx(fm, a.lang, shots, copy))
     build_text(fm, copy)
     tag = "16x9" if not fm.vertical else "9x16"

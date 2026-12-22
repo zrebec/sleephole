@@ -17,10 +17,34 @@
     },
     "promise": {"headline": "No account.\nNo ads.\nNo tracking."},
     "cta": {
-      "headline": "Join the free beta\non TestFlight",
-      "link": "departures.to/apps/23674",
+      "headline": "Free on the\nApp Store",
+      "link": "Search for SleepHole",
       "langs": "English · Slovenčina · Čeština"
     },
-    "thumb": {"title": "SleepHole", "sub": "Sleep on time.\nGrow a town.", "pill": "Free beta · TestFlight"}
+    "thumb": {"title": "SleepHole", "sub": "Sleep on time.\nGrow a town.", "pill": "Free · App Store"}
+  },
+  "sk": {
+    "intro": {"title": "SleepHole", "sub": "Choď spať načas. Postav si mesto."},
+    "start": {"headline": "Pred spaním\nzačni stavbu."},
+    "night": {"headline": "Odlož\ntelefón.", "sub": "Stavia sa, kým spíš."},
+    "morning": {"headline": "Ráno je\nbudova hotová."},
+    "grow": {
+      "headline": "Mesto rastie\nnoc čo noc.",
+      "counter": "Noc {n}",
+      "headline2": "Z tvojich nocí\nvzniká mesto.",
+      "sub2": "Každá dokončená noc pridá budovu."
+    },
+    "features": {
+      "stats": "Série a štatistiky",
+      "postcards": "30 pohľadníc – takmer každá s\u00a0overenou štúdiou",
+      "sounds": "Dážď, šum alebo zvukový príbeh"
+    },
+    "promise": {"headline": "Bez účtu.\nBez reklám.\nBez sledovania."},
+    "cta": {
+      "headline": "Zadarmo\nv App Store",
+      "link": "Hľadaj SleepHole",
+      "langs": "English · Slovenčina · Čeština"
+    },
+    "thumb": {"title": "SleepHole", "sub": "Choď spať načas.\nPostav si mesto.", "pill": "Zadarmo · App Store"}
   }
 }
