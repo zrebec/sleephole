@@ -1943,12 +1943,53 @@ final class AppModel {
     }
 
     func acknowledgeResult() {
+        if let rec = shownResult, isReviewDue(after: rec) { reviewRequest += 1 }
         shownResult = nil
         lastReceipt = nil
         levelUp = nil
         newAchievements = []
         finishedWeek = nil
         refresh()
+    }
+
+    // MARK: - App Store rating (1.2.1)
+
+    /// Bumped when a complete night's result is closed and a rating may be asked for; `RootView` shows iOS's own prompt.
+    private(set) var reviewRequest = 0
+    /// UserDefaults only: per device, never in a backup or a sync.
+    static let reviewAtKey = "review.requestedAt", reviewVersionKey = "review.version"
+    static var appVersion: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "" }
+
+    /// Never under tests or with launch arguments (screenshots, developer aids – a Release build sees none).
+    static func reviewAllowedAtLaunch(args: [String] = DevArgs.list,
+                                      underTest: Bool = SystemAlarms.isRunningTests) -> Bool {
+        !underTest && !args.dropFirst().contains { $0.hasPrefix("-") }
+    }
+
+    func isReviewDue(after rec: NightRecord) -> Bool {
+        ReviewRequest.shouldAsk(outcome: rec.outcome, isNap: rec.isNap, isDebug: rec.isDebug,
+                                completeNights: realResults().filter { $0.outcome == .complete }.count,
+                                version: Self.appVersion,
+                                lastAt: defaults.object(forKey: Self.reviewAtKey) as? Date,
+                                lastVersion: defaults.string(forKey: Self.reviewVersionKey), now: clock.now)
+    }
+
+    /// Nothing of the model's own is in the way: no night or nap, no result, guide or parcel opening.
+    var canShowReviewPrompt: Bool {
+        active == nil && shownResult == nil && !needsGuide && !showGuideReplay && openingParcel == nil
+    }
+
+    func noteReviewRequested() {
+        defaults.set(clock.now, forKey: Self.reviewAtKey)
+        defaults.set(Self.appVersion, forKey: Self.reviewVersionKey)
+    }
+
+    // MARK: - links (1.2.1)
+
+    /// The tab a `sleephole://` link selects; nil = ignored (unknown, a night or nap running, onboarding not finished).
+    func tab(for url: URL) -> Int? {
+        guard onboardingDone, active == nil, let link = DeepLink(url: url) else { return nil }
+        return link == .town ? 1 : 0
     }
 
     /// Setup grace of the pending debug night.

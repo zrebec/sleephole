@@ -27484,6 +27484,28 @@
           }
         }
       }
+    },
+    "Rate SleepHole": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rate SleepHole"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohodnotiť SleepHole"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohodnotit SleepHole"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -1,7 +1,9 @@
+import StoreKit
 import SwiftUI
 
 struct RootView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.requestReview) private var requestReview
     /// `-openTab town|settings` (screenshots)
     @State private var tab: Int = {
         switch DevArgs.value(after: "-openTab") {
@@ -24,6 +26,14 @@ struct RootView: View {
         a.backgroundColor = .systemBackground
         UITabBar.appearance().standardAppearance = a
         UITabBar.appearance().scrollEdgeAppearance = a
+    }
+
+    /// A sheet, cover, alert or dialog is up (or no active window): the rating prompt must not land on it.
+    private static var somethingPresented: Bool {
+        let window = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .filter { $0.activationState == .foregroundActive }.flatMap(\.windows).first(where: \.isKeyWindow)
+        guard let root = window?.rootViewController else { return true }
+        return root.presentedViewController != nil
     }
 
     var body: some View {
@@ -57,6 +67,17 @@ struct RootView: View {
         .onChange(of: model.townRequest) { _, _ in tab = 1 }
         .onChange(of: model.notificationsRequest) { _, _ in tab = 3 }     // the warning triangle on Today (no animation!)
         .onAppear { model.settings.theme.apply(); Self.solidTabBar() }
+        .onOpenURL { url in if let t = model.tab(for: url) { tab = t } }
+        // 1.2.1: after the result screen has gone; if it cannot be shown now, it is not recorded as asked
+        .onChange(of: model.reviewRequest) { _, _ in
+            guard AppModel.reviewAllowedAtLaunch() else { return }
+            Task {
+                try? await Task.sleep(for: .seconds(1.5))
+                guard model.canShowReviewPrompt, !Self.somethingPresented else { return }
+                requestReview()
+                model.noteReviewRequested()
+            }
+        }
         #if DEBUG
         .onChange(of: tab, initial: true) { _, t in model.debugSelectedTab = UIContextNote.tabName(t) }      // B65: for the track at a lock
         #endif

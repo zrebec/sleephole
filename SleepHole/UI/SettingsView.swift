@@ -425,6 +425,8 @@ struct SettingsView: View {
                     NavigationLink(L("Credits")) { CreditsView() }.id("about")
                     Button(L("Privacy policy")) { UIApplication.shared.open(AppLinks.privacyPolicy) }
                         .disabled(nightRunning)       // the browser would count as leaving the app
+                    Button(L("Rate SleepHole")) { UIApplication.shared.open(AppLinks.writeReview) }
+                        .disabled(nightRunning)
                     if let expiry = AppExpiry.date {
                         HStack {
                             Text(L("The app works until"))
