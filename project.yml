@@ -12,9 +12,9 @@ packages:
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "1.1"
-    # every upload to App Store Connect / TestFlight needs a higher CURRENT_PROJECT_VERSION (builds 1 to 13 are uploaded; 1.0 (10) is approved, so builds 13 and 14 go up as 1.1)
-    CURRENT_PROJECT_VERSION: "14"
+    MARKETING_VERSION: "1.2.1"
+    # every upload to App Store Connect / TestFlight needs a higher CURRENT_PROJECT_VERSION (builds 1 to 15 are uploaded; 1.0 (10) is approved, builds 13 and 14 went up as 1.1, build 15 – the Christmas update – as 1.2; 16 is 1.2.1)
+    CURRENT_PROJECT_VERSION: "16"
 targets:
   SleepHole:
     type: application
@@ -23,6 +23,9 @@ targets:
       - path: SleepHole
       # whole folder is bundled as "sprites/" (catalog.json + L0…L4) – keep only shippable files in it
       - path: assets/sprites
+        type: folder
+      # build 15: the snowy twin of every sprite, same relative paths → "sprites-snow/" (Debug and Release)
+      - path: assets/sprites-snow
         type: folder
       # audio files go to the bundle root (UNNotificationSound(named:) looks there)
       - path: assets/audio
@@ -46,6 +49,10 @@ targets:
         CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [en, sk, cs]
         UILaunchScreen: {}
+        # 1.2.1: sleephole://town and sleephole://today (the App Store In-App Event's link)
+        CFBundleURLTypes:
+          - CFBundleURLName: sk.zrebec.sleephole
+            CFBundleURLSchemes: [sleephole]
         UIBackgroundModes: [audio]
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIRequiresFullScreen: true

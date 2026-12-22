@@ -68,7 +68,7 @@ import Testing
 
     @Test func ownedInOrderKeepsTheOrderWon() {
         func box(_ id: String, _ minute: Int, _ prize: BoxPrize) -> BoxPurchase {
-            BoxPurchase(id: id, at: Date(timeIntervalSince1970: Double(minute) * 60), nightKey: first, price: 0, seed: 1,
+            BoxPurchase(id: id, at: Date(timeIntervalSince1970: Double(minute) * 60), nightKey: first, price: 400, seed: 1,
                         tableVersion: 1, prize: prize, payout: 0)
         }
         let boxes = [box("c", 3, .collectible(.decoration, id: "decoration-02")),

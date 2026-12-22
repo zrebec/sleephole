@@ -11,8 +11,12 @@ public enum BuddyLine: Hashable, Sendable {
     case waiting(buildingId: String)
     case ruined(buildingId: String, repairsTonight: Bool)
     case streakSafe
+    /// Build 15 (15h): gift parcels wait in Parcels (1 or 2 left today) – leads the day.
+    case gifts(left: Int)
     // tier 2 – bedtime
     case bedtimeSoon(Date)
+    /// Build 15 (15h): 24 – 26 December, every year.
+    case merryChristmas
     // tier 3 – streak
     case week
     case streak(Int)
@@ -40,6 +44,8 @@ public enum BuddyLine: Hashable, Sendable {
     // tier 5 – everyday chatter
     case chatter(Int)
     case tonight
+    /// Build 15 (15h): the town is under snow (and the user keeps the snow on).
+    case snowyTown
 
     /// Number of everyday chatter sentences (`chatter(0..<count)`).
     public static let chatterCount = 7
@@ -49,14 +55,14 @@ public enum BuddyLine: Hashable, Sendable {
 
     public var tier: Int {
         switch self {
-        case .movedIn, .newSight, .newShop, .waiting, .ruined, .streakSafe: 1
-        case .bedtimeSoon, .fullMoonTonight, .newMoonTonight, .longestNight, .shortestNight, .equinox: 2
+        case .movedIn, .newSight, .newShop, .waiting, .ruined, .streakSafe, .gifts: 1
+        case .bedtimeSoon, .merryChristmas, .fullMoonTonight, .newMoonTonight, .longestNight, .shortestNight, .equinox: 2
         case .week, .streak, .newStreak: 3
         case .size, .nextSize, .firstNeighbours, .parks, .library, .museum, .tallest,
              .noFireStation, .noHospital, .noPolice, .noSchool, .noTownHall, .fireStation, .hospital,
              .fullMoonTomorrow, .fullMoonSoon, .owned, .newest, .shopVisit: 4
         case let .catTale(tale, _): tale == .doorstepCat ? 5 : 4
-        case .chatter, .tonight, .moonPhase: 5
+        case .chatter, .tonight, .moonPhase, .snowyTown: 5
         }
     }
 
@@ -174,11 +180,16 @@ public struct BuddyTalkInput: Sendable {
     public var nextBedtime: Date?
     /// The user's hemisphere (a city's latitude < 0, else the region) – decides which solstice is the longest night.
     public var southernHemisphere: Bool
+    /// Build 15 (15h): gifts still to open today (0, 1 or 2) and whether the snow shows – both come from the app
+    /// (the user may have switched the snow off; a gift may already be opened).
+    public var giftsLeft: Int
+    public var snowShown: Bool
 
     public init(now: Date, calendar: Calendar, town: TownSnapshot, lastNight: LastNight?, streak: Int,
                 bestStreak: Int, builtNights: Int, unlockedMaxLevel: Int, nextBedtime: Date?,
-                southernHemisphere: Bool = false) {
+                southernHemisphere: Bool = false, giftsLeft: Int = 0, snowShown: Bool = false) {
         self.southernHemisphere = southernHemisphere
+        self.giftsLeft = giftsLeft; self.snowShown = snowShown
         self.now = now; self.calendar = calendar; self.town = town; self.lastNight = lastNight
         self.streak = streak; self.bestStreak = bestStreak; self.builtNights = builtNights
         self.unlockedMaxLevel = unlockedMaxLevel; self.nextBedtime = nextBedtime
@@ -226,7 +237,9 @@ public enum BuddyTalk {
             case .missed: break
             }
         }
+        if i.giftsLeft > 0 { c.append(.gifts(left: min(i.giftsLeft, 2))) }
         // tier 2
+        if Seasons.christmasGreeting(on: Seasons.day(of: i.now, calendar: i.calendar)) { c.append(.merryChristmas) }
         if let b = i.nextBedtime, b > i.now, b.timeIntervalSince(i.now) <= bedtimeLead { c.append(.bedtimeSoon(b)) }
         // the real sky: tiers 2, 4 and 5
         c += BuddySky.lines(day: today, calendar: i.calendar, southernHemisphere: i.southernHemisphere)
@@ -279,6 +292,7 @@ public enum BuddyTalk {
         for k in 0..<BuddyLine.chatterCount { c.append(.chatter(k)) }
         let soon = i.nextBedtime.map { $0 > i.now && $0.timeIntervalSince(i.now) <= bedtimeLead } ?? false
         if !soon { c.append(.tonight) }
+        if i.snowShown { c.append(.snowyTown) }
         return c
     }
 }
@@ -296,14 +310,17 @@ public struct BuddyBag: Sendable {
     public init() {}
 
     /// A fresh start (Today appears / the app returns): a news line that has not led today leads (tier 1 before
-    /// tier 2, random among equals), otherwise a random available sentence. `ledToday` holds the `newsKey`s that led.
+    /// tier 2, random among equals; unled gift news (build 15) lead before every other news line), otherwise a random available sentence. `ledToday` holds the `newsKey`s that led.
     @discardableResult
     public mutating func open<G: RandomNumberGenerator>(available: [BuddyLine], ledToday: Set<String>,
                                                        using g: inout G) -> BuddyLine? {
         heard = []
         let news = available.filter { $0.isNews && !ledToday.contains($0.newsKey) }
-        let pool: [BuddyLine]
+        var pool: [BuddyLine]
         if let tier = news.map(\.tier).min() { pool = news.filter { $0.tier == tier } } else { pool = available }
+        // build 15 (15h): the day's gifts lead among equal tier-1 news – "it must lead the day"
+        let giftNews = news.filter { if case .gifts = $0 { true } else { false } }
+        if !giftNews.isEmpty { pool = giftNews }
         return show(pool.randomElement(using: &g))
     }
 

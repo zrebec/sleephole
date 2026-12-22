@@ -12,6 +12,7 @@ struct TownSpriteView: UIViewRepresentable {
     var textureProvider: ((String) -> SKTexture?)?     // 13p: textures prepared in the background
     var accessibilityEntries: [TownAccessibility.Entry] = []     // 13e3: the buildings for VoiceOver
     var accessibilitySummary = ""
+    var winter = false                       // 15d: the island's winter palette
     var paused = false                       // 13k: the rest screen stops the town's drawing
     let onTap: (Int?) -> Void
 
@@ -29,6 +30,7 @@ struct TownSpriteView: UIViewRepresentable {
         let scene = TownScene(size: CGSize(width: 400, height: 800))
         scene.imageProvider = imageProvider
         scene.textureProvider = textureProvider
+        scene.winter = winter
         view.presentScene(scene)
         context.coordinator.scene = scene
         context.coordinator.view = view
@@ -125,9 +127,13 @@ struct TownTab: View {
                                    accessibilityEntries: snapshot.map { s in
                                        TownAccessibility.entries(s, name: { b in model.catalog?[b.buildingId]?.instanceName(shopOrdinal: b.shopOrdinal) }, level: { model.catalog?[$0]?.level }) } ?? [],
                                    accessibilitySummary: TownAccessibility.summary(buildings: snapshot?.buildings.count ?? 0),
+                                   winter: model.snowShown,
                                    paused: model.rest.resting || !onScreen || scenePhase != .active,
                                    onTap: { selected = $0.flatMap { snapshot?.buildings[safe: $0]?.nightKey } })
                         .ignoresSafeArea(edges: [.horizontal, .bottom])
+                }
+                if SnowfallView.isPresent(snowShown: model.snowShown) {          // 15e: above the town, below the header
+                    SnowfallView(resting: model.rest.resting, onScreen: onScreen, scenePhase: scenePhase)
                 }
                 header(snapshot)
             }

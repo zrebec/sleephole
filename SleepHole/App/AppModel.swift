@@ -57,6 +57,7 @@ final class AppModel {
                 if changed || settings.usesSync != oldValue.usesSync { sync.noteLocalChange() }
             }
             settings.save()
+            if settings.snowOff != oldValue.snowOff { refreshSeason() }     // 15d: the switch applies at once, night or not
             if active != nil, settings.volume != oldValue.volume {
                 appVolumeNote.change(from: Self.percent(Double(oldValue.volume)), to: Self.percent(Double(settings.volume)))
             }
@@ -82,7 +83,7 @@ final class AppModel {
     private let context: ModelContext
     /// ModelContext does not retain its container – keep it alive as long as the model lives.
     private let container: ModelContainer
-    private let calendar = Calendar.current
+    private let calendar: Calendar            // `Calendar.current`; tests pass another one (a Buddhist one for the season day)
     private let monitor = LifecycleMonitor()
     /// The diagnostic track of the running night / nap (13ab): local only, never through `append` / `save()`.
     let diag = Diagnostics()
@@ -135,6 +136,10 @@ final class AppModel {
     ///                                 running night and close its result / start a pause once the setup is over
     ///   -thenTab buybox               DEBUG only: 5 s after launch (4 s, then the tab opens and 1 s more) buy today's box (with -boxSeed N: that draw seed; needs a
     ///                                 complete night of today – see -seedTodayNight)
+    ///   -seasonDate YYYY-MM-DD        DEBUG only: the season day (snow, decorations, gift days) is this Gregorian date instead of today (build 15)
+    ///   -giftDay                      DEBUG only: today is a gift day (the gift rule reads 24 December 2026; the snow keeps the real day; 15g)
+    ///   -thenTab gift1|gift2|giftopen DEBUG only: 5 s after launch open the Parcels tab and open one / two Christmas gifts and close the opening
+    ///                                 (giftopen: one gift, the opening stays on screen; 15g screenshots)
     ///   -openingAt <seconds>          DEBUG only: freeze the parcel opening's timeline at that moment (0.5 wobble, 1.3 pop, 5 the end; 11b4b)
     ///   -openingStill                 DEBUG only: the parcel opening takes the Reduce Motion path (11b4b)
     ///   -seedCoinRule                 SIMULATOR ONLY, with -seedNights: the seeded nights carry the coin-rule marker (build 14, pay by the
@@ -376,7 +381,9 @@ final class AppModel {
          protectedDataAvailable: @escaping @MainActor () -> Bool = { UIApplication.shared.isProtectedDataAvailable }, defaults: UserDefaults = .standard,
          bootDate: @escaping () -> Date? = { DeviceBoot.date() },
          syncTransport: any SyncTransport = NoSyncTransport(), syncDelay: TimeInterval = 2, syncGuideWait: TimeInterval = 4,
-         syncRetryDelay: @escaping (Int) -> TimeInterval = SyncEngine.standardRetryDelay) {
+         syncRetryDelay: @escaping (Int) -> TimeInterval = SyncEngine.standardRetryDelay,
+         calendar: Calendar = .current) {
+        self.calendar = calendar
         self.context = context
         self.container = context.container
         self.catalog = catalog
@@ -401,7 +408,12 @@ final class AppModel {
         var settings = initialSettings ?? AppSettings.load()
         if initialSettings == nil { Self.applyLaunchArguments(to: &settings, context: context) }
         self.settings = settings
-        self.window = settings.schedule.window(containing: clock.now, calendar: .current)
+        self.window = settings.schedule.window(containing: clock.now, calendar: calendar)
+        appliedDateSnow = Seasons.snow(on: seasonDay)                 // 15d: before the first town is built
+        appliedDateDecorated = Seasons.decorated(on: seasonDay)
+        snowShown = settings.snowInTown && appliedDateSnow
+        decorationsShown = settings.snowInTown && appliedDateDecorated
+        lastSeasonDay = seasonDay
         loadProgress()
         #if DEBUG
         if initialSettings == nil { debugScheduleState = Self.launchScheduleState() }
@@ -409,7 +421,7 @@ final class AppModel {
         if initialSettings == nil, DevArgs.list.contains("-pendingSchedule") {
             var later = self.settings.schedule; later.bedtime = TimeOfDay(23, 0)
             self.settings.pendingSchedule = PendingSchedule(
-                schedule: later, fromNight: NightKey(date: clock.now, calendar: .current).adding(days: 3, calendar: .current))
+                schedule: later, fromNight: NightKey(date: clock.now, calendar: calendar).adding(days: 3, calendar: calendar))
         }
         #endif
         sync.attach(self)
@@ -420,6 +432,13 @@ final class AppModel {
         configureRestScreen()
         if initialSettings == nil, let lang = Self.launchLanguage() { language = lang }
         resumeActiveNight()
+        if let started = active?.startedAt {         // 15d: a relaunch during a night keeps the look of the day it STARTED on
+            let startedDay = seasonDateOverride ?? Seasons.day(of: started, calendar: calendar)
+            appliedDateSnow = Seasons.snow(on: startedDay)
+            appliedDateDecorated = Seasons.decorated(on: startedDay)
+            snowShown = settings.snowInTown && appliedDateSnow          // the town is built right below
+            decorationsShown = settings.snowInTown && appliedDateDecorated
+        }
         if DevArgs.list.contains("-forgiveNight") { forgiveNight() }
         if DevArgs.list.contains("-revokeForgiveness") { revokeForgiveness() }
         tidySystemAlarm(now: clock.now, atLaunch: true)
@@ -942,6 +961,13 @@ final class AppModel {
             (parts.year, parts.month, parts.day) = (y, mo, d)
             now = calendar.date(from: parts) ?? now
         }
+        if let day = seasonDateOverride {       // `-seasonDate`: the cat's season lines follow it
+            var g = Calendar(identifier: .gregorian)
+            g.timeZone = calendar.timeZone
+            var parts = g.dateComponents([.hour, .minute], from: now)
+            (parts.year, parts.month, parts.day) = (day.year, day.month, day.day)
+            now = g.date(from: parts) ?? now
+        }
         #endif
         let south = settings.city.map { $0.place.latitude < 0 }
             ?? Sky.isSouthernRegion(Locale.current.region?.identifier)
@@ -949,7 +975,8 @@ final class AppModel {
             now: now, calendar: calendar, town: town, lastNight: last, streak: streak,
             bestStreak: Progression.bestStreak(results, calendar: calendar, breaks: streakBreaks),
             builtNights: builtNights, unlockedMaxLevel: Progression.unlockedMaxLevel(builtBefore: builtNights),
-            nextBedtime: window.bedtime > now ? window.bedtime : nil, southernHemisphere: south))
+            nextBedtime: window.bedtime > now ? window.bedtime : nil, southernHemisphere: south,
+            giftsLeft: giftsLeft, snowShown: snowShown))
     }
 
     /// Dev aid: `-buddyLine N` opens the buddy's bubble with the N-th available sentence (tier order, modulo the count;
@@ -1001,7 +1028,8 @@ final class AppModel {
         let snap = buildSnapshot()
         townSnapshot = snap
         townRender = TownRender.build(snap, catalog: catalog, today: NightKey(date: clock.now, calendar: calendar),
-                                      calendar: calendar, decorations: ownedDecorations())
+                                      calendar: calendar, decorations: ownedDecorations(),
+                                      seasonal: decorationsShown ? TownSeasonal.spriteIds : [])
         townFocus = snap.buildings.last.map { IsoProjection.scenePoint(x: $0.placement.centre.x, z: $0.placement.centre.z) }
         townNewest = snap.buildings.last.map { $0.nightKey.description }
         townVersion += 1
@@ -1069,6 +1097,11 @@ final class AppModel {
     /// Settings → Guide: the replayed guide is open. A plain UI flag (never stored, backed up or synced) that lives here
     /// because a language switch rebuilds Settings (`.id(lang)`) and would reset a `@State` there (B40).
     var showGuideReplay = false
+    #if DEBUG
+    /// B65 (15j): the selected tab, mirrored from `RootView` for the track's `ui` line at a lock. Never observed: no view
+    /// redraws because of it.
+    @ObservationIgnored var debugSelectedTab = "today"
+    #endif
     // Unsaved Settings drafts (L5): plain UI state (never stored, backed up or synced) that lives here because a language
     // switch rebuilds Settings (`.id(lang)`) and would reset a `@State` there – cleared when saved or cancelled.
     var scheduleDraft: Schedule?
@@ -1386,10 +1419,149 @@ final class AppModel {
                               boxes: boxes(), balance: coins)
     }
 
-    /// The box bought for today, if any.
+    /// The box bought for today, if any (a Christmas gift is never "today's parcel").
     func todaysBox() -> BoxPurchase? {
         let day = boxDay
-        return boxes().last { $0.nightKey == day }
+        return boxes().last { $0.nightKey == day && !Boxes.isGift($0) }
+    }
+
+    // MARK: - the season (build 15)
+
+    /// Debug only: the season day the launch argument `-seasonDate YYYY-MM-DD` names; tests may set it. Always nil in Release
+    /// (`DevArgs.list` is empty there).
+    @ObservationIgnored var seasonDateOverride: NightKey? = AppModel.launchSeasonDate()
+
+    /// `-seasonDate YYYY-MM-DD` → that day (nil for a missing or malformed value).
+    static func launchSeasonDate(args: [String] = DevArgs.list) -> NightKey? {
+        guard let s = DevArgs.value(after: "-seasonDate", in: args) else { return nil }
+        let p = s.split(separator: "-").compactMap { Int($0) }
+        guard p.count == 3, (1...12).contains(p[1]), (1...31).contains(p[2]) else { return nil }
+        return NightKey(year: p[0], month: p[1], day: p[2])
+    }
+
+    /// The day the season rules read (snow, decorations, gift days): the GREGORIAN date in the device's time zone, whatever
+    /// calendar the device uses – never `boxDay`, which is the record key in the device's own calendar. In Debug builds
+    /// `-seasonDate` replaces it.
+    var seasonDay: NightKey {
+        if let seasonDateOverride { return seasonDateOverride }
+        // one Gregorian calendar, rebuilt only when the time zone changes (refresh asks once a second)
+        if seasonCalendar.timeZone != calendar.timeZone {
+            var g = Calendar(identifier: .gregorian)
+            g.timeZone = calendar.timeZone
+            seasonCalendar = g
+        }
+        return Seasons.day(of: clock.now, gregorian: seasonCalendar)
+    }
+
+    @ObservationIgnored private var seasonCalendar: Calendar = {
+        var g = Calendar(identifier: .gregorian); g.timeZone = .gmt; return g
+    }()
+
+    // MARK: - the winter look (15d)
+
+    /// Snow lies in the town and on every sprite: the Settings switch AND the season (1 Dec – 31 Jan by `seasonDay`).
+    /// Stored and observed → the tabs and the sprite library follow it.
+    private(set) var snowShown = false
+    /// The season's part of the look as it was last applied. A change of the DATE waits while a night or its result is on
+    /// screen (a night that starts on 31 January ends snowy); the user's own switch never waits.
+    /// Settings shows the "Snow in the town" switch while it is true (also with the switch off, so the snow can be turned back on).
+    private(set) var appliedDateSnow = false
+    /// 15f: the Christmas decorations (20 Dec – 6 Jan) stand on the grass behind the town: the switch AND the decorated days.
+    private(set) var decorationsShown = false
+    /// The decorated-days part of `decorationsShown` as it was last applied (waits for the end of a night like `appliedDateSnow`).
+    private(set) var appliedDateDecorated = false
+    @ObservationIgnored private var lastSeasonDay: NightKey?
+    /// Called synchronously when `snowShown` changes, before the town is rebuilt – the app points the sprite library at the
+    /// right set there, so no view draws the old set in between.
+    @ObservationIgnored var snowSink: ((Bool) -> Void)?
+
+    /// Recomputes `snowShown` and `decorationsShown`; rebuilds the town (new `townVersion`) when either changed.
+    func refreshSeason() {
+        lastSeasonDay = seasonDay
+        if active == nil && shownResult == nil {
+            appliedDateSnow = Seasons.snow(on: seasonDay)
+            appliedDateDecorated = Seasons.decorated(on: seasonDay)
+        }
+        let now = settings.snowInTown && appliedDateSnow
+        let decorated = settings.snowInTown && appliedDateDecorated
+        guard now != snowShown || decorated != decorationsShown else { return }
+        let snowChanged = now != snowShown
+        snowShown = now
+        decorationsShown = decorated
+        if snowChanged { snowSink?(now) }
+        rebuildTown()
+    }
+
+    // MARK: - the Christmas gifts (15g)
+
+    /// Debug only: Settings → Developer → "Gift day today" (UserDefaults only, never synced, never in Release) and the launch
+    /// argument `-giftDay` make today a gift day for the gift rule alone.
+    static let giftDayKey = "dev.giftDayToday"
+    @ObservationIgnored var giftDayOverride: Bool?
+
+    /// Bumped when the Debug switch changes, so the screens that read `devGiftDay` redraw.
+    private(set) var giftDayTick = 0
+
+    var devGiftDay: Bool {
+        get {
+            _ = giftDayTick
+            #if DEBUG
+            if let giftDayOverride { return giftDayOverride }
+            if DevArgs.list.contains("-giftDay") { return true }
+            if SystemAlarms.isRunningTests && defaults === UserDefaults.standard { return false }   // never the owner's stored switch under tests
+            return defaults.bool(forKey: Self.giftDayKey)
+            #else
+            return false
+            #endif
+        }
+        set {
+            #if DEBUG
+            defaults.set(newValue, forKey: Self.giftDayKey)
+            giftDayTick += 1
+            #endif
+        }
+    }
+
+    /// The day the gift rule reads: the season day, or – with the Debug switch – 24 December 2026.
+    var giftSeasonDay: NightKey {
+        #if DEBUG
+        if devGiftDay { return NightKey(year: 2026, month: 12, day: 24) }
+        #endif
+        return seasonDay
+    }
+
+    /// The record day of the last `refresh(now:)`; it changes only when the day does, so what reads it (the gift card, the
+    /// Parcels badge) redraws at midnight and when the app returns on a new day.
+    private(set) var dayStamp: NightKey?
+
+    /// What the Parcels screen shows about the gifts: nothing while a night or a nap is running (the phone rests; the gifts wait).
+    func giftOffer() -> BoxRules.GiftOffer {
+        _ = dayStamp                                    // observed: the offer is a function of the day (see `refresh(now:)`)
+        guard active == nil else { return .none }
+        let season = giftSeasonDay
+        // an ordinary day: skip the fetch of every parcel record (the tab bar asks on each redraw); the core decides the rest
+        guard Seasons.giftDay(season) || Seasons.giftsAnnounced(on: season) else { return .none }
+        return BoxRules.giftOffer(seasonDay: season, today: boxDay, boxes: boxes())
+    }
+
+    /// Gifts still to open today (0, 1 or 2) – the Parcels tab's badge.
+    var giftsLeft: Int {
+        if case .available(let left) = giftOffer() { return left }
+        return 0
+    }
+
+    /// Opens one gift: re-checks the offer at this very moment, stores the gift under `boxDay` with price 0 and shows the
+    /// opening. Returns nil, writing nothing, in every other case.
+    @discardableResult
+    func openGift(seed: UInt64? = nil) -> BoxPurchase? {
+        guard openingParcel == nil else { return nil }      // a second tap while the first gift is opening
+        guard case .available = giftOffer() else { return nil }
+        let gift = BoxRules.giftPurchase(id: UUID().uuidString, at: clock.now, nightKey: boxDay,
+                                         seed: seed ?? UInt64.random(in: .min ... .max), boxes: boxes(),
+                                         uses: jokerState.uses, calendar: calendar)
+        recordBox(gift)
+        openingParcel = gift
+        return gift
     }
 
     /// Buys today's box: re-checks the offer at this very moment and buys only on `.available`. The seed is random
@@ -1583,6 +1755,14 @@ final class AppModel {
 
     func refresh(now: Date) {
         defer { rest.evaluate() }          // at once when the phase leaves .building or a pause starts
+        let today = NightKey(date: now, calendar: calendar)
+        if dayStamp != today { dayStamp = today }
+        // 15d: one comparison a second – the season day changed, or a date change that waited for the end of a night
+        let season = seasonDay
+        if season != lastSeasonDay || (active == nil && shownResult == nil
+            && (appliedDateSnow != Seasons.snow(on: season) || appliedDateDecorated != Seasons.decorated(on: season))) {
+            refreshSeason()
+        }
         applyPendingScheduleIfDue(now: now)
         // the lock-screen warning ends with its promised seconds, at the wake time and with the night
         if let deadline = lockWarningDeadline, now >= deadline || active.map({ now >= $0.rules.countingEnd(wake: $0.wake) }) != false {
@@ -1763,12 +1943,53 @@ final class AppModel {
     }
 
     func acknowledgeResult() {
+        if let rec = shownResult, isReviewDue(after: rec) { reviewRequest += 1 }
         shownResult = nil
         lastReceipt = nil
         levelUp = nil
         newAchievements = []
         finishedWeek = nil
         refresh()
+    }
+
+    // MARK: - App Store rating (1.2.1)
+
+    /// Bumped when a complete night's result is closed and a rating may be asked for; `RootView` shows iOS's own prompt.
+    private(set) var reviewRequest = 0
+    /// UserDefaults only: per device, never in a backup or a sync.
+    static let reviewAtKey = "review.requestedAt", reviewVersionKey = "review.version"
+    static var appVersion: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "" }
+
+    /// Never under tests or with launch arguments (screenshots, developer aids – a Release build sees none).
+    static func reviewAllowedAtLaunch(args: [String] = DevArgs.list,
+                                      underTest: Bool = SystemAlarms.isRunningTests) -> Bool {
+        !underTest && !args.dropFirst().contains { $0.hasPrefix("-") }
+    }
+
+    func isReviewDue(after rec: NightRecord) -> Bool {
+        ReviewRequest.shouldAsk(outcome: rec.outcome, isNap: rec.isNap, isDebug: rec.isDebug,
+                                completeNights: realResults().filter { $0.outcome == .complete }.count,
+                                version: Self.appVersion,
+                                lastAt: defaults.object(forKey: Self.reviewAtKey) as? Date,
+                                lastVersion: defaults.string(forKey: Self.reviewVersionKey), now: clock.now)
+    }
+
+    /// Nothing of the model's own is in the way: no night or nap, no result, guide or parcel opening.
+    var canShowReviewPrompt: Bool {
+        active == nil && shownResult == nil && !needsGuide && !showGuideReplay && openingParcel == nil
+    }
+
+    func noteReviewRequested() {
+        defaults.set(clock.now, forKey: Self.reviewAtKey)
+        defaults.set(Self.appVersion, forKey: Self.reviewVersionKey)
+    }
+
+    // MARK: - links (1.2.1)
+
+    /// The tab a `sleephole://` link selects; nil = ignored (unknown, a night or nap running, onboarding not finished).
+    func tab(for url: URL) -> Int? {
+        guard onboardingDone, active == nil, let link = DeepLink(url: url) else { return nil }
+        return link == .town ? 1 : 0
     }
 
     /// Setup grace of the pending debug night.
@@ -2699,6 +2920,9 @@ final class AppModel {
     /// the app right after, and the track must hold what happened up to there.
     func diagFromMonitor(_ k: String, _ v: String) {
         diag.note(k, v)
+        #if DEBUG
+        if k == "life", v == "data=locked" { diag.note("ui", uiContextText()) }      // B65: what was in front at a lock
+        #endif
         if k == "life", v == "background" { diag.flush() }
     }
 

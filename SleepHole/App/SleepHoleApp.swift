@@ -10,6 +10,9 @@ struct SleepHoleApp: App {
     @State private var model: AppModel
 
     init() {
+        #if DEBUG
+        MainThreadSampler.captureMainThread()          // B65 (15j): the main thread's port, taken on the main thread
+        #endif
         UNUserNotificationCenter.current().delegate = Notifications.foregroundDelegate     // 13ag: the alarm in the foreground
         // SYNC: with an iCloud container among the entitlements SwiftData would switch on CloudKit mirroring by itself
         // (`.automatic`) and refuse to load this store – the town travels as files (`ICloudSyncTransport`), never through
@@ -34,6 +37,9 @@ struct SleepHoleApp: App {
             guard let model else { return }
             await Self.askForNotificationsIfGuideDone(model)
         }
+        // 15d: the library follows the model's look (snow or not) – now, before the first frame, and on every change
+        sprites.snow = model.snowShown
+        model.snowSink = { [weak sprites] snow in sprites?.snow = snow }
         _model = State(initialValue: model)
     }
     /// Dev aid: launch with `-audioSmokeTest` to start the background audio immediately
@@ -74,8 +80,8 @@ struct SleepHoleApp: App {
 
     /// Decodes the town's sprites off the main thread (13p, item 2), so the first visit of the Town and Stats finds them ready.
     private func prepareSprites() {
-        let ids = model.spriteIdsToPrepare, language = model.language, library = sprites
-        Task.detached(priority: .utility) { library.prepare(ids: ids, language: language) }
+        let ids = model.spriteIdsToPrepare, language = model.language, snow = model.snowShown, library = sprites
+        Task.detached(priority: .utility) { library.prepare(ids: ids, language: language, snow: snow) }
     }
 
     /// Asks for the notification permission and schedules the reminders – only once the guide is done (before that the

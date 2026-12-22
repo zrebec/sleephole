@@ -88,6 +88,15 @@ struct SettingsView: View {
                     Text(L("System follows the iPhone's light / dark setting. The night screen is always dark."))
                 }
 
+                // 15d: the winter look has its own switch, shown only while snow lies (1 Dec – 31 Jan)
+                if model.appliedDateSnow {
+                    Section {
+                        Toggle(L("Snow in the town"), isOn: $model.settings.snowInTown)
+                    } footer: {
+                        Text(L("From 1 December to 31 January snow lies in the town and falls gently. Around Christmas the town is decorated."))
+                    }
+                }
+
                 SkySection()
 
                 Section {
@@ -416,6 +425,8 @@ struct SettingsView: View {
                     NavigationLink(L("Credits")) { CreditsView() }.id("about")
                     Button(L("Privacy policy")) { UIApplication.shared.open(AppLinks.privacyPolicy) }
                         .disabled(nightRunning)       // the browser would count as leaving the app
+                    Button(L("Rate SleepHole")) { UIApplication.shared.open(AppLinks.writeReview) }
+                        .disabled(nightRunning)
                     if let expiry = AppExpiry.date {
                         HStack {
                             Text(L("The app works until"))
@@ -435,9 +446,11 @@ struct SettingsView: View {
                 #if DEBUG                                  // developer tools never ship to testers (TestFlight = Release)
                 Section(L("Developer")) {
                     NavigationLink(L("Plans and proposals")) { PlansView() }.id("developer")
+                    MainThreadSampleRow()
                     NavigationLink(L("Texts")) { TextsView() }
                     NavigationLink(L("Parcel contents")) { BoxContentsView() }
                     NavigationLink(L("Next building")) { NextBuildingView() }
+                    Toggle(L("Gift day today"), isOn: Binding(get: { model.devGiftDay }, set: { model.devGiftDay = $0 }))
                     Button(L("Quick night (8 min, \(Int(AppModel.debugGrace))s setup)")) { model.startTestNight(minutes: 8) }
                         .disabled(nightRunning)
                     Button(L("Test night (30 min, \(Int(AppModel.debugGrace))s setup)")) { model.startTestNight(minutes: 30) }

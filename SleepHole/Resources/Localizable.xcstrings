@@ -27110,6 +27110,402 @@
           }
         }
       }
+    },
+    "Christmas gift": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Christmas gift"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vianočný darček"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vánoční dárek"
+          }
+        }
+      }
+    },
+    "On 24 and 25 December 2 gift parcels a day wait for you here. Free.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On 24 and 25 December 2 gift parcels a day wait for you here. Free."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24. a 25. decembra ťa tu čakajú 2 darčekové balíčky denne. Zdarma."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24. a 25. prosince tu na tebe čekají 2 dárkové balíčky denně. Zdarma."
+          }
+        }
+      }
+    },
+    "Today 2 free parcels wait for you here. They cost no coins and don't count towards the nine a month.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today 2 free parcels wait for you here. They cost no coins and don't count towards the nine a month."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dnes ťa tu čakajú 2 balíčky zdarma. Nestoja žiadne mince a nerátajú sa do deviatich za mesiac."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dnes tu na tebe čekají 2 balíčky zdarma. Nestojí žádné mince a nepočítají se do devíti za měsíc."
+          }
+        }
+      }
+    },
+    "Open a gift": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open a gift"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otvoriť darček"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otevřít dárek"
+          }
+        }
+      }
+    },
+    "1 more gift for today.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 more gift for today."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ešte 1 darček na dnes."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ještě 1 dárek na dnes."
+          }
+        }
+      }
+    },
+    "Today's gifts are opened. Two more will be here tomorrow.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's gifts are opened. Two more will be here tomorrow."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dnešné darčeky sú otvorené. Zajtra tu budú ďalšie dva."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dnešní dárky jsou otevřené. Zítra tu budou další dva."
+          }
+        }
+      }
+    },
+    "The gifts are opened. Merry Christmas!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The gifts are opened. Merry Christmas!"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darčeky sú otvorené. Veselé Vianoce!"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dárky jsou otevřené. Veselé Vánoce!"
+          }
+        }
+      }
+    },
+    "Gift": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gift"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darček"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dárek"
+          }
+        }
+      }
+    },
+    "Gift day today": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gift day today"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darčekový deň dnes"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dárkový den dnes"
+          }
+        }
+      }
+    },
+    "Snow in the town": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snow in the town"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sneh v meste"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sníh ve městě"
+          }
+        }
+      }
+    },
+    "From 1 December to 31 January snow lies in the town and falls gently. Around Christmas the town is decorated.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From 1 December to 31 January snow lies in the town and falls gently. Around Christmas the town is decorated."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Od 1. decembra do 31. januára leží v meste sneh a jemne sneží. Okolo Vianoc pribudne výzdoba."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Od 1. prosince do 31. ledna leží ve městě sníh a jemně sněží. Kolem Vánoc přibude výzdoba."
+          }
+        }
+      }
+    },
+    "Sample the main thread now": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sample the main thread now"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vzorkovať hlavné vlákno teraz"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vzorkovat hlavní vlákno teď"
+          }
+        }
+      }
+    },
+    "2 gifts wait for you in Parcels. They cost nothing.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 gifts wait for you in Parcels. They cost nothing."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "V Balíčkoch ťa čakajú 2 darčeky. Nestoja nič."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "V Balíčcích na tebe čekají 2 dárky. Nestojí nic."
+          }
+        }
+      }
+    },
+    "1 more gift waits for you in Parcels.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 more gift waits for you in Parcels."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "V Balíčkoch ťa čaká ešte 1 darček."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "V Balíčcích na tebe čeká ještě 1 dárek."
+          }
+        }
+      }
+    },
+    "Merry Christmas! Sleep is at its sweetest today.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merry Christmas! Sleep is at its sweetest today."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veselé Vianoce! Dnes sa spí najkrajšie."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veselé Vánoce! Dnes se spí nejkrásněji."
+          }
+        }
+      }
+    },
+    "It's snowing! The town has a duvet and I have a warm coat.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's snowing! The town has a duvet and I have a warm coat."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sneží! Mesto má perinu a ja teplý kožuch."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sněží! Město má peřinu a já teplý kožich."
+          }
+        }
+      }
+    },
+    "From 1 December to 31 January the town is under snow. You can switch it off in Settings.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From 1 December to 31 January the town is under snow. You can switch it off in Settings."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Od 1. decembra do 31. januára je mesto pod snehom. Dá sa to vypnúť v Nastaveniach."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Od 1. prosince do 31. ledna je město pod sněhem. Dá se to vypnout v Nastavení."
+          }
+        }
+      }
+    },
+    "Rate SleepHole": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rate SleepHole"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohodnotiť SleepHole"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohodnotit SleepHole"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

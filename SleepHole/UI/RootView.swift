@@ -1,7 +1,9 @@
+import StoreKit
 import SwiftUI
 
 struct RootView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.requestReview) private var requestReview
     /// `-openTab town|settings` (screenshots)
     @State private var tab: Int = {
         switch DevArgs.value(after: "-openTab") {
@@ -26,15 +28,27 @@ struct RootView: View {
         UITabBar.appearance().scrollEdgeAppearance = a
     }
 
+    /// A sheet, cover, alert or dialog is up (or no active window): the rating prompt must not land on it.
+    private static var somethingPresented: Bool {
+        let window = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .filter { $0.activationState == .foregroundActive }.flatMap(\.windows).first(where: \.isKeyWindow)
+        guard let root = window?.rootViewController else { return true }
+        return root.presentedViewController != nil
+    }
+
     var body: some View {
         // `.id(language)`: a language switch rebuilds every screen so all `L(...)` texts are re-read at once
         // (the selected tab survives).
         let lang = model.language
+        // 15d: the tabs that draw the town are rebuilt when the look changes (snow on / off), like for a language change;
+        // Settings keeps `.id(lang)` so that it does not jump when the switch is tapped
+        let look = "\(lang.rawValue)-\(model.snowShown ? "snow" : "summer")"
         TabView(selection: $tab) {
-            Tab(L("Today"), systemImage: "moon.stars.fill", value: 0) { TodayView().id(lang) }
-            Tab(L("Town"), systemImage: "building.2.fill", value: 1) { TownTab().id(lang) }
-            Tab(L("Parcels"), systemImage: "gift.fill", value: 4) { BoxShopView().id(lang) }
-            Tab(L("Stats"), systemImage: "chart.bar.fill", value: 2) { StatsView().id(lang) }
+            Tab(L("Today"), systemImage: "moon.stars.fill", value: 0) { TodayView().id(look) }
+            Tab(L("Town"), systemImage: "building.2.fill", value: 1) { TownTab().id(look) }
+            Tab(L("Parcels"), systemImage: "gift.fill", value: 4) { BoxShopView().id(look) }
+                .badge(model.giftsLeft)                                 // 15g: the gifts still to open today (0 = no badge)
+            Tab(L("Stats"), systemImage: "chart.bar.fill", value: 2) { StatsView().id(look) }
             Tab(L("Settings"), systemImage: "gearshape.fill", value: 3) { SettingsView().id(lang) }
         }
         .environment(\.locale, lang.locale)
@@ -53,6 +67,20 @@ struct RootView: View {
         .onChange(of: model.townRequest) { _, _ in tab = 1 }
         .onChange(of: model.notificationsRequest) { _, _ in tab = 3 }     // the warning triangle on Today (no animation!)
         .onAppear { model.settings.theme.apply(); Self.solidTabBar() }
+        .onOpenURL { url in if let t = model.tab(for: url) { tab = t } }
+        // 1.2.1: after the result screen has gone; if it cannot be shown now, it is not recorded as asked
+        .onChange(of: model.reviewRequest) { _, _ in
+            guard AppModel.reviewAllowedAtLaunch() else { return }
+            Task {
+                try? await Task.sleep(for: .seconds(1.5))
+                guard model.canShowReviewPrompt, !Self.somethingPresented else { return }
+                requestReview()
+                model.noteReviewRequested()
+            }
+        }
+        #if DEBUG
+        .onChange(of: tab, initial: true) { _, t in model.debugSelectedTab = UIContextNote.tabName(t) }      // B65: for the track at a lock
+        #endif
         .task {
             // dev aid (see AppModel.applyLaunchArguments): `-thenTab 1|island|abandon`
             let a = DevArgs.list
@@ -72,6 +100,14 @@ struct RootView: View {
                 tab = 4
                 try? await Task.sleep(for: .seconds(1))
                 model.buyBox(seed: seed)                       // 11b4a screenshots: today's box with a chosen draw
+            } else if ["gift1", "gift2", "giftopen"].contains(a[i + 1]) {
+                tab = 4                                        // 15g screenshots: open the Christmas gifts
+                try? await Task.sleep(for: .seconds(1))
+                let seed = DevArgs.value(after: "-boxSeed", in: a).flatMap(UInt64.init)
+                for n in 1...(a[i + 1] == "gift2" ? 2 : 1) {
+                    model.openGift(seed: seed.map { $0 &+ UInt64(n) })
+                    if a[i + 1] != "giftopen" { model.openingParcel = nil }
+                }
             } else if a[i + 1] == "warning" {
                 model.showNotificationSettings()
             } else if a[i + 1] == "abandon" {

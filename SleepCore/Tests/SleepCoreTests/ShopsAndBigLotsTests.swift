@@ -65,7 +65,7 @@ private func result(_ i: Int, _ id: String?, _ o: Outcome) -> NightResult {
         // The catalog of old towns: no shops and nothing but 1x1 / 2x2 buildings, whatever the live catalog holds.
         let real = try loadRealCatalog()
         let catalog = Catalog(entries: real.entries.filter {
-            !Shops.isShop($0.id) && ($0.kind != .building || $0.footprintKey == "1" || $0.footprintKey == "2")
+            !Shops.isShop($0.id) && $0.kind != .seasonal && ($0.kind != .building || $0.footprintKey == "1" || $0.footprintKey == "2")
         })
         var rng = SeededGenerator(seed: UInt64(900 + seed))
         var history: [String] = []
@@ -273,7 +273,7 @@ private func result(_ i: Int, _ id: String?, _ o: Outcome) -> NightResult {
         // o-site / o-scaffold / o-ruin overlays of the 4 and 2x4 lots), `plus` = the live catalog that holds them
         let plus = try loadRealCatalog()
         let real = Catalog(entries: plus.entries.filter {
-            !Shops.isShop($0.id) && ($0.kind != .building || $0.footprintKey == "1" || $0.footprintKey == "2")
+            !Shops.isShop($0.id) && $0.kind != .seasonal && ($0.kind != .building || $0.footprintKey == "1" || $0.footprintKey == "2")
                 && !($0.kind == .overlay && ($0.id.hasSuffix("-4") || $0.id.hasSuffix("-2x4")))
         })
         #expect(real.entries.count == 202)

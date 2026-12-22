@@ -6,6 +6,8 @@ public struct CatalogEntry: Codable, Hashable, Sendable, Identifiable {
         case building, park, road, terrain, overlay, vehicle
         /// A town decoration won from a mystery box (build 11b5c): never a night's building, never counted.
         case decoration
+        /// A Christmas decoration of the season (build 15): never a night's building, never won from a parcel, never counted.
+        case seasonal
         case roadLit = "road-lit"
     }
 
@@ -81,6 +83,6 @@ public struct Catalog: Sendable {
     /// Entries that can be built at night (levels 1…4).
     public func buildable(level: Int) -> [CatalogEntry] {
         entries.filter { $0.level == level && $0.kind != .terrain && $0.kind != .overlay
-            && $0.kind != .vehicle && $0.kind != .decoration }
+            && $0.kind != .vehicle && $0.kind != .decoration && $0.kind != .seasonal }
     }
 }

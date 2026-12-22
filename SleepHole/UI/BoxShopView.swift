@@ -13,10 +13,12 @@ struct BoxShopView: View {
     var body: some View {
         let offer = model.boxOffer()
         let boxes = model.boxes()
+        let gifts = model.giftOffer()
         NavigationStack {
             ScrollViewReader { proxy in
             ScrollView {
                 VStack(spacing: 16) {
+                    if gifts != .none { giftCard(gifts).appearIn(delay: 0) }
                     todayCard(offer, boxes: boxes).appearIn(delay: 0)
                     CollectionCard(boxes: boxes).appearIn(delay: 0.05)
                     oddsCard(boxes: boxes).appearIn(delay: 0.1).id("odds")
@@ -42,6 +44,44 @@ struct BoxShopView: View {
         }
     }
 
+    // MARK: the Christmas gifts (build 15)
+
+    /// 20 – 23 December: the announcement; 24 and 25 December: two free gifts a day. Nothing is paid, so no confirmation.
+    @ViewBuilder
+    private func giftCard(_ offer: BoxRules.GiftOffer) -> some View {
+        let text: String = switch offer {
+        case .none: ""
+        case .announced: L("On 24 and 25 December 2 gift parcels a day wait for you here. Free.")
+        case .available(let left):
+            left >= Seasons.giftsPerDay
+                ? L("Today 2 free parcels wait for you here. They cost no coins and don't count towards the nine a month.")
+                : L("1 more gift for today.")
+        case .allOpened:
+            model.giftSeasonDay.day == 24 ? L("Today's gifts are opened. Two more will be here tomorrow.")
+                                          : L("The gifts are opened. Merry Christmas!")
+        }
+        VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 10) {                     // title + state read as one element
+                Text(verbatim: "🎁 " + L("Christmas gift")).font(.headline).accessibilityAddTraits(.isHeader)
+                Text(text).font(.subheadline).fixedSize(horizontal: false, vertical: true)
+            }
+            .accessibilityElement(children: .combine)
+            if case .available = offer {
+                Button {
+                    model.openGift()
+                } label: {
+                    Text(L("Open a gift")).frame(maxWidth: .infinity).padding(.vertical, 6)
+                }
+                .glassButton(prominent: true)
+                .tint(.red)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding()
+        .glassCard()
+        .accessibilityElement(children: .contain)
+    }
+
     // MARK: today
 
     @ViewBuilder
@@ -65,7 +105,7 @@ struct BoxShopView: View {
                 }
             case .notEnoughCoins(_, let missing, let boxNumber):
                 Text(L("\(missing) 🪙 to go to parcel \(boxNumber)")).font(.subheadline.bold())
-                if !boxes.isEmpty {
+                if boxes.contains(where: { !Boxes.isGift($0) }) {
                     Text(L("\(BoxRules.reserve) 🪙 always stay for a silver joker.")).font(.footnote).cardCaption()
                 }
             case .needsCompleteNight:

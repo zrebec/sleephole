@@ -3,7 +3,7 @@
 //
 // Usage (from repo root, needs macOS with Metal; run OUTSIDE any sandbox because ModelIO
 // needs to read the model files):
-//   swift tools/render/render_sprites.swift tools/render/recipes.json assets/sprites [onlyId]
+//   swift tools/render/render_sprites.swift tools/render/recipes.json assets/sprites [onlyId[,onlyId…]]
 //
 // Input:  recipes.json  – list of sprite recipes (parts = models + transforms, optional signs)
 // Output: <out>/<level>/<id>.png  and  <out>/catalog.json (manifest consumed by the app).
@@ -13,6 +13,18 @@
 //         (Slovak and English) stays untouched and `fileEN` is left as it is.
 // Env EN_ONLY=1: keep every existing Slovak PNG untouched – only refresh names (nameEN) in the catalog and
 //         render the English sign variants (used for the i18n phase so the owner's town stays pixel-identical).
+// Env SNOW_PASSES=<dir> (build 15, the snowy twins – tools/render/make_snow.sh): everything above happens exactly
+//         as without it; in addition, right after each sprite file is written (sign variants too), the SAME scene is
+//         rendered again in five analysis passes into <dir>/L<level>/<id>[.en|.cs].<pass>.png, which
+//         tools/render/snow_compose.py paints the snow from:
+//           light – every surface white lambert, same lights and shadows (the snow's shading), 1x, antialiased
+//           ma    – 3x, no AA, constant colours: R up-facing (n.y > 0.30, foliage 0.12), G ground plate / road piece,
+//                   B sign board
+//           mb    – 3x: R flat-facing (n.y > 0.80), G water box, B vehicle part (Car Kit)
+//           mc    – 3x: R bench / cart / lily pad, G no snow (flowers, fire, campfire glow), B foliage (trees, bushes)
+//           mh    – 1x, no AA: R,G the world height y as 16 bits ((y + 0.25) / 8 × 65535, R high byte),
+//                   B the index of the recipe part + 1 (signs 255)
+//         With SNOW_PASSES unset nothing of this runs (no node names, no extra renders): the output is today's.
 //
 // Projection contract (the app's IsoProjection MUST match this):
 //   * camera azimuth 45° (looks from +x,+z corner), elevation 30° -> 2:1 dimetric
@@ -125,14 +137,15 @@ struct CatalogEntry: Codable {
 
 let args = CommandLine.arguments
 guard args.count >= 3 else {
-    print("usage: render_sprites.swift recipes.json outDir [onlyId]")
+    print("usage: render_sprites.swift recipes.json outDir [onlyId[,onlyId…]]")
     exit(1)
 }
 let recipesURL = URL(fileURLWithPath: args[1])
 let outDir = URL(fileURLWithPath: args[2])
-let onlyId = args.count > 3 ? args[3] : nil
+let onlyIds: Set<String>? = args.count > 3 ? Set(args[3].split(separator: ",").map(String.init)) : nil
 let enOnly = ProcessInfo.processInfo.environment["EN_ONLY"] == "1"
 let csOnly = ProcessInfo.processInfo.environment["CS_ONLY"] == "1"
+let snowPassesDir: URL? = ProcessInfo.processInfo.environment["SNOW_PASSES"].map { URL(fileURLWithPath: $0) }
 let kenney3D = URL(fileURLWithPath: "assets/Kenney Game Assets All-in-1 3/3D assets")
 
 let recipes = try JSONDecoder().decode([Recipe].self, from: Data(contentsOf: recipesURL))
@@ -404,17 +417,126 @@ func worldBox(_ node: SCNNode) -> (SIMD3<Double>, SIMD3<Double>) {
     return (lo, hi)
 }
 
+// MARK: - snow analysis passes (only with SNOW_PASSES set; see the header)
+
+/// Classes of a recipe part for the mask passes, comma-separated: plate (ground plate / road piece), water (a water
+/// box), veh (Car Kit), bench (benches, carts, lily pads: flat caps only), nosnow (flowers, grass tufts, fire glow),
+/// foliage (trees, bushes, hedges, planters), cone (a primitive cone: normals from screen-space derivatives).
+func partClass(_ p: Part) -> String {
+    var f: [String] = []
+    let col = p.color?.lowercased() ?? ""
+    let src = p.src ?? ""
+    let low = src.lowercased()
+    if col == "#6cc3e8" || col == "#4aa3d8" { f.append("water") }
+    else if let b = p.box, b.count == 3, b[0] * b[2] >= 0.4, b[1] <= 0.05, abs((p.pos?[1]) ?? 0) <= 0.05 { f.append("plate") }
+    else if src.contains("City Kit - Roads/") && src.contains("/road-") { f.append("plate") }
+    if src.contains("Car Kit/") { f.append("veh") }
+    if low.contains("bench") || low.contains("shopping-cart") || low.contains("lily") { f.append("bench") }
+    if col == "#ff9a3c" || low.contains("/flower_") || low.contains("/grass_") { f.append("nosnow") }
+    if low.contains("tree") || low.contains("plant_bush") || low.contains("hedge") || low.contains("/planter") {
+        f.append("foliage")
+    }
+    if p.cone != nil { f.append("cone") }
+    return f.joined(separator: ",")
+}
+
+/// The node name that carries a part's classes and its index (1…, signs 255) into the passes.
+func snowTag(_ cls: String, _ pid: Int) -> String { "cls:\(cls)#\(pid)" }
+
+func snowTagOf(_ n: SCNNode) -> (String, Int) {
+    var c: SCNNode? = n
+    while let x = c {
+        if let nm = x.name, nm.hasPrefix("cls:"), let hash = nm.lastIndex(of: "#") {
+            return (String(nm[nm.index(nm.startIndex, offsetBy: 4)..<hash]), Int(nm[nm.index(after: hash)...]) ?? 0)
+        }
+        c = x.parent
+    }
+    return ("", 0)
+}
+
+func constMat(_ col: NSColor) -> SCNMaterial {
+    let m = SCNMaterial(); m.lightingModel = .constant; m.diffuse.contents = col; m.isDoubleSided = false
+    return m
+}
+
+/// Shader expression for a colour channel that must land in the PNG as exactly the byte `v` (0…255): the snapshot
+/// encodes the linear output as sRGB, so the value is decoded first (verified: part indices 1…4 come back exact).
+func encodeByte(_ v: String) -> String {
+    let c = "(\(v) / 255.0)"
+    return "(\(c) <= 0.04045 ? \(c) / 12.92 : pow((\(c) + 0.055) / 1.055, 2.4))"
+}
+
+func maskMat(_ mode: String, _ cls: String, _ pid: Int) -> SCNMaterial {
+    let m = SCNMaterial(); m.lightingModel = .constant; m.diffuse.contents = NSColor.black; m.isDoubleSided = false
+    let fl = Set(cls.split(separator: ",").map(String.init))
+    let thr = fl.contains("foliage") ? "0.12" : "0.30"
+    let nosnow = fl.contains("nosnow")
+    var r = "0.0", g = "0.0", bb = "0.0"
+    var extra = ""
+    switch mode {
+    case "ma": r = nosnow ? "0.0" : "(nw.y > \(thr) ? 1.0 : 0.0)"; g = fl.contains("plate") ? "1.0" : "0.0"
+    case "mb": r = nosnow ? "0.0" : "(nw.y > 0.8 ? 1.0 : 0.0)"; g = fl.contains("water") ? "1.0" : "0.0"
+               bb = fl.contains("veh") ? "1.0" : "0.0"
+    case "mc": r = fl.contains("bench") ? "1.0" : "0.0"; g = nosnow ? "1.0" : "0.0"; bb = fl.contains("foliage") ? "1.0" : "0.0"
+    default:   // mh: the world height as 16 bits + the part index
+        extra = """
+        float3 pw = (scn_frame.inverseViewTransform * float4(_surface.position, 1.0)).xyz;
+        float hv = floor(clamp((pw.y + 0.25) / 8.0, 0.0, 1.0) * 65535.0 + 0.5);
+        float hh = floor(hv / 256.0);
+        """
+        r = encodeByte("hh"); g = encodeByte("(hv - hh * 256.0)"); bb = encodeByte("\(pid).0")
+    }
+    // cones: SceneKit's cone normals are unreliable at the apex -> derive the normal from screen-space derivatives
+    let nExpr = fl.contains("cone")
+      ? "float3 pv = _surface.position; float3 nv = normalize(cross(dfdx(pv), dfdy(pv))); if (nv.z < 0.0) { nv = -nv; } float3 nw = normalize((scn_frame.inverseViewTransform * float4(nv, 0.0)).xyz);"
+      : "float3 nw = normalize((scn_frame.inverseViewTransform * float4(_surface.normal, 0.0)).xyz);"
+    m.shaderModifiers = [.fragment: """
+    \(nExpr)
+    \(extra)
+    _output.color = float4(\(r), \(g), \(bb), 1.0);
+    """]
+    return m
+}
+
+var snowOrigGeo: [(SCNNode, SCNGeometry)] = []
+/// "base" restores the shipped look; "light" = every surface white lambert (pure shading + cast shadows);
+/// "ma" / "mb" / "mc" / "mh" = the constant-colour masks described in the header.
+func setSnowMode(_ content: SCNNode, _ mode: String) {
+    for (n, g) in snowOrigGeo { n.geometry = g }
+    snowOrigGeo = []
+    if mode == "base" { return }
+    content.enumerateHierarchy { n, _ in
+        guard let g = n.geometry else { return }
+        snowOrigGeo.append((n, g))
+        let ng = g.copy() as! SCNGeometry
+        let (cls, pid) = snowTagOf(n)
+        ng.materials = g.materials.map { orig in
+            let m: SCNMaterial
+            switch mode {
+            case "light":
+                m = SCNMaterial(); m.lightingModel = .lambert; m.diffuse.contents = NSColor.white; m.isDoubleSided = false
+            case "ma": m = cls == "sign" ? constMat(NSColor(srgbRed: 0, green: 0, blue: 1, alpha: 1)) : maskMat("ma", cls, pid)
+            case "mh": m = maskMat("mh", cls == "sign" ? "" : cls, pid)
+            default:   m = cls == "sign" ? constMat(NSColor.black) : maskMat(mode, cls, pid)
+            }
+            m.colorBufferWriteMask = orig.colorBufferWriteMask   // occluders stay depth-only
+            return m
+        }
+        n.geometry = ng
+    }
+}
+
 // MARK: - render
 
 let device = MTLCreateSystemDefaultDevice()!
 var catalog: [CatalogEntry] = []
 let catalogURL = outDir.appendingPathComponent("catalog.json")
-if onlyId != nil || enOnly || csOnly, let data = try? Data(contentsOf: catalogURL),
+if onlyIds != nil || enOnly || csOnly, let data = try? Data(contentsOf: catalogURL),
    let old = try? JSONDecoder().decode([CatalogEntry].self, from: data) {
     catalog = old
 }
 
-for r in recipes where onlyId == nil || r.id == onlyId {
+for r in recipes where onlyIds == nil || onlyIds!.contains(r.id) {
     let hasEN = (r.signs ?? []).contains { $0.textEN != nil }
     let hasCS = (r.signs ?? []).contains { $0.textCS != nil }
     if csOnly {
@@ -434,9 +556,10 @@ for r in recipes where onlyId == nil || r.id == onlyId {
     let content = SCNNode()
     scene.rootNode.addChildNode(content)
     var signHost: SCNNode?         // auto signs go on the first model part (not on plates/boxes)
-    for p in r.parts {
+    for (pi, p) in r.parts.enumerated() {
         let n = buildPart(p, r.id)
         if p.src != nil, signHost == nil { signHost = n }
+        if snowPassesDir != nil { n.name = snowTag(partClass(p), min(pi + 1, 254)) }
         content.addChildNode(n)
     }
     func placedSign(_ s: Sign, english: Bool, czech: Bool = false) -> SCNNode {
@@ -444,6 +567,7 @@ for r in recipes where onlyId == nil || r.id == onlyId {
         if english, let en = s.textEN { s.text = en }
         if czech, let cs = s.textCS { s.text = cs }
         let sign = makeSign(s)
+        if snowPassesDir != nil { sign.name = snowTag("sign", 255) }
         if s.pos == nil, let first = signHost {
             let (lo, hi) = worldBox(first)
             sign.position = SCNVector3((lo.x + hi.x) / 2, lo.y + (hi.y - lo.y) * (s.height ?? 0.72), hi.z + 0.025)
@@ -506,10 +630,12 @@ for r in recipes where onlyId == nil || r.id == onlyId {
     let keyNode = SCNNode(); keyNode.light = key
     keyNode.eulerAngles = KEY_EULER
     scene.rootNode.addChildNode(keyNode)
+    var floorNode: SCNNode?
     if (r.shadow ?? true) && (r.floor ?? true) {
         let floor = SCNFloor(); floor.reflectivity = 0
         floor.firstMaterial?.lightingModel = .shadowOnly
-        scene.rootNode.addChildNode(SCNNode(geometry: floor))
+        floorNode = SCNNode(geometry: floor)
+        scene.rootNode.addChildNode(floorNode!)
     }
 
     let renderer = SCNRenderer(device: device, options: nil)
@@ -532,6 +658,27 @@ for r in recipes where onlyId == nil || r.id == onlyId {
     let file = "L\(r.level)/\(r.id).png"
     if !enOnly && !csOnly { try write(file) }
 
+    // SNOW_PASSES: the same scene once more in the analysis passes (masks 3x without antialiasing, mh 1x)
+    func writePasses(_ stem: String) throws {
+        guard let passDir = snowPassesDir else { return }
+        try FileManager.default.createDirectory(at: passDir.appendingPathComponent("L\(r.level)"),
+                                                withIntermediateDirectories: true)
+        for mode in ["light", "ma", "mb", "mc", "mh"] {
+            setSnowMode(content, mode)
+            let mask = mode != "light"
+            floorNode?.isHidden = mask
+            let k = (mode == "ma" || mode == "mb" || mode == "mc") ? 3 : 1
+            let img = renderer.snapshot(atTime: 0, with: CGSize(width: pxW * k, height: pxH * k),
+                                        antialiasingMode: mask ? .none : .multisampling4X)
+            guard let tiff = img.tiffRepresentation, let rep = NSBitmapImageRep(data: tiff),
+                  let png = rep.representation(using: .png, properties: [:]) else { fatalError("png \(stem) \(mode)") }
+            try png.write(to: URL(fileURLWithPath: passDir.appendingPathComponent(stem).path + ".\(mode).png"))
+        }
+        setSnowMode(content, "base")
+        floorNode?.isHidden = false
+    }
+    if !enOnly && !csOnly { try writePasses("L\(r.level)/\(r.id)") }
+
     var fileEN: String?
     if hasEN && !csOnly {
         signNodes.forEach { $0.removeFromParentNode() }
@@ -539,6 +686,7 @@ for r in recipes where onlyId == nil || r.id == onlyId {
         signNodes.forEach { content.addChildNode($0) }
         fileEN = "L\(r.level)/\(r.id).en.png"
         try write(fileEN!)
+        try writePasses("L\(r.level)/\(r.id).en")
     }
 
     var fileCS: String?
@@ -548,6 +696,7 @@ for r in recipes where onlyId == nil || r.id == onlyId {
         signNodes.forEach { content.addChildNode($0) }
         fileCS = "L\(r.level)/\(r.id).cs.png"
         try write(fileCS!)
+        try writePasses("L\(r.level)/\(r.id).cs")
     }
 
     if csOnly {
