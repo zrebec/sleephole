@@ -170,6 +170,10 @@ p, ul, ol { margin: 0 0 .9rem; }
 }
 @media (min-width: 1000px) { .hero { padding: 5rem 0 5.5rem; } .hero-shot { width: 14rem; justify-self: end; } }
 
+/* the closing download button sits on the page background, not on the night sky: give the gold a dark outline */
+.get { padding-bottom: 0; }
+.get .btn.primary { border-color: rgba(26, 23, 64, .55); }
+
 /* screenshots: plain rounded rectangles, never a drawn phone */
 .shot {
   display: block; width: 100%; height: auto;
