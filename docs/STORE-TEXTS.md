@@ -1,12 +1,12 @@
-# App Store texts for 1.1 (draft for the owner's yes)
+# App Store texts for 1.2.1 (saved as a draft in App Store Connect 2026-12-22)
 
-The product-page texts of SleepHole 1.1 in English (the primary language), Slovak and Czech – step 13t (plan §10 REL).
-The English description is the live 1.0 text (read from App Store Connect 2026-11-07) with the 1.1 additions: the
-parcels and postcards, the accessibility line and the Czech language. Nothing here is saved in App Store Connect
-before his yes; when a field changes there, change this file in the same step.
+The product-page texts of SleepHole 1.2.1 in English (the primary language), Slovak and Czech, as they stand in the
+1.2.1 draft. Against 1.1: a longer name, the snow line in the description, keywords without the words that the name
+already holds, eight panorama screenshots per language (`build/store/final-1.2.1`). Nothing is submitted before his yes;
+when a field changes in App Store Connect, change this file in the same step.
 
 Limits (App Store Connect): name 30, subtitle 30, promotional text 170, keywords 100, description 4 000, what's new 4 000
-characters (all fields below were counted against them on 2026-11-07).
+characters (all fields below were counted against them on 2026-12-22).
 
 Slovak and Czech are gender-neutral (no past tense or adjective that shows the reader's gender) and use the app's own
 words: „Ísť spať“ / „Jít spát“, Prísny režim / Přísný režim, žolík, balíček, pohľadnica / pohlednice, spánkový
@@ -14,11 +14,13 @@ kamarát / kamarád, odpočinok / odpočinek, zadaj / zadej kód.
 
 ## English (U.S.)
 
+**Name:** SleepHole: Bedtime Town
+
 **Subtitle:** Sleep on time, grow a town
 
-**Promotional text:** Not a sleep tracker, no watch needed: SleepHole helps you go to bed on time. Start a building at bedtime, let your phone rest, and wake up to a finished house.
+**Promotional text:** Not a sleep tracker, no watch needed: start a building at bedtime, let your phone rest and wake up to a finished house. Snowy town until 31 January.
 
-**Keywords:** bedtime,habit,routine,alarm,wake,nap,streak,night,phone,detox,city,builder,cozy,cat,rest,noise,rain
+**Keywords:** habit,routine,alarm,wake,nap,streak,night,phone,detox,city,builder,cozy,cat,rest,noise,rain,sounds
 
 **Description:**
 
@@ -54,6 +56,7 @@ MORE THAN A TIMER
 • An afternoon nap of 30 or 60 minutes.
 • Coins for finished nights, streaks, achievements, and levels that unlock bigger buildings.
 • The real sun and moon over your city, and today's weather.
+• Snow falls on your town from December to the end of January.
 • Statistics for every night. If you allow it, SleepHole reads your sleep data from Apple Health to show when you actually fell asleep.
 • Your town on all your devices through your own iCloud.
 • Works with VoiceOver, larger text and reduced motion.
@@ -71,25 +74,25 @@ GOOD TO KNOW
 • In English, Slovak and Czech.
 ```
 
-**What's New in 1.1:**
+**What's New in 1.2.1:**
 
 ```
-• Parcels: spend your coins on a parcel – it opens after a complete night with postcards, town decorations, outfits for the cat, night skies, coins or a joker.
-• 30 postcards about sleep, 29 of them with a short "why" from a real study.
-• Czech.
-• VoiceOver, larger text, more contrast and reduced motion throughout the app.
-• The cat talks about the buildings in your town.
-• A dark rest screen at night saves the battery, and the app tells you when the battery is low or the sound is turned down.
-• Another building for tonight, a coin receipt and many small fixes.
+• You can now rate SleepHole right from Settings.
+• The App Store page is now in English, Slovak and Czech.
+• Small improvements.
+
+The winter town stays snowy until 31 January. Sleep well!
 ```
 
 ## Slovak
 
+**Name:** SleepHole: Spánok a mesto
+
 **Subtitle:** Choď spať načas, stav mesto
 
-**Promotional text:** Nemeria spánok a nepotrebuje hodinky: SleepHole ti pomôže chodiť spať načas. Večer začni stavbu, nechaj telefón odpočívať a ráno ťa čaká hotový dom.
+**Promotional text:** Nemeria spánok a nepotrebuje hodinky: večer začni stavbu, nechaj telefón odpočívať a ráno ťa čaká hotový dom. Mesto je zasnežené do 31. januára.
 
-**Keywords:** spánok,večierka,návyk,rutina,budík,vstávanie,séria,noc,mesto,mačka,šum,dážď,odpočinok,detox
+**Keywords:** večierka,návyk,rutina,budík,vstávanie,séria,noc,mačka,šum,dážď,odpočinok,detox,zvuky,zaspávanie
 
 **Description:**
 
@@ -125,6 +128,7 @@ VIAC NEŽ ČASOVAČ
 • Popoludňajší odpočinok na 30 alebo 60 minút.
 • Mince za dokončené noci, série, úspechy a úrovne, ktoré odomykajú väčšie budovy.
 • Skutočné slnko a mesiac nad tvojím mestom a dnešné počasie.
+• Od decembra do konca januára v meste sneží.
 • Štatistiky každej noci. Ak dovolíš, SleepHole prečíta údaje o spánku zo Zdravia a ukáže skutočný čas zaspania.
 • Tvoje mesto na všetkých tvojich zariadeniach cez tvoj vlastný iCloud.
 • Funguje s VoiceOverom, väčším písmom aj obmedzeným pohybom.
@@ -142,25 +146,25 @@ DOBRÉ VEDIEŤ
 • Po anglicky, slovensky a česky.
 ```
 
-**Novinky vo verzii 1.1:**
+**Novinky vo verzii 1.2.1:**
 
 ```
-• Balíčky: za mince si kúp balíček – otvorí sa po kompletnej noci a skrýva pohľadnice, ozdoby do mesta, oblečenie pre mačku, nočné oblohy, mince alebo žolíka.
-• 30 pohľadníc o spánku, 29 z nich s krátkym „prečo“ zo skutočnej štúdie.
-• Čeština.
-• VoiceOver, väčšie písmo, vyšší kontrast a obmedzený pohyb v celej appke.
-• Mačka hovorí o budovách v tvojom meste.
-• Tmavá obrazovka v noci šetrí batériu a appka povie, keď je batéria slabá alebo zvuk stíšený.
-• Iná budova na dnešnú noc, účet za mince a veľa drobných opráv.
+• SleepHole môžeš ohodnotiť priamo z Nastavení.
+• Stránka v App Store je už po slovensky, česky aj anglicky.
+• Drobné vylepšenia.
+
+Mesto ostáva zasnežené do 31. januára. Dobrú noc!
 ```
 
 ## Czech
 
+**Name:** SleepHole: Spánek a město
+
 **Subtitle:** Jdi spát včas, stav město
 
-**Promotional text:** Neměří spánek a nepotřebuje hodinky: SleepHole ti pomůže chodit spát včas. Večer začni stavbu, nech telefon odpočívat a ráno tě čeká hotový dům.
+**Promotional text:** Neměří spánek a nepotřebuje hodinky: večer začni stavbu, nech telefon odpočívat a ráno tě čeká hotový dům. Město je zasněžené do 31. ledna.
 
-**Keywords:** spánek,večerka,návyk,rutina,budík,vstávání,série,noc,město,kočka,šum,déšť,odpočinek,detox
+**Keywords:** večerka,návyk,rutina,budík,vstávání,série,noc,kočka,šum,déšť,odpočinek,detox,zvuky,usínání
 
 **Description:**
 
@@ -196,6 +200,7 @@ VÍC NEŽ ČASOVAČ
 • Odpolední odpočinek na 30 nebo 60 minut.
 • Mince za dokončené noci, série, úspěchy a úrovně, které odemykají větší budovy.
 • Skutečné slunce a měsíc nad tvým městem a dnešní počasí.
+• Od prosince do konce ledna ve městě sněží.
 • Statistiky každé noci. Pokud dovolíš, SleepHole přečte údaje o spánku ze Zdraví a ukáže skutečný čas usnutí.
 • Tvoje město na všech tvých zařízeních přes tvůj vlastní iCloud.
 • Funguje s VoiceOverem, větším písmem i omezeným pohybem.
@@ -213,14 +218,23 @@ DOBRÉ VĚDĚT
 • Anglicky, slovensky a česky.
 ```
 
-**Novinky ve verzi 1.1:**
+**Novinky ve verzi 1.2.1:**
 
 ```
-• Balíčky: za mince si kup balíček – otevře se po kompletní noci a skrývá pohlednice, ozdoby do města, oblečení pro kočku, noční oblohy, mince nebo žolíka.
-• 30 pohlednic o spánku, 29 z nich s krátkým „proč“ ze skutečné studie.
-• Čeština.
-• VoiceOver, větší písmo, vyšší kontrast a omezený pohyb v celé aplikaci.
-• Kočka mluví o budovách ve tvém městě.
-• Tmavá obrazovka v noci šetří baterii a aplikace řekne, když je baterie slabá nebo zvuk ztlumený.
-• Jiná budova na dnešní noc, účtenka za mince a spousta drobných oprav.
+• SleepHole můžeš ohodnotit přímo z Nastavení.
+• Stránka v App Store je už česky, slovensky i anglicky.
+• Drobná vylepšení.
+
+Město zůstává zasněžené do 31. ledna. Dobrou noc!
 ```
+
+## In-App Event "Snowy Town January 2027" (draft)
+
+Badge Special Event, 8 to 31 January 2027, shown from 5 January, all countries, deep link `sleephole://town` (works from
+1.2.1 on, so submit it only once 1.2.1 is approved). Images: `tools/store/event.py`.
+
+| | Name (30) | Short (50) | Long (120) |
+|---|---|---|---|
+| EN | Snowy Town Nights | Build a cozy winter town, one night at a time. | Go to bed on time in January and wake up to a new building in a town covered with snow. It snows until 31 January. |
+| SK | Zasnežené mesto | Každú dobrú noc nová budova v zimnom meste. | Choď v januári spať načas a ráno ťa čaká nová budova v zasneženom meste. Sneží až do 31. januára. |
+| CS | Zasněžené město | Každou dobrou noc nová budova v zimním městě. | Choď v lednu spát včas a ráno tě čeká nová budova v zasněženém městě. Sněží až do 31. ledna. |
