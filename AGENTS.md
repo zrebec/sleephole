@@ -37,9 +37,10 @@ by build – the roadmap is plan §0b.
    (§11a: one night with growing CPU, the cause not found, not seen again in the nights of 18 – 20 Dec; Debug builds record the evidence).
 2. **The January In-App Event "Snowy Town January 2027" is in App Review** since 2026-12-27 ~19:55 (plan §12); Apple answers
    by e-mail within about 48 hours. Approved → it shows by itself from 5 January; rejected → read the reason with him.
-3. **Next: build 17 – the shake (§0b row 17), starts on his word.** Two decisions first: listen only while the alarm rings
-   (Opus: yes), and whether it counts in Strict mode. Proposed beside it, each on his word: B64, the parcel counter, the
-   parcel history, P1 / H1 of the parcels page.
+3. **In work: build 17 – the shake (§10 "Build 17", branch `build/17`, since 2026-12-27).** His rules: our own recognition
+   listens only while the alarm rings, also on the locked phone and in Strict mode. Steps: 17a the detector (in work), 17b the
+   confirmation on the locked phone, 17c the words, 17d install + his lab + 2 – 3 real mornings, 17z release. Proposed beside
+   it, each on his word: B64, the parcel counter, the parcel history, P1 / H1 of the parcels page, the names of iOS settings.
 4. **Then:** 18 the corners (his picks: C "Kocky" + tab bar T2; the two untracked `*15a*Tests.swift` files in the main
    checkout are its harness – keep them), statistics, nights off; 19 polishing; 20 the living town.
 
