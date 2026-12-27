@@ -4921,13 +4921,15 @@ Only summaries are stored, no raw samples: the thresholds are proven on his phon
       sensitive; en / sk / cs – his look at the texts), both alarms silent, the celebration's sounds wait for the app to be
       opened, the result screen survives a process killed before he opens the app, a short background task so that everything is
       stored; a background task while the system alarm rings, so a shake can get through (B28).
-- [ ] **17c the words** (his "uprav aj názvy a začni 17c", 2026-12-27 ~20:05; in work on `step/17c-words`, beside 17a): the
+- [x] **17c the words** (his "uprav aj názvy a začni 17c", 2026-12-27 ~20:05; ✓ ~20:42, `62fade8`, merged `33307f6`; not on his phone yet): the
       guide's morning page, one new rule and the Settings footer say that the shake works on a locked phone while the alarm
       rings; **the names of iOS settings as iOS says them** – sk „Môj čas“ and „Neodkladné hlásenia“, cs „Neodkladná
       oznámení“ („Soustředění“ was right), checked in Apple's own guides for iOS 18, 26 and 27, so they hold on every iPhone the
       app supports. The word „upozornenie“ stays where it is no setting's name. If 17d shows that the shake does not get
       through while the SYSTEM alarm rings, the new rule must say "while SleepHole's alarm rings". The review notes and the
       sites change with 17z (the notes field needs his yes; the sites must describe the public version).
+      Not seen on a screen yet: the footer of Settings → "Morning confirmation" (no launch argument scrolls there) – look at it
+      on his phone in 17d.
 - [ ] **17d install and proof:** the build page, a quick lab with his hands (locked + our alarm; locked + media volume 0 = the
       system alarm; locked + Strict mode; a nap), then 2 – 3 real mornings. Never after his bedtime.
 - [ ] **17z release** – the version number on his word.
@@ -5352,6 +5354,7 @@ screen checks.
 | 2026-12-27 | **The steps "now" are done: the event is with Apple, both sites are live.** In-App Event "Snowy Town January 2027" (id 6850631470) – texts in EN / SK / CS, both images, 8 – 31 January 2027 (Bratislava time), shown from 5 January, all countries, `sleephole://town`, no purchase: all equal to `docs/STORE-TEXTS.md`, nothing edited; submitted alone ~19:55 → "Waiting for Review" (Apple: up to 48 hours, the answer comes by e-mail). PR #8 merged by him; every file of `site/` compared with the live site – identical, `/sk/` and `/cs/` answer 200. His own site: both pages live and identical to the local files. **Not checked:** Safari, a real iPhone, the link preview in a messenger. |
 | 2026-12-27 | **~20:00 – build 17 started (his "začni build 17, počúvať len keď zvoní budík. Áno, aj v prísnom režime"); PR #9 merged by him.** Branch `build/17` from `main` `55d2792`. The recorder's data of 2 – 20 Dec read from the last pulled store: real shakes 11 – 38 reversals at 0.5 g, everything else 0 – 1 (§10 "Build 17"). The phone was locked, so the nights since 20 Dec are not read yet (devicectl 10003). Steps 17a – 17d + 17z written, 17a given to a Sonnet worker. |
 | 2026-12-27 | **~20:20 – 17a (the detector) reviewed and merged (`e610716`).** SleepCore 752 tests, the app 1 055 tests with the one known issue (`SnowfallViewTests`, by design), i18n 1 197 keys 0 / 0 / 0, the Release build compiles. The system alarm is asked `isRinging` once a second only after our own two minutes and only until the night ends – an IPC call, so B65's evidence lines should be read for it on the first real mornings. **The names of iOS settings (his yes ~20:05):** Apple's own guides for iOS 18, 26 and 27 agree – sk „Môj čas“ and „Neodkladné hlásenia“, cs „Soustředění“ and „Neodkladná oznámení“; the notification settings are „Hlásenia“ in Slovak. 17c's texts are committed (`62fade8`) and being tested together with 17a. |
+| 2026-12-27 | **~20:42 – 17c (the words) reviewed and merged (`33307f6`).** Tested together with 17a: the app 1 056 tests with the one known issue, i18n 1 198 keys 0 / 0 / 0. Looked at on the iPhone SE in Slovak and Czech: the guide's morning page fits, the notification section of Settings shows the new names. The review notes, the sites and the store texts still describe 1.2.1 on purpose – they change with 17z. **Open: his look at the four "good morning" texts of 17b** (asked ~20:25), then 17b starts. |
 
 ---
 
