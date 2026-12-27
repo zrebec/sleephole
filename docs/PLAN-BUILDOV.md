@@ -290,9 +290,9 @@ Po piatej hotovej noci sa iPhone po „Pokračovať“ môže spýtať na hodnot
 
 **Čo ukázal záznamník (2. – 20. 12., 31 nocí, odpočinkov a rýchlych nocí):** skutočné potrasenie má 11 až 38 zmien smeru, zdvihnutie telefónu alebo stíšenie budíka najviac jednu. Rozhoduje teda kývanie, nie sila. iPhone rozpoznal len 4 z 8 potrasení; jedno z prehliadnutých bolo na zamknutom telefóne.
 
-**Kroky:** 17a vlastné rozpoznanie (v práci), 17b potvrdenie na zamknutom telefóne – správa „Dobré ráno“, stíšenie oboch budíkov, výsledok počká na otvorenie appky, 17c texty v sprievodcovi a Nastaveniach, 17d inštalácia, krátka skúška a 2 – 3 skutočné rána, 17z vydanie. Pracnosť M – L.
+**Kroky:** 17a vlastné rozpoznanie (v práci), 17b potvrdenie na zamknutom telefóne – správa „Dobré ráno“, stíšenie oboch budíkov, výsledok počká na otvorenie appky, 17c texty v sprievodcovi a Nastaveniach a názvy nastavení podľa iPhonu – „Môj čas“, „Neodkladné hlásenia“, česky „Neodkladná oznámení“ (tvoje áno 27. 12., v práci), 17d inštalácia, krátka skúška a 2 – 3 skutočné rána, 17z vydanie. Pracnosť M – L.
 
-Navrhujem k tomu (každé na tvoje slovo): B64 (XS), počítadlo balíčkov „Kúpené tento mesiac: 1 z 9“ (XS), história balíčkov (S), P1 / H1 zo stránky o balíčkoch (S / M – ekonomika, najprv sa ťa spýtam), názvy nastavení podľa iPhonu (XS, návrh 27. 12.): iOS hovorí „Môj čas“ a „Neodkladné hlásenia“, appka „Sústredenie“ a „Časovo citlivé upozornenia“.
+Navrhujem k tomu (každé na tvoje slovo): B64 (XS), počítadlo balíčkov „Kúpené tento mesiac: 1 z 9“ (XS), história balíčkov (S), P1 / H1 zo stránky o balíčkoch (S / M – ekonomika, najprv sa ťa spýtam).
 
 ## Build 18 – Nové veci: rohy, štatistiky a voľné noci (do 22. 12. build 17, do 20. 12. build 16, do 17. 12. build 15; začatý 5. 12., čaká za Vianocami a zatrasením)
 

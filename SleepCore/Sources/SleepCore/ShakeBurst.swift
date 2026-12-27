@@ -2,7 +2,7 @@ import Foundation
 
 /// 14e1 (B48): the shake RECORDER's pure core. It cuts a stream of user-acceleration samples into bursts and summarizes
 /// each one, so the owner's real shakes (and the ones UIKit misses) can be read from the diagnostic track. It decides
-/// nothing – no night is ever confirmed from it; step 14e2 will build the gentler detector from the recordings.
+/// nothing – no night is ever confirmed from it; `ShakeDetector` is the detector built from the recordings.
 public struct ShakeSample: Equatable, Sendable {
     public var t: TimeInterval
     public var x: Double
@@ -121,17 +121,19 @@ public struct ShakeBurstSummarizer: Sendable {
                           reversalRate: duration > 0 ? Double(low) / duration : 0)
     }
 
+    /// A number with `d` decimals, digits only (no locale), for the diagnostic lines.
+    static func number(_ v: Double, _ d: Int) -> String {
+        let m = pow(10.0, Double(d))
+        let r = (v * m).rounded() / m
+        let whole = Int(r)
+        let frac = Int(((r - Double(whole)) * m).rounded())
+        return d == 0 ? "\(whole)" : "\(whole).\(String(frac).leftPad(d))"
+    }
+
     /// The diagnostic line of a burst, e.g. `dur=1.20 n=60 peak=1.84 axis=x rev=7/5/2 hz=5.8` (digits only, no locale).
     public static func line(_ b: ShakeBurst) -> String {
-        func f(_ v: Double, _ d: Int) -> String {
-            let m = pow(10.0, Double(d))
-            let r = (v * m).rounded() / m
-            let whole = Int(r)
-            let frac = Int(((r - Double(whole)) * m).rounded())
-            return d == 0 ? "\(whole)" : "\(whole).\(String(frac).leftPad(d))"
-        }
-        return "dur=\(f(b.duration, 2)) n=\(b.samples) peak=\(f(b.peak, 2)) axis=\(b.axis.rawValue) "
-            + "rev=\(b.reversalsLow)/\(b.reversalsMid)/\(b.reversalsHigh) hz=\(f(b.reversalRate, 1))"
+        return "dur=\(number(b.duration, 2)) n=\(b.samples) peak=\(number(b.peak, 2)) axis=\(b.axis.rawValue) "
+            + "rev=\(b.reversalsLow)/\(b.reversalsMid)/\(b.reversalsHigh) hz=\(number(b.reversalRate, 1))"
     }
 }
 

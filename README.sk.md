@@ -145,7 +145,7 @@ python3 tools/i18n/keys.py   # po builde: chýbajúce / nepreložené kľúče v
 - **Prvé noci s mestom (F3):** ako rastie mesto zo skutočných nocí.
 - **Apple Developer Program (F6):**
   - appka nebude po 7 dňoch expirovať,
-  - upozornenia *time-sensitive* prebijú Sústredenie,
+  - neodkladné hlásenia (*time-sensitive*) prídu aj v režime Môj čas (*Focus*),
   - **AlarmKit** (systémový budík, zazvoní aj po reštarte iOS),
   - neskôr HealthKit a Apple Watch (overenie spánku, budík vibráciou na zápästí),
   - TestFlight.
