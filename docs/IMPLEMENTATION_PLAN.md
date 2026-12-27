@@ -4903,8 +4903,8 @@ exactly as it is – Opus's reading of his answer, told to him: nothing he uses 
 that were real shakes have 11 – 38 direction reversals at 0.5 g (5.3 – 9.8 per second), a peak of 1.28 – 4.26 g and last
 1.6 – 5.7 s; all other bursts (picking the phone up, switching the alarm off, the bedside table) have **at most 1**, also with
 peaks up to 2.77 g. So the reversals decide, never the force. iOS recognised 4 of the shakes; it missed one on the LOCKED
-phone (18 Dec, `app=bg lock=1`, 15 reversals), two while the app was just opening (nap 17 Dec) and cancelled one in the open
-app (quick night 2 Dec). Bursts arrive with `app=bg lock=1` up to 154 s after the wake time – the ringing app is alive.
+phone (18 Dec, `app=bg lock=1`, 15 reversals), two while the app was just opening (nap 17 Dec) and never finished one in the
+open app (quick night 2 Dec: `began`, no `ended`). Bursts arrive with `app=bg lock=1` up to 154 s after the wake time – the ringing app is alive.
 Only summaries are stored, no raw samples: the thresholds are proven on his phone, not replayed.
 
 - [ ] **17a the detector.** `SleepCore/ShakeDetector` (pure, streaming, tests first): per axis, a swing past +0.5 g and past

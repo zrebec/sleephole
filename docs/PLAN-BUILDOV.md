@@ -282,7 +282,7 @@ rozhodnutiami je na stránke https://claude.ai/artifact/5LiXTgVAXiz7izCDJYrAYn.
 
 Po piatej hotovej noci sa iPhone po „Pokračovať“ môže spýtať na hodnotenie – najviac raz za verziu a raz za 120 dní, nikdy počas noci. V Nastaveniach pribudne „Ohodnotiť SleepHole“. Appka vie otvoriť mesto z odkazu, ktorý potrebuje januárový event. Stránka v obchode bude v troch jazykoch s novými obrázkami.
 
-**Vydaná 22. 12. 2026 večer** (overené 27. 12. vo verejných údajoch Apple). Otvorené: januárový event „Zasnežené mesto“ (8. – 31. 1. 2027) – 27. 12. si dal áno na jeho odoslanie; stránka appky na webe dostáva slovenčinu, češtinu a zasnežený obrázok náhľadu.
+**Vydaná 22. 12. 2026 večer** (overené 27. 12. vo verejných údajoch Apple). Januárový event „Zasnežené mesto“ (8. – 31. 1. 2027) je od 27. 12. na kontrole u Apple; stránka appky na webe je od 27. 12. aj po slovensky a česky.
 
 ## Build 17 – Doladenie: zatrasenie (do 22. 12. build 16; tvoje áno 20. 12.; hneď po Vianociach)
 
@@ -292,7 +292,7 @@ Po piatej hotovej noci sa iPhone po „Pokračovať“ môže spýtať na hodnot
 
 **Kroky:** 17a vlastné rozpoznanie (v práci), 17b potvrdenie na zamknutom telefóne – správa „Dobré ráno“, stíšenie oboch budíkov, výsledok počká na otvorenie appky, 17c texty v sprievodcovi a Nastaveniach, 17d inštalácia, krátka skúška a 2 – 3 skutočné rána, 17z vydanie. Pracnosť M – L.
 
- Navrhujem k tomu (každé na tvoje slovo): B64 (XS), počítadlo balíčkov „Kúpené tento mesiac: 1 z 9“ (XS), história balíčkov (S), P1 / H1 zo stránky o balíčkoch (S / M – ekonomika, najprv sa ťa spýtam), názvy nastavení podľa iPhonu (XS, návrh 27. 12.): iOS hovorí „Môj čas“ a „Neodkladné hlásenia“, appka „Sústredenie“ a „Časovo citlivé upozornenia“.
+Navrhujem k tomu (každé na tvoje slovo): B64 (XS), počítadlo balíčkov „Kúpené tento mesiac: 1 z 9“ (XS), história balíčkov (S), P1 / H1 zo stránky o balíčkoch (S / M – ekonomika, najprv sa ťa spýtam), názvy nastavení podľa iPhonu (XS, návrh 27. 12.): iOS hovorí „Môj čas“ a „Neodkladné hlásenia“, appka „Sústredenie“ a „Časovo citlivé upozornenia“.
 
 ## Build 18 – Nové veci: rohy, štatistiky a voľné noci (do 22. 12. build 17, do 20. 12. build 16, do 17. 12. build 15; začatý 5. 12., čaká za Vianocami a zatrasením)
 
