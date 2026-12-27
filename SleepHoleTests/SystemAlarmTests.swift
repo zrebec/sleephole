@@ -23,6 +23,10 @@ final class FakeSystemAlarm: SystemAlarm {
     }
 
     var consent: SystemAlarmConsent
+    /// THE alarm is alerting (the tests of the shake listener set it; the pre-alarm and the warning never do).
+    var backupRinging = false
+    private(set) var ringingReads = 0
+    var isRinging: Bool { ringingReads += 1; return backupRinging }
     /// What the owner "answers" when asked.
     var answer: SystemAlarmConsent = .allowed
     /// false = the system refuses to schedule.

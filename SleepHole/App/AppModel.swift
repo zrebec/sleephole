@@ -87,9 +87,11 @@ final class AppModel {
     private let monitor = LifecycleMonitor()
     /// The diagnostic track of the running night / nap (13ab): local only, never through `append` / `save()`.
     let diag = Diagnostics()
+    /// 17a (B48): the app's own shake recognition, only while the alarm rings.
+    @ObservationIgnored let shakeListening = ShakeListening()
     #if DEBUG
     /// 14e1 (B48): the shake recorder (Debug builds only) – it reports, it never confirms.
-    @ObservationIgnored let shake = ShakeRecording()
+    @ObservationIgnored lazy var shake = ShakeRecording(listening: shakeListening)
     #endif
     private let lockLab = LockLab()
     private var alarmTask: Task<Void, Never>?
@@ -1790,10 +1792,12 @@ final class AppModel {
                 if preAlarmKeepAliveToken != nil, now >= log.window.wake + Self.preAlarmKeepAliveMax {
                     endPreAlarmKeepAlive(why: "limit")
                 }
+                updateShakeListening(rec, now: now)             // 17a: at once, with the alarm
                 setPhase(.alarm)
             } else {
                 endPreAlarmIfConsentLost()
                 beginPreAlarmKeepAliveIfDue(now: now, rec: rec)
+                stopShakeListening(rec, why: "quiet")          // never before the wake time (a moved clock)
                 setPhase(.building)
             }
             return
@@ -3687,6 +3691,7 @@ final class AppModel {
 
 
     private func finalize(_ rec: NightRecord) {
+        stopShakeListening(rec, why: rec.log.confirmedAt != nil ? "confirmed" : "ended")    // 17a: before the track's `end`
         #if DEBUG
         stopShakeRecorder(rec, now: clock.now)       // 14e1: before the track's `end` line
         #endif
