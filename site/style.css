@@ -1,5 +1,5 @@
 /* SleepHole – landing, support and privacy pages. No external resources, no JavaScript.
-   The pages link this file as style.css?v=N – raise N in both pages with every change here, or a browser / the
+   The pages link this file as style.css?v=N – raise N in ALL pages (also sk/ and cs/) with every change here, or a browser / the
    CDN may pair new HTML with the old sheet for a while (seen 2026-10-12: bullets and full-size images). */
 :root {
   --bg: #f5f6fc;
@@ -100,6 +100,27 @@ p, ul, ol { margin: 0 0 .9rem; }
   .band nav a { writing-mode: vertical-rl; transform: rotate(180deg); padding: .8rem 0; min-width: 44px; justify-content: center; }
   html { scroll-padding-top: 1.5rem; }
 }
+
+/* "(anglicky)" after the privacy link: a second line in the top bar, so three items fit a narrow screen */
+.band nav a small { display: block; font-size: .72rem; line-height: 1.2; color: var(--panel-muted); }
+.band nav a.ext { flex-direction: column; justify-content: center; line-height: 1.25; }
+@media (min-width: 1000px) {
+  .band nav a.ext { flex-direction: row; gap: .35rem; }
+  .band nav a small { font-size: .8rem; }
+}
+
+/* ---- language switcher (hero and footer) ---- */
+.langs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.3rem; }
+.langs a, .site-foot .langs a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 .95rem;
+  border: 1px solid var(--line); border-radius: 999px;
+  font-size: .95rem; text-decoration: none;
+}
+.langs a[aria-current="page"] { font-weight: 700; border-color: currentColor; }
+.langs a:hover { text-decoration: underline; }
+.hero .langs a { border-color: rgba(255, 255, 255, .28); color: var(--panel-text); }
+.hero .langs a[aria-current="page"] { border-color: var(--moon); color: var(--moon); }
+.site-foot nav.langs { margin: .4rem 0 1rem; gap: .5rem; }
 
 /* ---- hero: always a night sky ---- */
 .hero {
