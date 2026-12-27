@@ -1,7 +1,7 @@
-# App Store texts for 1.2.1 (saved as a draft in App Store Connect 2026-12-22)
+# App Store texts for 1.2.1 (in the App Store since 2026-12-22)
 
-The product-page texts of SleepHole 1.2.1 in English (the primary language), Slovak and Czech, as they stand in the
-1.2.1 draft. Against 1.1: a longer name, the snow line in the description, keywords without the words that the name
+The product-page texts of SleepHole 1.2.1 in English (the primary language), Slovak and Czech, as they were
+saved in the 1.2.1 draft; the version is public since 2026-12-22 19:43 UTC. Against 1.1: a longer name, the snow line in the description, keywords without the words that the name
 already holds, eight panorama screenshots per language (`build/store/final-1.2.1`). Nothing is submitted before his yes;
 when a field changes in App Store Connect, change this file in the same step.
 
