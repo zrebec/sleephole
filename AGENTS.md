@@ -35,9 +35,8 @@ by build – the roadmap is plan §0b.
    `sleephole://` links and the store page in EN / SK / CS. SleepHole is public in the App Store since 2026-12-22, 1.2.1
    since that evening (19:43 UTC). Still open from them: his checks B1 – B4 on the build 15 page (map below) and bug B65
    (§11a: one night with growing CPU, the cause not found, not seen again in the nights of 18 – 20 Dec; Debug builds record the evidence).
-2. **The steps "now" of 2026-12-27 (his word; plan §12):** the In-App Event "Snowy Town January 2027" – **his yes to submit
-   this one event**, it waits for his Chrome (Claude extension, signed in to App Store Connect); the PR with the Slovak and
-   Czech web pages, the snowy link preview and this plan update – his merge; his own site – he uploads two files.
+2. **The January In-App Event "Snowy Town January 2027" is in App Review** since 2026-12-27 ~19:55 (plan §12); Apple answers
+   by e-mail within about 48 hours. Approved → it shows by itself from 5 January; rejected → read the reason with him.
 3. **Next: build 17 – the shake (§0b row 17), starts on his word.** Two decisions first: listen only while the alarm rings
    (Opus: yes), and whether it counts in Strict mode. Proposed beside it, each on his word: B64, the parcel counter, the
    parcel history, P1 / H1 of the parcels page.

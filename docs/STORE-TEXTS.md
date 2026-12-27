@@ -228,10 +228,10 @@ DOBRÉ VĚDĚT
 Město zůstává zasněžené do 31. ledna. Dobrou noc!
 ```
 
-## In-App Event "Snowy Town January 2027" (draft)
+## In-App Event "Snowy Town January 2027" (submitted to App Review 2026-12-27)
 
 Badge Special Event, 8 to 31 January 2027, shown from 5 January, all countries, deep link `sleephole://town` (works from
-1.2.1 on, so submit it only once 1.2.1 is approved). Images: `tools/store/event.py`.
+1.2.1 on, which is live). Images: `tools/store/event.py`.
 
 | | Name (30) | Short (50) | Long (120) |
 |---|---|---|---|
