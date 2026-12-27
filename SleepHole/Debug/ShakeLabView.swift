@@ -12,7 +12,18 @@ struct ShakeLabView: View {
         let text: String
     }
 
-    @State private var motion = MotionShake()
+    /// The lab's own sums: the sensor itself is the app's one reader.
+    private final class Lab {
+        var summarizer = ShakeBurstSummarizer()
+        var detector = ShakeDetector()
+        var recognisedAt: TimeInterval?
+    }
+
+    /// After a recognised shake the detector is re-armed this much later, so the next try counts too.
+    private static let rearmAfter: TimeInterval = 1.5
+
+    @Environment(AppModel.self) private var model
+    @State private var lab = Lab()
     @State private var running = false
     @State private var unavailable = false
     @State private var rows: [Row] = []
@@ -53,15 +64,35 @@ struct ShakeLabView: View {
         .onReceive(NotificationCenter.default.publisher(for: .deviceShakeCancelled)) { _ in add(L("iOS shake: cancelled")) }
     }
 
+    private var motion: MotionShake { model.shakeListening.motion }
+
     private func start() {
-        motion.onBurst = { b in add(ShakeBurstSummarizer.line(b)) }
-        unavailable = !motion.start()
-        running = motion.isRunning
+        lab.summarizer = ShakeBurstSummarizer()
+        lab.detector.reset()
+        lab.recognisedAt = nil
+        motion.onLabSample = { s in hear(s) }
+        unavailable = !motion.start(.lab)
+        running = !unavailable
     }
 
     private func stop() {
-        motion.stop()
+        guard running else { return }
+        motion.stop(.lab)
+        motion.onLabSample = nil
         running = false
+        if let b = lab.summarizer.finish() { add(ShakeBurstSummarizer.line(b)) }
+    }
+
+    private func hear(_ s: ShakeSample) {
+        if let b = lab.summarizer.feed(s) { add(ShakeBurstSummarizer.line(b)) }
+        if let at = lab.recognisedAt, s.t - at > Self.rearmAfter {
+            lab.detector.reset()
+            lab.recognisedAt = nil
+        }
+        if let found = lab.detector.feed(s) {
+            lab.recognisedAt = s.t
+            add(L("SleepHole: shake recognised") + " · " + ShakeDetector.line(found))
+        }
     }
 
     private func add(_ text: String) {

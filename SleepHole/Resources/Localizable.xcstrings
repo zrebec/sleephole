@@ -27506,6 +27506,28 @@
           }
         }
       }
+    },
+    "SleepHole: shake recognised": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SleepHole: shake recognised"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SleepHole: zatrasenie rozpoznané"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SleepHole: zatřesení rozpoznáno"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
