@@ -54,7 +54,7 @@ enum GuideText {
                         text: L("Want to read a message? Tap 🌙 Pause – \(m(PausePolicy.duration)) outside the app, the first one each night is free."))
         case 6:
             return Page(art: "⏰📳", cat: "buddy-cat-happy", title: L("Morning"),
-                        text: L("Shake your phone or enter your code – from \(m(NightWindow.earlyConfirm)) before the alarm. Within \(m(NightWindow.onTimeConfirm)) after it, the building is done!"))
+                        text: L("When the alarm rings, shake your phone – even a locked one. Or enter your code, from \(m(NightWindow.earlyConfirm)) before the alarm. Within \(m(NightWindow.onTimeConfirm)) after it, the building is done!"))
         case 7:
             return Page(art: "🪙🏙️", cat: "buddy-cat-happy", title: L("Rewards"),
                         text: L("A finished night pays \(coins(Economy.nightBase + Economy.levelBonus(level: 1)))–\(coins(Economy.nightBase + Economy.levelBonus(level: 4))) 🪙 by your level, +\(PausePolicy.undisturbedBonus) without a pause, +\(Economy.calmHourBonus) for every calm hour, and up to \(Fmt.percent(Economy.consistencyPercentPerNight * Economy.consistencyWindow)) more for consistency. Your town gets residents and taller buildings."))
@@ -112,6 +112,7 @@ enum GuideText {
             RuleGroup(title: L("Morning"), items: [
                 L("The alarm rings for \(m(rules.alarmDuration)), also in silent mode; if you allow the system alarm, it rings as a backup."),
                 L("Confirm you're up by shaking the phone or entering the code, from \(m(NightWindow.earlyConfirm)) before the alarm."),
+                L("While the alarm rings, shaking works on a locked phone too."),
                 L("Within \(m(NightWindow.onTimeConfirm)) after the alarm: a finished building. Within \(m(NightWindow.lateConfirm)): unfinished. Later: ruins."),
                 L("Your next finished night repairs a ruin."),
             ]),
