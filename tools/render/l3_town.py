@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """A town block of level 3 candidates beside shipped buildings (same projection and draw order as demo_town.py).
-usage (repo root, after l3_sport.py and l3_civic.py): python3 tools/render/l3_town.py out.png [max_width] [plan.json]"""
+usage (repo root, after the other l3_*.py): python3 tools/render/l3_town.py out.png [max_width] [wow | plan.json]"""
 import json, os, sys
 from PIL import Image
 W=''
@@ -21,12 +21,25 @@ PLAN='''{"cols": 9, "rows": 9, "roadCols": [4], "roadRows": [4], "buildings": [[
   ["v-sedan-se", 1, 4]]}'''
 PPU=181.0; HW=0.70710678*PPU; HH=0.35355339*PPU
 cat={}
-for d in ('assets/sprites','build/l3-candidates/sport','build/l3-candidates/civic'):
+for d in ('assets/sprites',*('build/l3-candidates/'+k for k in ('sport','civic','park','castle','observatory'))):
     p=os.path.join(W,d,'catalog.json')
     if os.path.exists(p):
         for e in json.load(open(p)): e['_p']=os.path.join(W,d,e['file']); cat[e['id']]=e
+WOW='''{"cols": 9, "rows": 9, "roadCols": [4], "roadRows": [4], "buildings": [["cand-castle", 0, 0],
+  ["l3-townhall", 5, 0],
+  ["l4-sky-a-0", 7, 0],
+  ["l2-library-b", 5, 2],
+  ["cand-observatory", 7, 2],
+  ["l3-hospital", 0, 5],
+  ["cand-church-a", 2, 5],
+  ["cand-pool-a", 0, 7],
+  ["cand-cinema-b", 2, 7],
+  ["cand-park", 5, 5]], "cars": [["v-taxi-se", 6, 4],
+  ["v-sedan-sw", 4, 2],
+  ["v-ambulance-ne", 4, 7]]}'''   # castle, amusement park, observatory: python3 tools/render/l3_town.py out.png 2000 wow
 out=sys.argv[1]; maxw=int(sys.argv[2]) if len(sys.argv)>2 else 2000
-plan=json.load(open(sys.argv[3])) if len(sys.argv)>3 else json.loads(PLAN)
+arg=sys.argv[3] if len(sys.argv)>3 else ''
+plan=json.loads(WOW if arg=='wow' else PLAN) if arg in ('','wow') else json.load(open(arg))
 C,R=plan['cols'],plan['rows']; rc,rr=set(plan['roadCols']),set(plan['roadRows'])
 items=[]
 def put(sid,c,r):
