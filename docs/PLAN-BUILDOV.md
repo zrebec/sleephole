@@ -326,7 +326,9 @@ skúška). Skúška pohybu cez noc – od nej závisí +11 🪙, keď telefón l
 
 - **Pestré mesto – nové budovy úrovne 3 (tvoj nápad 28. 12.):** futbalový štadión, športová hala, plaváreň, železničná
   stanica, kino, pošta, hotel, kostol a tri WOW budovy: zábavný park, hrad na skale, hvezdáreň. **Tvoja voľba 28. 12.: malý
-  samostatný build hneď po 17** (dostane číslo 18, ďalšie sa posunú o jedno). Náhľady na výber sú hotové:
+  samostatný build hneď po 17** (dostane číslo 18, ďalšie sa posunú o jedno). **Tvoj výber 28. 12. večer:** oba návrhy
+  všetkých ôsmich budov, zábavný park, hvezdáreň a hrad v štýle Bratislavského hradu (jeden s červenými, jeden s modrými
+  strechami); hrad a park do úrovne 4, ostatné do úrovne 3, WOW budovy sa môžu opakovať. Náhľady:
   https://claude.ai/artifact/NUC5xvTLXo54NrtqZVTtWN (skladáme ich sami a z balíkov Kenney, ktoré už máš). City Kit
   sa nekupuje (tvoje rozhodnutie 28. 12.). **Cieľ do budúcna (živé mesto):** hasiči a polícia majú svoj okruh,
   sanitka vozí do nemocnice – pravidlá zatiaľ žiadne
