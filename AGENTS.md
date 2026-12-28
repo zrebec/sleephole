@@ -39,9 +39,10 @@ by build – the roadmap is plan §0b.
    by e-mail within about 48 hours. Approved → it shows by itself from 5 January; rejected → read the reason with him.
 3. **In work: build 17 – the shake (§10 "Build 17", branch `build/17`, since 2026-12-27).** His rules: our own recognition
    listens only while the alarm rings, also on the locked phone and in Strict mode. Steps: 17a the detector ✓ and 17c the words + the
-   names of iOS settings ✓, both on his phone since 28 Dec 09:03 (install A; tests on the build 17 page, map below); **two answers of his
-   are awaited: the four texts of 17b (the confirmation on the locked phone, next step) and whether the shake counts from the Watch's
-   pre-alarm, 25 s before the wake time**; then 17d his lab + 2 – 3 real mornings, 17z release. Proposed beside
+   names of iOS settings ✓, 17e the lab's journal ✓, all on his phone (install B, 28 Dec 15:54; tests on the build 17 page, map below).
+   His tests of 28 Dec: the shake on the locked phone ends our alarm and the system one. **The shake never counts during the Watch's
+   pre-alarm (his no, 28 Dec).** In work: 17b the confirmation on the locked phone (texts approved, spec in §10, branch
+   `step/17b-good-morning`); then its install, 17d the rest of his tests + 2 real mornings, 17z release. Proposed beside
    it, each on his word: B64, the parcel counter, the parcel history, P1 / H1 of the parcels page.
 4. **Then:** 18 the corners (his picks: C "Kocky" + tab bar T2; the two untracked `*15a*Tests.swift` files in the main
    checkout are its harness – keep them), statistics, nights off; 19 polishing; 20 the living town.
