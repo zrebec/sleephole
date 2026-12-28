@@ -325,10 +325,11 @@ skúška). Skúška pohybu cez noc – od nej závisí +11 🪙, keď telefón l
 ## Neskôr (bez čísla buildu)
 
 - **Pestré mesto – nové budovy úrovne 3 (tvoj nápad 28. 12.):** futbalový štadión, športová hala, plaváreň, železničná
-  stanica, kino, pošta, hotel, kostol. Claude navrhuje malý samostatný build hneď po 17 a najprv náhľady na výber, na tvoje
-  slovo. Časti máme v balíkoch Kenney; platený City Kit od Pocket Diorama (30 $ do 5. 1.) má štadión tiež, najprv
-  treba vyskúšať jeho ukážku zadarmo. **Cieľ do budúcna (živé mesto):** hasiči a polícia majú svoj okruh, sanitka vozí
-  do nemocnice – pravidlá zatiaľ žiadne
+  stanica, kino, pošta, hotel, kostol. Claude navrhuje malý samostatný build hneď po 17, na tvoje slovo.
+  Náhľady na výber sú hotové: https://claude.ai/artifact/NUC5xvTLXo54NrtqZVTtWN
+  (budovy sú poskladané nami, doplnky z balíkov Kenney). Platený City Kit od Pocket Diorama (30 $ do 5. 1.) má štadión tiež,
+  najprv treba vyskúšať jeho ukážku zadarmo. **Cieľ do budúcna (živé mesto):** hasiči a polícia majú svoj okruh,
+  sanitka vozí do nemocnice – pravidlá zatiaľ žiadne
 - vyhodiť rýchlu noc, ktorá sa počíta do mesta (tvoje slovo 26. 11.: zjednodušia sa pravidlá, ako vývojár ju
   nepotrebuješ); noci, ktoré už v meste máš, ostanú – navrhujem build 17 (doladenie), na tvoje slovo
 - prísny režim ako záväzok; zvyšok stavebného úradu (výber budovy za jej cenu, zbierka, jedinečné budovy);
