@@ -4967,7 +4967,10 @@ Only summaries are stored, no raw samples: the thresholds are proven on his phon
       was 55 % in every try) and a shake later than ~14 s after the system alarm started (17b's background task). The nap O1 was
       confirmed by the detector in the OPEN app, not on the locked phone. **T4 done (16:13, 14 rows in the lab's journal):** a normal
       shake 14 reversals (iOS recognised it too), a gentler one 10 reversals (**iOS missed it, our detector did not**), putting the
-      phone down and picking it up at most 1 – the threshold 6 stays. The largest burst that was no shake: 3 reversals (the
+      phone down and picking it up at most 1 – the threshold 6 stays. **The page sorted by his wish (28 Dec ~16:40) into now / quick
+      night / real night / nap / done:** Q2 and O1 are done for what they proved (the system alarm after our two minutes; a nap in the
+      open app); their rest has new ids – Q5 media volume 0, O2 a nap on the locked phone. 5 of 13 done. By hand nobody can test the
+      result after a kill: unlocking the phone brings SleepHole to the front at once; it is proven in the simulator only. The largest burst that was no shake: 3 reversals (the
       cable pulled out), the threshold is 6. T1 done.
 - [x] **DECIDED 2026-12-28 ~15:35: the shake does NOT count during the Watch's pre-alarm** (his words: "Nie. Nechcem od bzučania
       hodiniek. Chceme naozaj užívateľa zobudiť"). The app's own recognition starts at the wake time and not earlier; the code of
