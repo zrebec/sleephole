@@ -25,7 +25,7 @@ for d in ('assets/sprites',*('build/l3-candidates/'+k for k in ('sport','civic',
     p=os.path.join(W,d,'catalog.json')
     if os.path.exists(p):
         for e in json.load(open(p)): e['_p']=os.path.join(W,d,e['file']); cat[e['id']]=e
-WOW='''{"cols": 9, "rows": 9, "roadCols": [4], "roadRows": [4], "buildings": [["cand-castle", 0, 0],
+WOW='''{"cols": 9, "rows": 9, "roadCols": [4], "roadRows": [4], "buildings": [["cand-castle-ba-a", 0, 0],
   ["l3-townhall", 5, 0],
   ["l4-sky-a-0", 7, 0],
   ["l2-library-b", 5, 2],
