@@ -4917,10 +4917,29 @@ Only summaries are stored, no raw samples: the thresholds are proven on his phon
       Built as specified; open for 17d, because no simulator has the sensor or a real AlarmKit alarm: `isRinging` against the
       real system alarm, the app alive on the locked phone while that alarm rings (17b's background task), the lab screen.
       After our two minutes with nothing ringing the detector is silent by his rule – iOS's own shake still works in the open app.
-- [ ] **17b confirmed on the locked phone.** The "good morning" notification (complete / unfinished / ruins / nap; time
-      sensitive; en / sk / cs – his look at the texts), both alarms silent, the celebration's sounds wait for the app to be
-      opened, the result screen survives a process killed before he opens the app, a short background task so that everything is
-      stored; a background task while the system alarm rings, so a shake can get through (B28).
+- [ ] **17b confirmed on the locked phone** (his "Áno, texty sedia, po inštalácii začni krok 17b", 2026-12-28 ~15:40; starts after 17e
+      is on his phone). Branch `step/17b-good-morning`. Spec (Opus, from the code of `d539aad`):
+      1. **The message.** Confirmed while the app is not active (`rest.appActive()` false) → one notification `good-morning`, time
+         sensitive, default sound (the only way to feel "it counted" with the phone locked). NOT in `nightIds` – `stopServices`
+         → `cancelNight` would remove it. Sent only when the night / nap was CONFIRMED (never at the expiry of the window) and
+         never when the app is in front. It goes away when the app becomes active and when the next night / nap starts.
+         Texts approved by him (sk): complete "☀️ Dobré ráno! Stavba je hotová" / "Vstávanie je potvrdené. Otvor SleepHole a pozri
+         si ju 🏗️"; unfinished "☀️ Dobré ráno! Stavba je rozostavaná" / "Vstávanie je potvrdené. Dokončí ju ďalšia dobrá noc 🌙";
+         ruins "☀️ Dobré ráno!" / "Vstávanie je potvrdené. Ruinu opraví ďalšia dobrá noc 🛠️"; a complete nap "☀️ Odpočinok hotový!" /
+         "Mince na teba čakajú v SleepHole 🪙". A nap that is not complete has no approved text → no message.
+      2. **The celebration waits.** `finalize` plays its sounds and voice at once, also from the locked phone. Not active → they are
+         kept and play once in `appBecameActive()`; the result screen is mounted anew then, so that its animations and the
+         confetti are seen from the start. In front → exactly as today.
+      3. **The result survives a killed process.** Finalized while not active → a small record in UserDefaults (record id, reward,
+         level-up, new achievements); at launch, with nothing running and the wake time at most 12 h ago, the result screen is
+         shown from it. Cleared once the app was active with the result, on "Continue", on a new night, a restore, a wipe.
+      4. **Time to finish.** `stopServices` ends the audio, so iOS may suspend the app at once: a background task `finish` from the
+         start of `finalize` until the system-alarm queue is empty and the message is handed over (at most 10 s).
+      5. **B28, the system alarm.** A background task `system-alarm` from 3 s before the system alarm is due (after our two
+         minutes, or at the wake time when ours cannot be heard) until the confirmation, the end of the ringing or iOS's expiry
+         (~30 s); its begin / end / expiry in the diagnostic track. Measured without it: a shake 14 s after the takeover got through.
+         What happens after the expiry is for his test; if the shake does not get through then, 17c's rule text is corrected.
+      Not part of it: listening before the wake time (his no), any rule of the night, the backup notifications.
 - [x] **17c the words** (his "uprav aj názvy a začni 17c", 2026-12-27 ~20:05; ✓ ~20:42, `62fade8`, merged `33307f6`; not on his phone yet): the
       guide's morning page, one new rule and the Settings footer say that the shake works on a locked phone while the alarm
       rings; **the names of iOS settings as iOS says them** – sk „Môj čas“ and „Neodkladné hlásenia“, cs „Neodkladná
@@ -4933,12 +4952,20 @@ Only summaries are stored, no raw samples: the thresholds are proven on his phon
 - [ ] **17d install and proof** (install A = 17a + 17c on his phone since 2026-12-28 09:03; page https://claude.ai/artifact/72Tu8LJ65nvUec4DpY7mpG, nine tests, none answered
       yet): the build page, a quick lab with his hands (locked + our alarm; locked + media volume 0 = the
       system alarm; locked + Strict mode; a nap), then 2 – 3 real mornings. Never after his bedtime.
-- [ ] **OPEN, his decision (asked 2026-12-28): the Watch's pre-alarm.** With "Apple Watch buzz before the alarm" a silent system alarm
-      rings 25 s before the wake time. In the night 27 → 28 Dec a real shake on the LOCKED phone (18 reversals, peak 2.72 g) came
-      12 s before the wake time, while the Watch was buzzing. `updateShakeListening` starts at the wake time, so install A would
-      not count it. Opus proposes: listen from the pre-alarm when the night has one (`preAlarmAt`); nights without it do not change.
-      The same line shows that motion reaches the locked app while a system alarm of ours is alerting (B28) – with the pre-alarm's
-      keep-alive; the alarm after our own two minutes is still to be proven (tests Q2 / Q3 of the page).
+      **Read from his phone's journal, 2026-12-28 afternoon (install A):** the shake on the LOCKED phone works with both alarms.
+      Q1 at 15:09 – our alarm audible for 5 s, `detect … app=bg lock=1`, both alarms silent. Q2 at 15:27 – our alarm rang its two
+      minutes, the real SYSTEM alarm took over at 15:27:00 and the shake at 15:27:14 ended it (recognised in 0.54 s, the app in the
+      background, the phone locked; no `listen stop why=quiet`, so nobody stopped it by hand). Still unproven: media volume 0 (it
+      was 55 % in every try) and a shake later than ~14 s after the system alarm started (17b's background task). The nap O1 was
+      confirmed by the detector in the OPEN app, not on the locked phone. The largest burst that was no shake: 3 reversals (the
+      cable pulled out), the threshold is 6. T1 done.
+- [x] **DECIDED 2026-12-28 ~15:35: the shake does NOT count during the Watch's pre-alarm** (his words: "Nie. Nechcem od bzučania
+      hodiniek. Chceme naozaj užívateľa zobudiť"). The app's own recognition starts at the wake time and not earlier; the code of
+      17a stays as it is. Opus had proposed to listen from the silent system alarm 25 s before the wake time, because three real
+      shakes came in those seconds (05:59:48 that morning, and the first Q1 and Q2 of the afternoon). Do not propose it again.
+- [ ] **17e the lab's journal** (his "určite výsledky z laboratória zapisuj aj permanentne", 2026-12-28 ~15:27): every row of the
+      Shake lab is also appended to `Documents/shake-lab.log` in the app's container and stays there after "Clear"; the screen
+      says that the lab only records (he expected it to stop on a shake). Branch `step/17e-lab-journal`.
 - [ ] **17z release** – the version number on his word.
 
 ## 11. Testing strategy
