@@ -1,6 +1,6 @@
 # SleepHole – plán podľa buildov
 
-Stav k 27. 12. 2026. Slovenská verzia plánu pre majiteľa. Pre agentov je zdrojom pravdy anglický plán
+Stav k 28. 12. 2026. Slovenská verzia plánu pre majiteľa. Pre agentov je zdrojom pravdy anglický plán
 `docs/IMPLEMENTATION_PLAN.md`, kapitola §0b; keď sa zmení tam, zmení sa aj tu.
 
 ## Ako pracujeme
@@ -325,10 +325,10 @@ skúška). Skúška pohybu cez noc – od nej závisí +11 🪙, keď telefón l
 ## Neskôr (bez čísla buildu)
 
 - **Pestré mesto – nové budovy úrovne 3 (tvoj nápad 28. 12.):** futbalový štadión, športová hala, plaváreň, železničná
-  stanica, kino, pošta, hotel, kostol. Claude navrhuje malý samostatný build hneď po 17, na tvoje slovo.
-  Náhľady na výber sú hotové: https://claude.ai/artifact/NUC5xvTLXo54NrtqZVTtWN
-  (budovy sú poskladané nami, doplnky z balíkov Kenney). Platený City Kit od Pocket Diorama (30 $ do 5. 1.) má štadión tiež,
-  najprv treba vyskúšať jeho ukážku zadarmo. **Cieľ do budúcna (živé mesto):** hasiči a polícia majú svoj okruh,
+  stanica, kino, pošta, hotel, kostol a tri WOW budovy: zábavný park, hrad na skale, hvezdáreň. **Tvoja voľba 28. 12.: malý
+  samostatný build hneď po 17** (dostane číslo 18, ďalšie sa posunú o jedno). Náhľady na výber sú hotové:
+  https://claude.ai/artifact/NUC5xvTLXo54NrtqZVTtWN (skladáme ich sami a z balíkov Kenney, ktoré už máš). City Kit
+  sa nekupuje (tvoje rozhodnutie 28. 12.). **Cieľ do budúcna (živé mesto):** hasiči a polícia majú svoj okruh,
   sanitka vozí do nemocnice – pravidlá zatiaľ žiadne
 - vyhodiť rýchlu noc, ktorá sa počíta do mesta (tvoje slovo 26. 11.: zjednodušia sa pravidlá, ako vývojár ju
   nepotrebuješ); noci, ktoré už v meste máš, ostanú – navrhujem build 17 (doladenie), na tvoje slovo
