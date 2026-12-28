@@ -27572,6 +27572,182 @@
           }
         }
       }
+    },
+    "☀️ Good morning! Your building is finished": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "☀️ Good morning! Your building is finished"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "☀️ Dobré ráno! Stavba je hotová"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "☀️ Dobré ráno! Stavba je hotová"
+          }
+        }
+      }
+    },
+    "Getting up is confirmed. Open SleepHole and take a look 🏗️": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getting up is confirmed. Open SleepHole and take a look 🏗️"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vstávanie je potvrdené. Otvor SleepHole a pozri si ju 🏗️"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vstávání je potvrzeno. Otevři SleepHole a podívej se na ni 🏗️"
+          }
+        }
+      }
+    },
+    "☀️ Good morning! Your building is unfinished": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "☀️ Good morning! Your building is unfinished"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "☀️ Dobré ráno! Stavba je rozostavaná"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "☀️ Dobré ráno! Stavba je nedokončená"
+          }
+        }
+      }
+    },
+    "Getting up is confirmed. Your next good night will finish it 🌙": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getting up is confirmed. Your next good night will finish it 🌙"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vstávanie je potvrdené. Dokončí ju ďalšia dobrá noc 🌙"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vstávání je potvrzeno. Dokončí ji další dobrá noc 🌙"
+          }
+        }
+      }
+    },
+    "☀️ Good morning!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "☀️ Good morning!"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "☀️ Dobré ráno!"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "☀️ Dobré ráno!"
+          }
+        }
+      }
+    },
+    "Getting up is confirmed. Your next good night will repair the ruin 🛠️": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getting up is confirmed. Your next good night will repair the ruin 🛠️"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vstávanie je potvrdené. Ruinu opraví ďalšia dobrá noc 🛠️"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vstávání je potvrzeno. Ruinu opraví další dobrá noc 🛠️"
+          }
+        }
+      }
+    },
+    "☀️ Nap complete!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "☀️ Nap complete!"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "☀️ Odpočinok hotový!"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "☀️ Odpočinek hotový!"
+          }
+        }
+      }
+    },
+    "Your coins are waiting in SleepHole 🪙": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your coins are waiting in SleepHole 🪙"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mince na teba čakajú v SleepHole 🪙"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mince na tebe čekají v SleepHole 🪙"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

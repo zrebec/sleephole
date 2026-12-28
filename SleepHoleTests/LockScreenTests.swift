@@ -574,7 +574,8 @@ struct LockScreenTests {
         let (s, _, _) = await ringingScene(keepAlive: ka)
         s.model.abandonNight()
         await s.model.systemAlarmIdle()
-        #expect(ka.began == 1 && ka.open == 0)
+        await s.model.finishWork?.value                                    // 17b: a finalize in the background has its own task
+        #expect(ka.names == ["lock-warning", "finish"] && ka.open == 0)
     }
 
     /// W7 (14b1): the pre-alarm's keep-alive has its OWN token – a Strict lock warning in the same window neither shares

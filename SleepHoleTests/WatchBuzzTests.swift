@@ -331,7 +331,8 @@ struct WatchBuzzTests {
         g.clock.now = wake - 26; g.model.refresh()
         g.model.abandonNight()
         await g.model.systemAlarmIdle()
-        #expect(ka2.began == 1 && ka2.open == 0)
+        await g.model.finishWork?.value                                    // 17b
+        #expect(ka2.names == ["pre-alarm", "finish"] && ka2.open == 0)
     }
 
     @Test func aNightWithTheSwitchOffBeginsNoKeepAlive() async {
