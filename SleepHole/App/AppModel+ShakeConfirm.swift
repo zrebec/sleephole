@@ -20,26 +20,33 @@ final class ShakeListening {
 
 extension AppModel {
     /// Called from `refresh` for the running night / nap: listens from the wake time while something rings – our own
-    /// alarm's minutes, or the system alarm after them.
-    func updateShakeListening(_ rec: NightRecord, now: Date) {
-        guard now >= rec.window.wake, rec.window.canConfirm(at: now), rec.log.confirmedAt == nil,
-              // the system alarm is asked only after our own minutes: it is an IPC call
-              now < rec.wake + rec.rules.alarmDuration || systemAlarm.isRinging else {
+    /// alarm's minutes, or the system alarm after them. Returns whether the system alarm rings, when it was asked.
+    @discardableResult
+    func updateShakeListening(_ rec: NightRecord, now: Date) -> Bool? {
+        var ringing: Bool?
+        var wanted = now >= rec.window.wake && rec.window.canConfirm(at: now) && rec.log.confirmedAt == nil
+        // the system alarm is asked only after our own minutes: it is an IPC call
+        if wanted, now >= rec.wake + rec.rules.alarmDuration {
+            ringing = systemAlarm.isRinging
+            wanted = ringing == true
+        }
+        guard wanted else {
             stopShakeListening(rec, why: "quiet")
-            return
+            return ringing
         }
         let listening = shakeListening
         guard listening.recordID == nil, listening.unavailableID != rec.id,
-              servicesEnabled || listening.motion.source != nil else { return }
+              servicesEnabled || listening.motion.source != nil else { return ringing }
         listening.detector.reset()
         listening.motion.onSample = { [weak self] s in self?.hearShakeSample(s) }
         guard listening.motion.start(.detector) else {
             listening.unavailableID = rec.id
             diag.note("shake", "listen unavailable")
-            return
+            return ringing
         }
         listening.recordID = rec.id
         diag.note("shake", "listen start \(shakeContext())")
+        return ringing
     }
 
     /// `why`: confirmed, ended (abandoned / the window) or quiet (nothing rings any more).
