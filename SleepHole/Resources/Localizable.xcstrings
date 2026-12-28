@@ -26671,28 +26671,6 @@
         }
       }
     },
-    "Shake the phone the way you would to confirm getting up. Each burst of motion is listed with its length, samples, peak (g), main axis, direction reversals at 0.5 / 0.8 / 1.2 g and reversals per second – and what iOS itself made of the shake. Nothing is stored and nothing is confirmed.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shake the phone the way you would to confirm getting up. Each burst of motion is listed with its length, samples, peak (g), main axis, direction reversals at 0.5 / 0.8 / 1.2 g and reversals per second – and what iOS itself made of the shake. Nothing is stored and nothing is confirmed."
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zatras telefónom tak, ako by si potvrdzoval vstávanie. Každý nápor pohybu sa vypíše s dĺžkou, počtom vzoriek, špičkou (g), hlavnou osou, zmenami smeru pri 0,5 / 0,8 / 1,2 g a zmenami za sekundu – aj s tým, čo z trasenia urobil samotný iOS. Nič sa neukladá a nič sa nepotvrdzuje."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zatřes telefonem tak, jak bys potvrzoval vstávání. Každý nápor pohybu se vypíše s délkou, počtem vzorků, špičkou (g), hlavní osou, změnami směru při 0,5 / 0,8 / 1,2 g a změnami za sekundu – i s tím, co z třesení udělal samotný iOS. Nic se neukládá a nic se nepotvrzuje."
-          }
-        }
-      }
-    },
     "Newest first": {
       "localizations": {
         "en": {
@@ -27547,6 +27525,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "SleepHole: zatřesení rozpoznáno"
+          }
+        }
+      }
+    },
+    "Shake the phone the way you would to confirm getting up. Each burst of motion is listed with its length, samples, peak (g), main axis, direction reversals at 0.5 / 0.8 / 1.2 g and reversals per second – and what iOS itself made of the shake. The lab only records: it stops no alarm and confirms nothing. Every line stays in the lab's journal, also after Clear.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shake the phone the way you would to confirm getting up. Each burst of motion is listed with its length, samples, peak (g), main axis, direction reversals at 0.5 / 0.8 / 1.2 g and reversals per second – and what iOS itself made of the shake. The lab only records: it stops no alarm and confirms nothing. Every line stays in the lab's journal, also after Clear."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatras telefónom tak, ako by si potvrdzoval vstávanie. Každý nápor pohybu sa vypíše s dĺžkou, počtom vzoriek, špičkou (g), hlavnou osou, zmenami smeru pri 0,5 / 0,8 / 1,2 g a zmenami za sekundu – aj s tým, čo z trasenia urobil samotný iOS. Laboratórium iba zaznamenáva: žiadny budík nezastaví a nič nepotvrdí. Každý riadok ostáva v denníku laboratória, aj po ťuknutí na Vymazať."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatřes telefonem tak, jak bys potvrzoval vstávání. Každý nápor pohybu se vypíše s délkou, počtem vzorků, špičkou (g), hlavní osou, změnami směru při 0,5 / 0,8 / 1,2 g a změnami za sekundu – i s tím, co z třesení udělal samotný iOS. Laboratoř jen zaznamenává: žádný budík nezastaví a nic nepotvrdí. Každý řádek zůstává v deníku laboratoře, i po klepnutí na Vymazat."
+          }
+        }
+      }
+    },
+    "Lines in the journal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lines in the journal"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riadky v denníku"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Řádky v deníku"
           }
         }
       }
