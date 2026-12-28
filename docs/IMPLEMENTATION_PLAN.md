@@ -4930,8 +4930,15 @@ Only summaries are stored, no raw samples: the thresholds are proven on his phon
       sites change with 17z (the notes field needs his yes; the sites must describe the public version).
       Not seen on a screen yet: the footer of Settings → "Morning confirmation" (no launch argument scrolls there) – look at it
       on his phone in 17d.
-- [ ] **17d install and proof:** the build page, a quick lab with his hands (locked + our alarm; locked + media volume 0 = the
+- [ ] **17d install and proof** (install A = 17a + 17c on his phone since 2026-12-28 09:03; page https://claude.ai/artifact/72Tu8LJ65nvUec4DpY7mpG, nine tests, none answered
+      yet): the build page, a quick lab with his hands (locked + our alarm; locked + media volume 0 = the
       system alarm; locked + Strict mode; a nap), then 2 – 3 real mornings. Never after his bedtime.
+- [ ] **OPEN, his decision (asked 2026-12-28): the Watch's pre-alarm.** With "Apple Watch buzz before the alarm" a silent system alarm
+      rings 25 s before the wake time. In the night 27 → 28 Dec a real shake on the LOCKED phone (18 reversals, peak 2.72 g) came
+      12 s before the wake time, while the Watch was buzzing. `updateShakeListening` starts at the wake time, so install A would
+      not count it. Opus proposes: listen from the pre-alarm when the night has one (`preAlarmAt`); nights without it do not change.
+      The same line shows that motion reaches the locked app while a system alarm of ours is alerting (B28) – with the pre-alarm's
+      keep-alive; the alarm after our own two minutes is still to be proven (tests Q2 / Q3 of the page).
 - [ ] **17z release** – the version number on his word.
 
 ## 11. Testing strategy
@@ -5355,6 +5362,7 @@ screen checks.
 | 2026-12-27 | **~20:00 – build 17 started (his "začni build 17, počúvať len keď zvoní budík. Áno, aj v prísnom režime"); PR #9 merged by him.** Branch `build/17` from `main` `55d2792`. The recorder's data of 2 – 20 Dec read from the last pulled store: real shakes 11 – 38 reversals at 0.5 g, everything else 0 – 1 (§10 "Build 17"). The phone was locked, so the nights since 20 Dec are not read yet (devicectl 10003). Steps 17a – 17d + 17z written, 17a given to a Sonnet worker. |
 | 2026-12-27 | **~20:20 – 17a (the detector) reviewed and merged (`e610716`).** SleepCore 752 tests, the app 1 055 tests with the one known issue (`SnowfallViewTests`, by design), i18n 1 197 keys 0 / 0 / 0, the Release build compiles. The system alarm is asked `isRinging` once a second only after our own two minutes and only until the night ends – an IPC call, so B65's evidence lines should be read for it on the first real mornings. **The names of iOS settings (his yes ~20:05):** Apple's own guides for iOS 18, 26 and 27 agree – sk „Môj čas“ and „Neodkladné hlásenia“, cs „Soustředění“ and „Neodkladná oznámení“; the notification settings are „Hlásenia“ in Slovak. 17c's texts are committed (`62fade8`) and being tested together with 17a. |
 | 2026-12-27 | **~20:42 – 17c (the words) reviewed and merged (`33307f6`).** Tested together with 17a: the app 1 056 tests with the one known issue, i18n 1 198 keys 0 / 0 / 0. Looked at on the iPhone SE in Slovak and Czech: the guide's morning page fits, the notification section of Settings shows the new names. The review notes, the sites and the store texts still describe 1.2.1 on purpose – they change with 17z. **Open: his look at the four "good morning" texts of 17b** (asked ~20:25), then 17b starts. |
+| 2026-12-28 | **09:03 – install A of build 17 (17a + 17c) on his phone, his word this morning ("nainštaluj čo najnovšiu verziu").** Before it the app's data copied read only (git-ignored `docs/device-logs/2026-12-28-pred-17/`): the last night finished, nothing running; after it the same counts of nights, coin spends, parcels and jokers. Debug build of `build/17` `a0edc8d`; it says 1.2.1 (16), the number changes in 17z; the phone had 1.2 (15) before. The same tree in the simulator: SleepCore 752 tests, the app 1 056 tests with the one known issue, TEST SUCCEEDED, i18n 1198 keys 0 / 0 / 0. The nights since 20 Dec read: every shake burst that was no shake has 0 reversals, the real ones 7 – 28 (the 7 and the 8 were cut off by iOS's own confirmation after about a second), so the threshold of 6 holds; no growing CPU (B65): at most 30 s per 30 minutes. **Found: a real shake on the locked phone during the Watch's pre-alarm would not count** → his decision, §10 "Build 17". Build page made (https://claude.ai/artifact/72Tu8LJ65nvUec4DpY7mpG, prefix `b17.`, fields `t1` – `t3`, `q1` – `q3`, `o1`, `n1`, `n2`, `t_note`, radios `q_prealarm`, `q_texts` = ano / nie / zmena). |
 
 ---
 
