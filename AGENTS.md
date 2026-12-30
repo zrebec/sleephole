@@ -44,9 +44,13 @@ by build – the roadmap is plan §0b.
    pre-alarm (his no, 28 Dec).** 13 of 14 tests done.
    Open: N2 (a real morning on install D); then 17z release. Proposed beside
    it, each on his word: B64, the parcel counter, the parcel history, P1 / H1 of the parcels page.
-4. **Right after 17 (his pick 28 Dec): a small build with the new buildings** he picks on the page below (it takes the number 18, the rest move by one).
-   **Then:** 18 the corners (his picks: C "Kocky" + tab bar T2; the two untracked `*15a*Tests.swift` files in the main
-   checkout are its harness – keep them), statistics, nights off; 19 polishing; 20 the living town.
+4. **In work beside it since 30 Dec ~15:20: build 18 – a colourful town (§10 "Build 18", branch `build/18` on top of `build/17`)** – 20 new
+   buildings he picked on the page below: 18a the pictures, 18b the app, 18c his phone, 18z release. **His decisions still open:** 17 alone or
+   with 18, and how the new buildings are obtained (free in the draw as agreed, coins, paid). A small open check never holds up the
+   next build (his word 30 Dec); the plan and this file are committed on `build/17`, `build/18` merges them.
+5. **Proposed next, on his word: his own schedule for Mon – Sun as a free update** (§0b Later; the rule questions first).
+   **Then:** 19 the corners (his picks: C "Kocky" + tab bar T2; the two untracked `*15a*Tests.swift` files in the main
+   checkout are its harness – keep them), statistics, nights off; 20 polishing; 21 the living town.
 
 **Known flaky:** `SyncEngineTests.theTriesStopWhenTheSwitchIsTurnedOffOrTheEngineStops` – if it is the only failure, rerun
 once. **After an Xcode update** only he can install the components (exit 69) – never run `xcrun simctl` meanwhile.

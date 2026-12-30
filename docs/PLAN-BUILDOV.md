@@ -32,9 +32,10 @@ Stav k 28. 12. 2026. Slovenská verzia plánu pre majiteľa. Pre agentov je zdro
 | 15 | **Vianočný update:** zasnežené mesto od 1. 12. do 31. 1., jemné sneženie, vianočná výzdoba, vypínač v Nastaveniach, 24. a 25. 12. dva darčekové balíčky denne zdarma | **✅ vydaný ako 1.2 (15)** – SleepHole je verejne v App Store od 22. 12. 2026; všetky kroky 15a – 15z sú hotové, rozhodnutia a vzorky sú na stránke https://claude.ai/artifact/5LiXTgVAXiz7izCDJYrAYn; otvorená ostáva chyba B65 (noc s rastúcou spotrebou vo verzii 1.1 (14), príčina sa nenašla; v nociach 18. – 20. 12. sa nezopakovala) |
 | 16 | **Verzia 1.2.1 pre App Store:** výzva na hodnotenie, odkaz „Ohodnotiť SleepHole“, stránka v obchode po slovensky, česky a anglicky s novými obrázkami (tvoje áno 22. 12.) | **✅ vydaný – 1.2.1 (16) je v App Store od 22. 12. 2026 večer**, zadarmo, po slovensky, česky a anglicky; otvorený ostáva januárový event „Zasnežené mesto“ |
 | 17 | **Doladenie: zatrasenie** (do 22. 12. build 16) – jemnejšie zatrasenie (B48) a zatrasenie na zamknutom telefóne, keď zvoní budík (tvoje áno 20. 12.) | **v práci od 27. 12. večer** (tvoje „začni build 17“) – malý build, platí aj v Prísnom režime. **Inštalácia C** (17a rozpoznanie, 17b správa „Dobré ráno“, 17c texty, 17e trvalý denník laboratória) bola v tvojom telefóne od 28. do 30. 12., skúšky na stránke https://claude.ai/artifact/72Tu8LJ65nvUec4DpY7mpG. Tvoje skúšky 28. 12.: zatrasenie na zamknutom telefóne vypne náš aj systémový budík. Tvoje rozhodnutia 28. 12.: počas bzučania hodiniek zatrasenie neplatí, texty správy „Dobré ráno“ sedia. Laboratórium ukázalo, že SleepHole rozpozná aj jemnejšie zatrasenie, ktoré iOS prehliadol. **30. 12.: 13 zo 14 skúšok hotových. Tvoje rozhodnutie: zatrasenie platí len v otvorenej appke**, na zamknutom telefóne nerobí nič; v otvorenej appke stačí jemnejšie zatrasenie od času vstávania, aj keď už budík stíchol. Správa „Dobré ráno“ odpadá (krok 17f, hotový a otestovaný, inštalácia D v tvojom telefóne od 30. 12. 14:07). Rýchla noc 30. 12. o 14:53 nové správanie potvrdila. Ostáva jedno skutočné ráno a vydanie |
-| 18 | **Nové veci:** rohy, štatistiky a voľné noci (do 22. 12. build 17, do 20. 12. build 16, do 17. 12. build 15); **17a rohy (tvoj výber 5. 12.)** | **čaká za vianočným updatom.** Začatý 5. 12. krokom 15a, dnes 16a (tvoje slovo „môžeš sa pustiť aj do tejto práce“); zvyšok je návrh. **8. 12. uzávierka:** vetva buildu 15 stojí na zlúčenom builde 14, simulátor preveril vydaný kód v dvoch kolách (nová chyba žiadna, B64 ešte trvá → opraví sa v builde 16); tvoje skúšky, päť otázok k rozsahu a tvoje slovo na štart sú na stránke https://claude.ai/artifact/MLYqeadyHietEN6kaD7U2G – 16a0 (snímky „pred“) pokračuje až na tvoje slovo; oprava B64 ide s ním |
-| 19 | **Doladenie** (do 22. 12. build 18, do 20. 12. build 17, do 17. 12. build 16) | návrh |
-| 20 | **Nové veci:** živé mesto (do 22. 12. build 19, do 20. 12. build 18, do 17. 12. build 17) | návrh |
+| 18 | **Nové veci: pestré mesto** – 20 nových budov podľa tvojho výberu z 28. a 30. 12. | **v práci od 30. 12.** (tvoje „začať s prípravou nových budov podľa dohody“), vetva `build/18` nad buildom 17. Do `main` tak môže ísť 17 sám, alebo 17 a potom 18. Rozhodneš pred vydaním: či ide von spolu so 17 a či sú nové budovy zadarmo v losovaní (dohoda z 28. 12.), za mince alebo inak |
+| 19 | **Nové veci:** rohy, štatistiky a voľné noci (do 30. 12. build 18, do 22. 12. build 17, do 20. 12. build 16, do 17. 12. build 15); **17a rohy (tvoj výber 5. 12.)** | **čaká za vianočným updatom.** Začatý 5. 12. krokom 15a, dnes 16a (tvoje slovo „môžeš sa pustiť aj do tejto práce“); zvyšok je návrh. **8. 12. uzávierka:** vetva buildu 15 stojí na zlúčenom builde 14, simulátor preveril vydaný kód v dvoch kolách (nová chyba žiadna, B64 ešte trvá → opraví sa v builde 16); tvoje skúšky, päť otázok k rozsahu a tvoje slovo na štart sú na stránke https://claude.ai/artifact/MLYqeadyHietEN6kaD7U2G – 16a0 (snímky „pred“) pokračuje až na tvoje slovo; oprava B64 ide s ním |
+| 20 | **Doladenie** (do 30. 12. build 19, do 22. 12. build 18, do 20. 12. build 17, do 17. 12. build 16) | návrh |
+| 21 | **Nové veci:** živé mesto (do 30. 12. build 20, do 22. 12. build 19, do 20. 12. build 18, do 17. 12. build 17) | návrh |
 | Neskôr | nápady bez čísla buildu | zásobník |
 
 ## Build 8 – Pokoj a drobné opravy (hotový, u testerov)
@@ -294,7 +295,20 @@ Po piatej hotovej noci sa iPhone po „Pokračovať“ môže spýtať na hodnot
 
 Navrhujem k tomu (každé na tvoje slovo): B64 (XS), počítadlo balíčkov „Kúpené tento mesiac: 1 z 9“ (XS), história balíčkov (S), P1 / H1 zo stránky o balíčkoch (S / M – ekonomika, najprv sa ťa spýtam).
 
-## Build 18 – Nové veci: rohy, štatistiky a voľné noci (do 22. 12. build 17, do 20. 12. build 16, do 17. 12. build 15; začatý 5. 12., čaká za Vianocami a zatrasením)
+## Build 18 – Nové veci: pestré mesto (v práci od 30. 12.)
+
+20 nových budov, každá aj v zimnej podobe. **Úroveň 3 (17):** dva futbalové štadióny, dve športové haly, kúpalisko, plaváreň, dve
+železničné stanice, dve kiná, dve pošty, dva hotely, dva kostoly a hvezdáreň. **Úroveň 4 (3):** zábavný park a dva hrady v štýle
+Bratislavského hradu, jeden s červenými a jeden s modrými strechami. Náhľady: https://claude.ai/artifact/NUC5xvTLXo54NrtqZVTtWN
+
+| Krok | Čo | Stav |
+|---|---|---|
+| 18a | obrázky v lete aj v zime presne podľa schválených náhľadov, nápisy v troch jazykoch | v práci od 30. 12. |
+| 18b | budovy v appke: mená, texty o úrovniach, kontrola, že staré mestá ostanú rovnaké | čaká |
+| 18c | v tvojom telefóne: stránka buildu, prepínač „Ďalšia budova“, jedna skutočná noc | čaká |
+| 18z | vydanie | rozhodneš ty |
+
+## Build 19 – Nové veci: rohy, štatistiky a voľné noci (do 30. 12. build 18, do 22. 12. build 17, do 20. 12. build 16, do 17. 12. build 15; začatý 5. 12., čaká za Vianocami a zatrasením)
 
 Oddelené z buildu 14 (12. 11., tvoje áno k deleniu).
 
@@ -307,13 +321,13 @@ Oddelené z buildu 14 (12. 11., tvoje áno k deleniu).
 **Poznámka k noci (tvoj nápad 19. 11., na dovolenke):** krátka poznámka, prečo bola noc vynechaná alebo pokazená („dovolenka“, „chorý“, …) – napíšeš ju ráno po noci, ukáže sa v detaile noci a v mesačnom kalendári; nemení žiadne pravidlo. Navrhujem ju sem k detailu noci a kalendáru – na tvoje slovo.
 
 
-## Build 19 – Doladenie (návrh; do 22. 12. build 18, do 20. 12. build 17, do 17. 12. build 16)
+## Build 20 – Doladenie (návrh; do 30. 12. build 19, do 22. 12. build 18, do 20. 12. build 17, do 17. 12. build 16)
 
 Opravy po buildoch 14 až 18 (B48 a zatrasenie na zamknutom telefóne sú v builde 17). **Tvoje ah3 (12. 11.: zosilnenie sa zdá slabé, po dvoch minútach prišiel systémový budík, ktorý bol „top“) → W6 nižšie.** **13w – najprv vibrácia (presunuté z buildu 13 tvojím áno 9. 11.):** najprv odmerať, či zamknutý telefón zavibruje pri upozornení; až potom voľba „najprv vibrácia, potom zvuk“. **W4 (tvoj výber 6. 11.):** záložný systémový budík so zosilnením nahratým priamo vo zvuku. Najprv odmerať na telefóne, ako dlho AlarmKit vlastný zvuk hrá a či ho opakuje.
 
 **Môj návrh 10. 11. po tvojom v3 (čaká na tvoje slovo):** **W6 – zosilnenie ako Alarmo:** hlasitosť rastie v decibeloch (každá sekunda rovnako počuteľný krok), začiatok skoro potichu (napríklad 5 %), všetky melódie rovnako hlasné a bez vlastného nábehu – zosilnenie potom znie pri každej melódii rovnako. **W7 – hodinky ~30s pred budíkom:** (A) upozornenie – na hodinkách jedno ťuknutie; (B) druhý systémový budík 30s skôr – podľa Apple sa ukáže aj priamo na hodinkách, ako dlho vibrujú, treba odmerať (tvoje w7: Vývoj → Test systémového budíku s hodinkami na ruke); (C) vlastná appka na hodinky – jediná vie vibrovať dlhšie sama, ale musel by si ju každý večer otvoriť a je to nová appka s vlastnou kontrolou u Apple. Odporúčam B, najprv meranie. **Tvoje meranie w7 (10. 11. večer): hodinky vibrujú dlhšie, nie len jedno ťuknutie – B teda funguje bez appky na hodinky.** **W7 ide do buildu 14 ako jeho prvý krok (tvoje slovo 10. 11. ~19:45).**
 
-## Build 20 – Nové veci: živé mesto (návrh; do 22. 12. build 19, do 20. 12. build 18, do 17. 12. build 17)
+## Build 21 – Nové veci: živé mesto (návrh; do 30. 12. build 20, do 22. 12. build 19, do 20. 12. build 18, do 17. 12. build 17)
 
 Ostrov, ktorého pobrežie kopíruje mesto (z buildu 14; čaká na tvoju odpoveď: voda všade, alebo horizont). Dážď a sneh nad mestom podľa skutočného počasia (zasnežené obrázky budov sú hotové od buildu 15), deň a noc so svetlami lámp a okien. Live Activity a Dynamic Island s odpočtom noci (najprv
 skúška). Skúška pohybu cez noc – od nej závisí +11 🪙, keď telefón len leží.
@@ -324,14 +338,12 @@ skúška). Skúška pohybu cez noc – od nej závisí +11 🪙, keď telefón l
 
 ## Neskôr (bez čísla buildu)
 
-- **Pestré mesto – nové budovy úrovne 3 (tvoj nápad 28. 12.):** futbalový štadión, športová hala, plaváreň, železničná
-  stanica, kino, pošta, hotel, kostol a tri WOW budovy: zábavný park, hrad na skale, hvezdáreň. **Tvoja voľba 28. 12.: malý
-  samostatný build hneď po 17** (dostane číslo 18, ďalšie sa posunú o jedno). **Tvoj výber 28. 12. večer:** oba návrhy
-  všetkých ôsmich budov, zábavný park, hvezdáreň a hrad v štýle Bratislavského hradu (jeden s červenými, jeden s modrými
-  strechami, 30. 12. potvrdené oba); hrad a park do úrovne 4, ostatné do úrovne 3, WOW budovy sa môžu opakovať. Náhľady:
-  https://claude.ai/artifact/NUC5xvTLXo54NrtqZVTtWN (skladáme ich sami a z balíkov Kenney, ktoré už máš). City Kit
-  sa nekupuje (tvoje rozhodnutie 28. 12.). **Cieľ do budúcna (živé mesto):** hasiči a polícia majú svoj okruh,
-  sanitka vozí do nemocnice – pravidlá zatiaľ žiadne
+- **Vlastný rozvrh na pondelok až nedeľu (tvoje slovo 30. 12.: „určite bude ako aktualizácia zadarmo, pretože je to žiadaná zmena“):**
+  dnes má appka jeden čas večierky a jeden budík pre všetky dni. Claude navrhuje vlastný build hneď po 18, pred rohmi, a podobu ako
+  v Apple Zdraví: pár rozvrhov, každý pre vybrané dni (napríklad pracovné dni a víkend), nie sedem samostatných nastavení. Pravidlá sa
+  ťa opýta pred začiatkom: týždeň na zmeny a cena 2 000 🪙, prísny režim, deň úplne bez rozvrhu a séria v taký deň.
+- **Živé mesto, cieľ k novým budovám (tvoje slová 28. 12.):** hasiči a polícia majú svoj okruh, sanitka vozí do nemocnice – pravidlá zatiaľ
+  žiadne. City Kit sa nekupuje (tvoje rozhodnutie 28. 12.).
 - vyhodiť rýchlu noc, ktorá sa počíta do mesta (tvoje slovo 26. 11.: zjednodušia sa pravidlá, ako vývojár ju
   nepotrebuješ); noci, ktoré už v meste máš, ostanú – navrhujem build 17 (doladenie), na tvoje slovo
 - prísny režim ako záväzok; zvyšok stavebného úradu (výber budovy za jej cenu, zbierka, jedinečné budovy);
