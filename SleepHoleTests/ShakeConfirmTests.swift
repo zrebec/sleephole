@@ -5,7 +5,8 @@ import Testing
 import UIKit
 @testable import SleepHole
 
-/// 17a (B48): the app's own shake recognition listens only while the alarm rings, and confirms through `confirm()`.
+/// 17a (B48): the app's own shake recognition listens in the open app, from the wake time while getting up can be
+/// confirmed (17f, owner 2026-12-30), and confirms through `confirm()`.
 @MainActor
 struct ShakeConfirmTests {
     let base = SystemAlarmTests()
@@ -40,9 +41,9 @@ struct ShakeConfirmTests {
         h.model.refresh()
     }
 
-    /// A vigorous shake (4 Hz, 1.8 g, 2 s).
-    func shake(_ feed: Feed, at t0: Double = 100) {
-        for i in 0..<100 {
+    /// A vigorous shake (4 Hz, 1.8 g, 2 s), or the part of it in `samples`.
+    func shake(_ feed: Feed, at t0: Double = 100, samples: Range<Int> = 0..<100) {
+        for i in samples {
             let t = Double(i) / 50
             feed.handler?(ShakeSample(t: t0 + t, x: 1.8 * sin(2 * .pi * 4 * t + 0.3), y: 0, z: 0))
         }
@@ -58,6 +59,19 @@ struct ShakeConfirmTests {
     }
 
     func count(_ rec: NightRecord, _ kind: NightEventKind) -> Int { rec.log.events.filter { $0.kind == kind }.count }
+
+    func phone(_ h: SystemAlarmTests.Harness, _ app: String, locked: Bool) {
+        h.model.shakeListening.context = { (app: app, locked: locked) }
+    }
+
+    /// A running night (or nap), with Strict mode or without.
+    func running(isNap: Bool, strict: Bool) async -> (SystemAlarmTests.Harness, Feed, NightRecord) {
+        let (h, feed) = await rig(at: isNap ? base.date(5, 14) : nil, strict: strict)
+        guard isNap else { return (h, feed, await night(h)) }
+        h.model.refresh()
+        h.model.startNap()
+        return (h, feed, h.model.active!)
+    }
 
     // MARK: never before the wake time
 
@@ -82,7 +96,7 @@ struct ShakeConfirmTests {
         #expect(listening(h, rec).isEmpty)
     }
 
-    // MARK: while the alarm rings
+    // MARK: from the wake time
 
     @Test func aShakeAtTheAlarmConfirmsTheNight() async {
         let (h, feed) = await rig()
@@ -101,14 +115,93 @@ struct ShakeConfirmTests {
         #expect(!h.model.shakeListening.motion.isRunning && feed.starts == 1 && feed.stops == 1)
     }
 
-    @Test func itWorksInTheBackgroundOnALockedPhone() async {
-        let (h, feed) = await rig(context: (app: "bg", locked: true))
+    // MARK: only in the open app
+
+    /// At the wake time, after our two minutes and half an hour later: nothing listens, nothing is confirmed.
+    func expectNothingHeard(app: String, locked: Bool) async {
+        for (isNap, strict) in [(false, false), (false, true), (true, false), (true, true)] {
+            let (h, feed, rec) = await running(isNap: isNap, strict: strict)
+            let what = "app=\(app) locked=\(locked) nap=\(isNap) strict=\(strict)"
+            phone(h, app, locked: locked)
+            for date in [rec.wake, rec.wake + rec.rules.alarmDuration + 1, rec.wake + 30 * 60] {
+                at(h, date)
+                #expect(h.model.shakeListening.recordID == nil, "\(what)")
+                shake(feed)
+                #expect(h.model.active === rec && rec.log.confirmedAt == nil, "\(what)")
+            }
+            #expect(listening(h, rec).isEmpty, "\(what)")
+        }
+    }
+
+    @Test func inTheBackgroundAShakeDoesNothing() async {
+        await expectNothingHeard(app: "bg", locked: true)
+        await expectNothingHeard(app: "bg", locked: false)
+    }
+
+    @Test func onALockedPhoneAShakeDoesNothing() async {
+        await expectNothingHeard(app: "fg", locked: true)
+        await expectNothingHeard(app: "in", locked: true)
+    }
+
+    @Test func anInactiveAppOnAnUnlockedPhoneIsOpen() async {
+        let (h, feed) = await rig(context: (app: "in", locked: false))
         let rec = await night(h)
         at(h, base.wake)
         shake(feed)
         #expect(h.model.shownResult?.outcome == .complete && rec.log.has(.confirmedByShake))
-        #expect(listening(h, rec).first == "listen start app=bg lock=1")
-        #expect(listening(h, rec).contains { $0.hasPrefix("detect ") && $0.hasSuffix(" app=bg lock=1") })
+        #expect(listening(h, rec).first == "listen start app=in lock=0")
+    }
+
+    /// Opened while our alarm sounds, or after it is silent (stopped with its button on the lock screen).
+    @Test func openingTheAppListensAtOnce() async {
+        for (delay, outcome) in [(0.0, Outcome.complete), (121, .complete), (9 * 60, .complete), (30 * 60, .unfinished)] {
+            let (h, feed) = await rig(context: (app: "bg", locked: true))
+            let rec = await night(h)
+            at(h, base.wake + delay)
+            shake(feed)                                             // before the unlock: it never counts
+            #expect(h.model.shakeListening.recordID == nil, "\(delay)")
+            phone(h, "fg", locked: false)
+            h.model.appBecameActive()                               // no tick in between
+            #expect(h.model.shakeListening.recordID == rec.id, "\(delay)")
+            #expect(rec.log.confirmedAt == nil, "\(delay)")
+            shake(feed, at: 200)
+            #expect(h.model.shownResult?.outcome == outcome && rec.log.has(.confirmedByShake), "\(delay)")
+        }
+    }
+
+    @Test func halfAShakeBeforeTheLockNeverJoinsOneAfterIt() async {
+        for locks in [false, true] {
+            let (h, feed) = await rig()
+            let rec = await night(h)
+            at(h, base.wake)
+            shake(feed, samples: 0..<30)
+            #expect(rec.log.confirmedAt == nil)
+            if locks { phone(h, "fg", locked: true) }
+            shake(feed, samples: 30..<31)                           // the lock is seen by the sample, not by the tick
+            phone(h, "fg", locked: false)
+            shake(feed, samples: 31..<60)
+            #expect((rec.log.confirmedAt == nil) == locks, "\(locks)")    // without the lock the same motion is a shake
+        }
+    }
+
+    @Test func closingTheAppStopsItAndIsWrittenOnce() async {
+        let (h, feed) = await rig()
+        let rec = await night(h)
+        at(h, base.wake)
+        phone(h, "bg", locked: true)
+        for i in 1...3 { at(h, base.wake + Double(i)) }
+        #expect(h.model.shakeListening.recordID == nil)
+        #expect(listening(h, rec) == ["listen start app=fg lock=0", "listen stop why=closed"])
+        #if DEBUG
+        #expect(h.model.shakeListening.motion.isRunning && feed.stops == 0)       // the recorder goes on
+        #else
+        #expect(!h.model.shakeListening.motion.isRunning && feed.stops == 1)
+        #endif
+        shake(feed)
+        #expect(h.model.active === rec && rec.log.confirmedAt == nil)
+        phone(h, "fg", locked: false)
+        at(h, base.wake + 4)
+        #expect(listening(h, rec).filter { $0.hasPrefix("listen start") }.count == 2)
     }
 
     @Test func itWorksInStrictMode() async {
@@ -133,45 +226,33 @@ struct ShakeConfirmTests {
         #expect(h.model.active == nil && rec.log.has(.confirmedByShake))
     }
 
-    // MARK: only while something rings
+    // MARK: after our alarm
 
-    @Test func afterOurTwoMinutesWithNothingRingingItStops() async {
-        let (h, feed) = await rig()
-        let rec = await night(h)
-        at(h, base.wake)
-        #expect(h.alarm.ringingReads == 0)                          // not asked during our own minutes
-        at(h, base.wake + rec.rules.alarmDuration - 1)
-        #expect(h.model.shakeListening.recordID == rec.id && h.alarm.ringingReads == 0)
-        at(h, base.wake + rec.rules.alarmDuration)
-        #expect(h.alarm.ringingReads == 1)
-        #expect(h.model.shakeListening.recordID == nil)
-        #expect(listening(h, rec).last == "listen stop why=quiet")
-        shake(feed)
-        #expect(h.model.active === rec && rec.log.confirmedAt == nil)
+    @Test func afterOurTwoMinutesItStillListens() async {
+        for (delay, outcome) in [(120.0, Outcome.complete), (9 * 60, .complete), (30 * 60, .unfinished)] {
+            let (h, feed) = await rig()
+            let rec = await night(h)
+            at(h, base.wake)
+            at(h, base.wake + delay)
+            #expect(delay >= rec.rules.alarmDuration)
+            #expect(h.model.shakeListening.recordID == rec.id, "\(delay)")
+            #expect(listening(h, rec) == ["listen start app=fg lock=0"], "\(delay)")
+            shake(feed)
+            #expect(h.model.shownResult?.outcome == outcome && rec.log.has(.confirmedByShake), "\(delay)")
+        }
     }
 
-    @Test func theRingingSystemAlarmKeepsItAndStartsItAgain() async {
+    @Test func nothingListensWhileThePreAlarmAndTheWarningRing() async {
         let (h, feed) = await rig()
         let rec = await night(h)
-        let ours = base.wake + rec.rules.alarmDuration
-        at(h, base.wake)
-        at(h, ours)                                                 // not alerting yet
-        #expect(h.model.shakeListening.recordID == nil)
-        h.alarm.backupRinging = true
-        at(h, ours + 1)
-        #expect(h.model.shakeListening.recordID == rec.id)
-        #expect(listening(h, rec).filter { $0.hasPrefix("listen start") }.count == 2)
-        shake(feed)
-        #expect(h.model.shownResult?.outcome == .complete && rec.log.has(.confirmedByShake))
-    }
-
-    @Test func thePreAlarmAndTheWarningDoNotCount() async {
-        let (h, _) = await rig()
-        let rec = await night(h)
-        _ = await h.alarm.schedulePreAlarm(at: base.wake + 200)     // both "ring", THE alarm does not
+        _ = await h.alarm.schedulePreAlarm(at: base.wake - PreAlarmPlan.lead)
         _ = await h.alarm.ringWarning(soundFile: base.alarmFile, seconds: 15)
-        at(h, base.wake + rec.rules.alarmDuration + 1)
-        #expect(h.model.shakeListening.recordID == nil)
+        for date in [base.wake - PreAlarmPlan.lead + 1, base.wake - 1] {
+            at(h, date)
+            #expect(h.model.shakeListening.recordID == nil, "\(date)")
+            shake(feed)
+            #expect(h.model.active === rec && rec.log.confirmedAt == nil, "\(date)")
+        }
         #expect(listening(h, rec).isEmpty)
     }
 
@@ -213,7 +294,6 @@ struct ShakeConfirmTests {
     @Test func theWindowEndingStopsIt() async {
         let (h, feed) = await rig()
         let rec = await night(h)
-        h.alarm.backupRinging = true                                // still ringing when the window ends
         at(h, base.wake)
         at(h, rec.window.confirmLateUntil)
         #expect(h.model.shakeListening.recordID == rec.id)
@@ -230,7 +310,8 @@ struct ShakeConfirmTests {
         at(h, rec.window.confirmOpens)
         #expect(feed.starts == 1)
         at(h, base.wake)
-        at(h, base.wake + rec.rules.alarmDuration)                  // the detector stops, the recorder goes on
+        phone(h, "bg", locked: true)
+        at(h, base.wake + 1)                                        // the detector stops, the recorder goes on
         #expect(h.model.shakeListening.motion.isRunning && feed.starts == 1 && feed.stops == 0)
         shake(feed)
         for i in 0..<50 { feed.handler?(ShakeSample(t: 102 + Double(i) / 50, x: 0, y: 0, z: 0)) }

@@ -233,41 +233,6 @@ enum Notifications {
                  body: L("Shake your phone or enter your code in SleepHole."), sound: sound)
     }
 
-    // MARK: good morning (17b)
-
-    /// NOT in `nightIds`: the end of the night (`cancelNight`) must not take it away.
-    static let goodMorningId = "good-morning"
-
-    /// Pure: what a night / nap confirmed while SleepHole was not in front says; nil = no message.
-    static func goodMorningText(outcome: Outcome, isNap: Bool) -> GoodMorningText? {
-        if isNap {
-            guard outcome == .complete else { return nil }
-            return .init(title: L("☀️ Nap complete!"), body: L("Your coins are waiting in SleepHole 🪙"))
-        }
-        switch outcome {
-        case .complete:
-            return .init(title: L("☀️ Good morning! Your building is finished"),
-                         body: L("Getting up is confirmed. Open SleepHole and take a look 🏗️"))
-        case .unfinished:
-            return .init(title: L("☀️ Good morning! Your building is unfinished"),
-                         body: L("Getting up is confirmed. Your next good night will finish it 🌙"))
-        case .ruins:
-            return .init(title: L("☀️ Good morning!"),
-                         body: L("Getting up is confirmed. Your next good night will repair the ruin 🛠️"))
-        case .missed, .excused:
-            return nil
-        }
-    }
-
-    /// `done` runs once the notification centre has it. The default sound is what makes the locked phone say "it counted".
-    static func goodMorning(_ text: GoodMorningText, done: @escaping @Sendable () -> Void) {
-        let note = content(title: text.title, body: text.body, sound: .default, urgent: isTimeSensitive(goodMorningId))
-        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 0.5, repeats: false)
-        center.add(UNNotificationRequest(identifier: goodMorningId, content: note, trigger: trigger)) { _ in done() }
-    }
-
-    static func cancelGoodMorning() { cancel([goodMorningId]) }
-
     /// 13ag: what iOS shows while SleepHole is in the FOREGROUND (without a delegate it shows nothing). Only the
     /// notifications that carry the alarm sound are presented; every warning and reminder stays as quiet as before.
     static func foregroundPresentation(id: String, hasSound: Bool) -> UNNotificationPresentationOptions {
@@ -346,9 +311,9 @@ enum Notifications {
                           lockReminderId] + backupAlarmIds
 
     /// Time sensitive = breaks through a Focus (Sleep, Do Not Disturb): everything of the night, plus the bedtime
-    /// reminders and "good morning". The monthly check and the app-expiry warnings stay normal.
+    /// reminders. The monthly check and the app-expiry warnings stay normal.
     static func isTimeSensitive(_ id: String) -> Bool {
-        nightIds.contains(id) || id == goodMorningId || id.hasPrefix(reminderPrefix)
+        nightIds.contains(id) || id.hasPrefix(reminderPrefix)
     }
 
     /// The content of every notification; `urgent` ones are time sensitive, the rest keep the default `.active`.

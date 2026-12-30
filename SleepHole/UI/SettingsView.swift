@@ -162,7 +162,7 @@ struct SettingsView: View {
                 } header: {
                     Text(L("Morning confirmation"))
                 } footer: {
-                    Text(L("In the morning shake your phone – even a locked one while the alarm rings – or enter this code."))
+                    Text(L("In the morning shake your phone or enter this code."))
                 }
 
                 Section {

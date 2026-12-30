@@ -87,7 +87,7 @@ final class AppModel {
     private let monitor = LifecycleMonitor()
     /// The diagnostic track of the running night / nap (13ab): local only, never through `append` / `save()`.
     let diag = Diagnostics()
-    /// 17a (B48): the app's own shake recognition, only while the alarm rings.
+    /// 17a (B48): the app's own shake recognition: the open app, from the wake time while getting up can be confirmed.
     @ObservationIgnored let shakeListening = ShakeListening()
     #if DEBUG
     /// 14e1 (B48): the shake recorder (Debug builds only) – it reports, it never confirms.
@@ -1073,7 +1073,6 @@ final class AppModel {
         save()
         active = rec
         dropWaitingResult()
-        withdrawGoodMorning()
         diagOpen(rec)                               // the track opens first: the services' own lines are kept
         startServices(for: rec)
         diagBegin(rec)
@@ -1800,8 +1799,7 @@ final class AppModel {
                 if preAlarmKeepAliveToken != nil, now >= log.window.wake + Self.preAlarmKeepAliveMax {
                     endPreAlarmKeepAlive(why: "limit")
                 }
-                let ringing = updateShakeListening(rec, now: now)   // 17a: at once, with the alarm
-                updateSystemKeepAlive(rec, now: now, ringing: ringing)
+                updateShakeListening(rec, now: now)                 // 17a: at once, with the alarm
                 setPhase(.alarm)
             } else {
                 endPreAlarmIfConsentLost()
@@ -1914,7 +1912,6 @@ final class AppModel {
         active = rec
         debugWindow = nil
         dropWaitingResult()
-        withdrawGoodMorning()
         diagOpen(rec)                               // the track opens first: the services' own lines are kept
         startServices(for: rec)
         diagBegin(rec)
@@ -2443,6 +2440,8 @@ final class AppModel {
     /// The app became active: with no night / nap running, opening SleepHole silences a ringing safety / test alarm.
     func appBecameActive() {
         resultSeen()                                    // 17b
+        // 17f: the shake is heard only in the open app – from this moment, not from the next tick
+        if let rec = active, phase == .alarm, shakeListening.recordID != rec.id { updateShakeListening(rec, now: clock.now) }
         if active != nil { rereadMediaVolume() }        // 13ad: the observer may have missed a change (B53's stale reading)
         endPreAlarmIfConsentLost()                      // W7: the Settings app may have switched AlarmKit off meanwhile
         guard active == nil else { return }
@@ -2726,7 +2725,6 @@ final class AppModel {
     /// system alarm when the answer is yes.
     private func armAlarm(for rec: NightRecord, setupEnds: Date) {
         systemAlarmMoved = false
-        systemKeepAliveFor = nil
         backupNotificationsOn = true
         resetAlarmDiagState()
         if servicesEnabled {
@@ -3661,11 +3659,8 @@ final class AppModel {
     /// A "Come back!" warning was sent and the owner has not returned yet.
     private var waitingForReturn = false
 
-    // MARK: - confirmed while not in front (17b)
+    // MARK: - a result that waits for the app (17b)
 
-    /// The "good morning" notification that is out (nil = none or withdrawn) and how many were asked for (tests).
-    private(set) var goodMorning: GoodMorningText?
-    private(set) var goodMorningsSent = 0
     /// Every celebration played this app session, in order (tests: without services nothing can be heard).
     private(set) var celebrations: [[CelebrationCue]] = []
     /// Changes when a waiting celebration is delivered: the result screen is mounted anew, so its animations are seen.
@@ -3677,13 +3672,6 @@ final class AppModel {
     @ObservationIgnored private var finishTimeout: Task<Void, Never>?
     @ObservationIgnored private(set) var finishWork: Task<Void, Never>?
     @ObservationIgnored var finishLimit: Duration = .seconds(10)
-    /// The background task while the system alarm rings (B28), and the armed time it was begun for (once per time).
-    @ObservationIgnored private var systemKeepAliveToken: Int?
-    @ObservationIgnored private var systemKeepAliveFor: Date?
-    @ObservationIgnored private var systemKeepAliveRang = false
-    static let systemKeepAliveLead: TimeInterval = 3
-    /// An alarm that is due but not (yet) reported as ringing keeps the task this long.
-    static let systemKeepAliveGrace: TimeInterval = 5
     private var activeObserver: NSObjectProtocol?
 
     private func buzz(_ h: Haptic) {
@@ -3734,7 +3722,6 @@ final class AppModel {
     private func finalize(_ rec: NightRecord) {
         let inFront = rest.appActive()
         if !inFront { beginFinishTask() }             // 17b: before `stopServices` ends what keeps the app alive
-        endSystemKeepAlive(why: rec.log.confirmedAt != nil ? "confirmed" : "ended")    // before the track's `end`
         stopShakeListening(rec, why: rec.log.confirmedAt != nil ? "confirmed" : "ended")    // 17a: before the track's `end`
         #if DEBUG
         stopShakeRecorder(rec, now: clock.now)       // 14e1: before the track's `end` line
@@ -3803,7 +3790,7 @@ final class AppModel {
             .flatMap { $0.total == reward ? $0 : nil }
     }
 
-    // MARK: confirmed while not in front (17b)
+    // MARK: a result that waits for the app (17b)
 
     /// The sounds and the voice of the result on screen (`voice: false` = it waited too long to be spoken to).
     private func celebrate(voice: Bool = true) {
@@ -3819,31 +3806,17 @@ final class AppModel {
         }
     }
 
-    /// Nobody is looking: the celebration waits, the result is written down in case the process is killed, and a
-    /// confirmed night / nap says "good morning" with a notification.
+    /// Nobody is looking: the celebration waits and the result is written down in case the process is killed.
     private func keepForLater(_ rec: NightRecord) {
         celebrationWaits = rec.id
         let pending = PendingResult(recordID: rec.id, reward: lastReward, levelUp: levelUp, achievements: newAchievements)
         defaults.set(try? JSONEncoder().encode(pending), forKey: PendingResult.key)
-        var handedOver: AsyncStream<Void>?
-        if rec.log.confirmedAt != nil, let outcome = rec.outcome,
-           let text = Notifications.goodMorningText(outcome: outcome, isNap: rec.isNap) {
-            goodMorning = text
-            goodMorningsSent += 1
-            if servicesEnabled {
-                let (stream, done) = AsyncStream<Void>.makeStream()
-                Notifications.goodMorning(text) { done.finish() }
-                handedOver = stream
-            }
-        }
-        endFinishTaskWhenDone(handedOver)
+        endFinishTaskWhenDone()
     }
 
-    /// The app is in front: the message goes, a waiting celebration plays (once) on a freshly mounted result screen –
+    /// The app is in front: a waiting celebration plays (once) on a freshly mounted result screen –
     /// without the voice when it is older than `CelebrationCue.voiceMaxDelay`.
     private func resultSeen() {
-        withdrawGoodMorning()
-        endSystemKeepAlive(why: "active")
         let waiting = celebrationWaits
         dropWaitingResult()
         guard let waiting, let rec = shownResult, rec.id == waiting else { return }
@@ -3857,12 +3830,7 @@ final class AppModel {
         defaults.removeObject(forKey: PendingResult.key)
     }
 
-    private func withdrawGoodMorning() {
-        goodMorning = nil
-        if servicesEnabled { Notifications.cancelGoodMorning() }
-    }
-
-    /// At launch: the result of a night / nap confirmed in the background, when the process was killed before anyone saw it.
+    /// At launch: the result of a night / nap finished in the background, when the process was killed before anyone saw it.
     private func restorePendingResult(now: Date) {
         guard active == nil, let data = defaults.data(forKey: PendingResult.key) else { return }
         guard let pending = try? JSONDecoder().decode(PendingResult.self, from: data),
@@ -3885,8 +3853,8 @@ final class AppModel {
         finishToken = keepAlive.begin(name: "finish") { [weak self] in self?.endFinishTask() }
     }
 
-    /// Ends the task when the system alarm calls have run and the message is with the notification centre.
-    private func endFinishTaskWhenDone(_ handedOver: AsyncStream<Void>?) {
+    /// Ends the task when the system alarm calls have run.
+    private func endFinishTaskWhenDone() {
         guard let token = finishToken else { return }
         let queue = systemAlarmQueue
         let limit = finishLimit
@@ -3897,7 +3865,6 @@ final class AppModel {
         }
         finishWork = Task { @MainActor [weak self] in
             await queue?.value
-            if let handedOver { for await _ in handedOver {} }
             self?.endFinishTask(only: token)
         }
     }
@@ -3908,45 +3875,6 @@ final class AppModel {
         finishTimeout?.cancel()
         finishTimeout = nil
         keepAlive.end(token)
-    }
-
-    /// B28: the system alarm takes our audio away and iOS may suspend the app, so a shake could not be heard. A background
-    /// task from `systemKeepAliveLead` before it is due, once per armed time. `ringing` is the shake listener's answer of
-    /// this tick (nil = it did not ask).
-    private func updateSystemKeepAlive(_ rec: NightRecord, now: Date, ringing: Bool?) {
-        if rest.appActive() { return endSystemKeepAlive(why: "active") }
-        guard rec.log.confirmedAt == nil, !systemAlarmIsSafety, let at = systemAlarmAt else {
-            return endSystemKeepAlive(why: "quiet")
-        }
-        let soon = at.timeIntervalSince(now) <= Self.systemKeepAliveLead
-        if ringing == true { systemKeepAliveRang = true }
-        // not ringing any more: it was heard ringing, or it has had its time to start
-        let silent = ringing == false && (systemKeepAliveRang || now >= at + Self.systemKeepAliveGrace)
-        if systemKeepAliveToken != nil {
-            if at != systemKeepAliveFor, !soon { return endSystemKeepAlive(why: "moved") }
-            if silent { return endSystemKeepAlive(why: "quiet") }
-        }
-        guard soon, !silent, systemKeepAliveToken == nil, systemKeepAliveFor != at else { return }
-        systemKeepAliveFor = at
-        systemKeepAliveRang = ringing == true
-        systemKeepAliveToken = keepAlive.begin(name: "system-alarm") { [weak self] in self?.systemKeepAliveExpired() }
-        diag.note("sysalarm", "keepalive begin")
-    }
-
-    private func endSystemKeepAlive(why: String) {
-        guard let token = systemKeepAliveToken else { return }
-        systemKeepAliveToken = nil
-        keepAlive.end(token)
-        diag.note("sysalarm", "keepalive end why=\(why)")
-    }
-
-    /// iOS takes the background time away: close the task (an open one would kill the app).
-    private func systemKeepAliveExpired() {
-        guard let token = systemKeepAliveToken else { return }
-        systemKeepAliveToken = nil
-        keepAlive.end(token)
-        diag.note("sysalarm", "keepalive expired")
-        diag.flush()
     }
 
     /// What a developer night would pay (14a5): the real ledger over the stored nights PLUS this night's own result, with no
