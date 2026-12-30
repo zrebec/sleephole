@@ -3,7 +3,7 @@
 #   recipes → render (plain, for gate G0) → render with the analysis passes → paint the snow → gates → review images.
 #
 # usage (repo root; OUTSIDE the Bash sandbox – inside it ModelIO silently loads empty models):
-#   tools/render/make_snow.sh              # all 223 recipes → assets/sprites-snow/ (245 PNGs), gates G0 – G10
+#   tools/render/make_snow.sh              # all 243 recipes → assets/sprites-snow/ (289 PNGs), gates G0 – G10
 #   tools/render/make_snow.sh id [id …]    # redo only these sprites (their passes and twins), then gates + review
 #   FRESH=1 tools/render/make_snow.sh      # the same, but the analysis passes are rendered anew even when the
 #                                          # renderer and the recipes did not change (they are reused otherwise)
@@ -17,11 +17,12 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
 # ---- recipe sources: every sprite of assets/sprites/catalog.json comes from exactly one of them.
-# A source is a JSON file with a list of recipes, or a command that writes such a file to {} (step 15f added the third).
+# A source is a JSON file with a list of recipes, or a command that writes such a file to {} (step 15f added the third, 18a the fourth).
 RECIPE_SOURCES=(
   "file:tools/render/recipes.json"                                  # 204 recipes (tools/render/make_recipes.py)
   "cmd:python3 tools/render/decorations.py --recipes-only {}"       # the 12 decorations (d-*)
   "cmd:python3 tools/render/seasonal.py --recipes-only {}"          # the 7 Christmas decorations (x-*), step 15f
+  "cmd:python3 tools/render/town_buildings.py --recipes-only {}"     # the 20 new buildings, step 18a
 )
 
 B=build/snow

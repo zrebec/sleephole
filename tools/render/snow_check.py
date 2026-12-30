@@ -8,9 +8,9 @@ Normally run by tools/render/make_snow.sh. Needs numpy, scipy, Pillow and tools/
 analysis masks it writes say where the roofs, crowns, frames, signs and road surfaces are; the gates measure the
 painted pixels against the shipped ones there).
 
-  G0  the renderer with SNOW_PASSES unset: catalog.json equal to the shipped one (every id), and the 245 PNGs equal
+  G0  the renderer with SNOW_PASSES unset: catalog.json equal to the shipped one (every id), and the 289 PNGs equal
       to assets/sprites up to the GPU noise the unchanged renderer shows between two runs (<= NOISE_PX pixels a file)
-  G1  245 / 238 twins, equal pixel size, no catalog.json in the snowy folder
+  G1  289 twins, equal pixel size, no catalog.json in the snowy folder
   G2  no new opaque pixel on an outermost row / column that is empty in summer; new opaque pixels <= 8 px from the
       summer silhouette
   G3  sign variants: outside the sign area (variant vs Slovak, dilated 4 px) the snowy variant equals the snowy Slovak
@@ -19,7 +19,7 @@ painted pixels against the shipped ones there).
   G5  trees: every sprite with >= 400 foliage px (tagged trees / bushes / hedges + the bushes inside building meshes)
       has 30 – 65 % snow on its foliage
   G6  roofs: every building >= 50 % roof snow cover (median >= 80 %); >= 1 px of roof colour above >= 70 % of the
-      free lower roof edge length
+      free lower roof edge length (a nearly white summer roof counts its snow colour)
   G7  road joins: at every continuing edge the windrow's centre is <= 1 px from the edge midpoint, width 9 +- 1 px,
       no gap in the last 12 px
   G8  facades (l4-*, l3-hospital): snow on frames / jambs / mullions <= 1.5 % of the opaque area (C's value beside;
@@ -27,7 +27,7 @@ painted pixels against the shipped ones there).
   G9  determinism: re-composing from the same passes is byte-identical; against the previous full run every file
       whose inputs (shipped PNG + passes) are byte-identical is byte-identical – when the painter's source is the same
       (after a change of snow_compose.py the files it changes are listed apart; the next full run checks them)
-  G10 folder <= 11 MB, full run <= 5 min
+  G10 folder <= 13 MB, full run <= 5 min
 """
 import argparse
 import glob
@@ -47,6 +47,10 @@ import snow_compose as sc  # noqa: E402
 SPR = "assets/sprites"
 NOISE_PX = 64           # G0: the unchanged renderer differs from itself by up to ~60 px in a file between two runs
 KEYS = ("file", "fileEN", "fileCS")
+
+
+def files_of(cat):
+    return sum(1 for e in cat for k in KEYS if e.get(k))
 
 
 def load(path):
@@ -102,7 +106,7 @@ def g0(args, cat, t):
     worst = max(diffs)[0] if diffs else 0
     ok = not cat_bad and all(0 <= n <= NOISE_PX for n, _ in diffs)
     t.add("G0", ok, f"catalog: {len(ship) - len(cat_bad)}/{len(ship)} entries equal{' – differ: ' + ', '.join(cat_bad[:8]) if cat_bad else ''}\n"
-          f"PNGs: {245 - len(diffs)}/245 pixel-identical, {len(diffs)} differ by GPU noise only "
+          f"PNGs: {files_of(cat) - len(diffs)}/{files_of(cat)} pixel-identical, {len(diffs)} differ by GPU noise only "
           f"(max {worst} px in a file, limit {NOISE_PX}; the unchanged renderer differs from itself the same way)")
 
 
@@ -213,7 +217,11 @@ def g6(args, cat, t):
             continue
         out = load(os.path.join(args.snow, e["file"]))
         base = load(os.path.join(SPR, e["file"]))
-        cover = snowy(out, base)[roof].mean() * 100
+        # a roof that is nearly white in summer (the stadium's canopies, #e9e6f2) cannot change by > 20: there the
+        # painted snow colour itself counts
+        white = (base[..., :3].min(-1) >= 225) & (out[..., :3].min(-1) >= 240) & (out[..., 2] >= out[..., 0] + 6) & \
+            (np.abs(out[..., :3] - base[..., :3]).max(-1) > 8)
+        cover = (snowy(out, base) | white)[roof].mean() * 100
         same = (np.abs(out[..., :3] - base[..., :3]).max(-1) <= 8) & roof
         ys, xs = np.nonzero(edge)
         ok = 0
@@ -304,7 +312,7 @@ def g9(args, cat, t):
     by = {e["id"]: e for e in ctx.cat}
     files = []
     for i in ids:
-        sc.do_entry((ctx, by[i], sc.recipe_has_fountain(recipes[i])))
+        sc.do_entry((ctx, by[i], recipes[i]))
         files += [by[i][k] for k in KEYS if by[i].get(k)]
     same = sum(open(os.path.join(tmp, f), "rb").read() == open(os.path.join(args.snow, f), "rb").read() for f in files)
     ok_a = same == len(files)
@@ -331,7 +339,7 @@ def g9(args, cat, t):
                     str(prev_a["painter"]) == str(cur_a["painter"])
                 (noisy if ci != pi else wrong if same_painter else changed).append(f)
         ok_b = not wrong
-        b_txt = (f"vs the previous full run: {ident}/245 byte-identical; {len(noisy)} differ because their passes "
+        b_txt = (f"vs the previous full run: {ident}/{files_of(cat)} byte-identical; {len(noisy)} differ because their passes "
                  f"differ (GPU noise of the renderer){': ' + ', '.join(os.path.basename(x) for x in noisy[:6]) if noisy else ''}; "
                  + (f"{len(changed)} with byte-identical inputs differ because snow_compose.py changed since that run "
                     f"(not comparable – the next full run compares them); " if changed else "")
@@ -344,8 +352,8 @@ def g9(args, cat, t):
 def g10(args, t):
     size = sum(os.path.getsize(p) for p in glob.glob(os.path.join(args.snow, "**", "*.png"), recursive=True))
     secs = args.seconds
-    ok = size <= 11e6 and (secs is None or secs <= 300)
-    t.add("G10", ok, f"folder {size / 1e6:.2f} MB ({size / 2**20:.2f} MiB), limit 11 MB; full run "
+    ok = size <= 13e6 and (secs is None or secs <= 300)
+    t.add("G10", ok, f"folder {size / 1e6:.2f} MB ({size / 2**20:.2f} MiB), limit 13 MB; full run "
           f"{'not timed' if secs is None else f'{secs:.0f} s'}, limit 300 s")
 
 
