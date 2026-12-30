@@ -39,7 +39,7 @@ by build – the roadmap is plan §0b.
    by e-mail within about 48 hours. Approved → it shows by itself from 5 January; rejected → read the reason with him.
 3. **In work: build 17 – the shake (§10 "Build 17", branch `build/17`, since 2026-12-27).** His rules (30 Dec): our own recognition
    counts only in the OPEN app, from the wake time until the end of confirming, also in Strict mode; **a locked phone does nothing.** Steps: 17a the detector ✓ and 17c the words + the
-   names of iOS settings ✓, 17e the lab's journal ✓, 17b ✓ (its locked-phone part taken back by **17f the open app only** – built and tested, install D on 30 Dec after 15:00 (his yes)); tests on the build 17 page, map below.
+   names of iOS settings ✓, 17e the lab's journal ✓, 17b ✓ (its locked-phone part taken back by **17f the open app only** – on his phone as install D since 30 Dec 14:07); tests on the build 17 page, map below.
    **The shake never counts during the Watch's
    pre-alarm (his no, 28 Dec).** 12 of 14 tests done.
    Open: Q6 (a quick night on install D), N2 (a real morning on install D); then 17z release. Proposed beside
