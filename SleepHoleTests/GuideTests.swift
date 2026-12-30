@@ -80,7 +80,6 @@ struct GuideTests {
         #expect(GuideText.page(4, setup: setup).text.contains("15s"))
         #expect(GuideText.page(5, setup: setup).text.contains("Chceš si prečítať správu? Ťukni na 🌙 Pauza – 10 minút mimo appky"))
         #expect(GuideText.page(6, setup: setup).text.contains("30 minút pred budíkom") && GuideText.page(6, setup: setup).text.contains("Do 10 minút po budíku"))
-        #expect(GuideText.page(6, setup: setup).text.hasPrefix("Keď zvoní budík, zatras telefónom – aj zamknutým."))
         #expect(GuideText.page(7, setup: setup).text.contains("120–200 🪙") && GuideText.page(7, setup: setup).text.contains("+30") && GuideText.page(7, setup: setup).text.contains("+5"))
         let g = GuideText.ruleGroups
         #expect(g.count == 10 && g.map(\.title).prefix(9) == ["Rozvrh", "Večer", "Noc", "Pauza", "Ráno", "Mince a mesto", "Žolíky", "Odpočinok", "Súkromie"])
@@ -89,8 +88,7 @@ struct GuideTests {
         #expect(g[2].items[1].contains("15s") && g[2].items[1].contains("30s") && g[2].items[3].hasPrefix("Stiahnuté Centrum hlásení"))
         #expect(g[2].items[5].contains("8s"))
         #expect(g[3].items[0].contains("50, 100, 150 🪙"))
-        #expect(g[4].items[0].contains("2 minúty") && g[4].items[1].contains("30 minút") && g[4].items[3].contains("10 minút") && g[4].items[3].contains("60 minút"))
-        #expect(g[4].items[2] == "Kým zvoní budík, zatrasenie funguje aj na zamknutom telefóne.")
+        #expect(g[4].items[0].contains("2 minúty") && g[4].items[1].contains("30 minút") && g[4].items[2].contains("10 minút") && g[4].items[2].contains("60 minút"))
         #expect(g[5].items[3].contains("od konca prípravy") && g[5].items[4].contains("1–5") && g[5].items[4].contains("6–15") && g[5].items[4].contains("od 31. noci"))
         #expect(g[6].items[0].contains("1 noc") && g[6].items[1].replacingOccurrences(of: "\u{a0}", with: " ").contains("3 noci za 1 000 🪙"))
         #expect(g[7].items[0].contains("13:00") && g[7].items[0].contains("+50 🪙") && g[7].items[0].contains("+25 🪙"))

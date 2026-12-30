@@ -4,10 +4,10 @@ import SwiftData
 import Testing
 @testable import SleepHole
 
-/// 17b: a night / nap confirmed while SleepHole is not in front – the message, the waiting celebration, the result that
-/// survives a killed process, and the two background tasks.
+/// 17b: a night / nap that ends while SleepHole is not in front – the waiting celebration, the result that survives a
+/// killed process, and the background task that finishes it.
 @MainActor
-struct GoodMorningTests {
+struct WaitingResultTests {
     let base = SystemAlarmTests()
 
     func rig(at now: Date? = nil, inFront: Bool = false, keepAlive: any KeepAlive = NoKeepAlive()) async -> SystemAlarmTests.Harness {
@@ -45,75 +45,25 @@ struct GoodMorningTests {
         h.defaults.data(forKey: PendingResult.key).flatMap { try? JSONDecoder().decode(PendingResult.self, from: $0) }
     }
 
-    func sysalarm(_ h: SystemAlarmTests.Harness, _ rec: NightRecord) -> [String] {
-        (rec.diagLog.entries + h.model.diag.buffer).filter { $0.k == "sysalarm" }.compactMap(\.v)
-            .filter { $0.hasPrefix("keepalive") }
-    }
-
     func count(_ ka: FakeKeepAlive, _ name: String) -> Int { ka.names.filter { $0 == name }.count }
 
-    // MARK: the message
+    // MARK: in front or not
 
-    @Test func whichTextForWhichOutcome() {
-        let complete = Notifications.goodMorningText(outcome: .complete, isNap: false)
-        #expect(complete?.title == "☀️ Good morning! Your building is finished")
-        #expect(complete?.body == "Getting up is confirmed. Open SleepHole and take a look 🏗️")
-        #expect(Notifications.goodMorningText(outcome: .unfinished, isNap: false)?.title == "☀️ Good morning! Your building is unfinished")
-        #expect(Notifications.goodMorningText(outcome: .ruins, isNap: false)?.body.hasSuffix("repair the ruin 🛠️") == true)
-        #expect(Notifications.goodMorningText(outcome: .complete, isNap: true)?.title == "☀️ Nap complete!")
-        for outcome in [Outcome.missed, .excused] {
-            #expect(Notifications.goodMorningText(outcome: outcome, isNap: false) == nil)
-        }
-        for outcome in [Outcome.unfinished, .ruins, .missed, .excused] {
-            #expect(Notifications.goodMorningText(outcome: outcome, isNap: true) == nil)
-        }
-    }
-
-    @Test func goodMorningIsTimeSensitiveAndSurvivesTheEndOfTheNight() {
-        #expect(Notifications.goodMorningId == "good-morning")
-        #expect(Notifications.isTimeSensitive(Notifications.goodMorningId))
-        #expect(!Notifications.nightIds.contains(Notifications.goodMorningId))
-        #expect(Notifications.foregroundPresentation(id: Notifications.goodMorningId, hasSound: true) == [])
-    }
-
-    @Test func aConfirmationInTheBackgroundSendsItOnceAndTheAppInFrontTakesItAway() async {
-        let h = await rig()
-        await confirmedNight(h)
-        #expect(h.model.goodMorningsSent == 1)
-        #expect(h.model.goodMorning == Notifications.goodMorningText(outcome: .complete, isNap: false))
-        h.model.appBecameActive()
-        #expect(h.model.goodMorning == nil && h.model.goodMorningsSent == 1)
-    }
-
-    @Test func noMessageWithoutAConfirmation() async {
+    @Test func aWindowThatRunsOutWhileClosedWaitsToo() async {
         let h = await rig()
         let rec = await night(h)
         at(h, rec.window.confirmLateUntil + 1)
-        #expect(h.model.active == nil && h.model.goodMorningsSent == 0)
+        #expect(h.model.active == nil && h.model.phase == .result)
+        #expect(stored(h)?.recordID == rec.id && h.model.celebrations.isEmpty)
+        h.model.appBecameActive()
+        #expect(h.model.celebrations.count == 1 && h.model.resultMount == 1 && stored(h) == nil)
     }
 
-    @Test func aNapSaysItOnlyWhenComplete() async {
-        for complete in [true, false] {
-            let h = await rig(at: base.date(5, 14))
-            h.model.refresh()
-            h.model.startNap()
-            let rec = h.model.active!
-            if complete {
-                at(h, rec.wake + 5)
-                #expect(h.model.confirm())
-                #expect(h.model.goodMorning?.title == "☀️ Nap complete!")
-            } else {
-                h.model.abandonNight()
-            }
-            #expect(h.model.goodMorningsSent == (complete ? 1 : 0))
-        }
-    }
-
-    @Test func inFrontNothingIsSentStoredOrDeferred() async {
+    @Test func inFrontNothingIsStoredOrDeferred() async {
         let ka = FakeKeepAlive()
         let h = await rig(inFront: true, keepAlive: ka)
         await confirmedNight(h)
-        #expect(h.model.goodMorningsSent == 0 && stored(h) == nil)
+        #expect(stored(h) == nil)
         #expect(h.model.celebrations.count == 1 && h.model.resultMount == 0)
         h.model.appBecameActive()
         #expect(h.model.celebrations.count == 1 && h.model.resultMount == 0)
@@ -196,17 +146,6 @@ struct GoodMorningTests {
             h.model.appBecameActive()
             #expect(h.model.celebrations.isEmpty && h.model.resultMount == 0, "\(name)")
         }
-    }
-
-    @Test func aNewNightTakesTheMessageAway() async {
-        let h = await rig()
-        await confirmedNight(h)
-        h.model.acknowledgeResult()
-        #expect(h.model.goodMorning != nil)
-        h.clock.now = base.date(6, 22, 25)
-        h.model.refresh()
-        h.model.startNight()
-        #expect(h.model.active != nil && h.model.goodMorning == nil)
     }
 
     // MARK: a killed process
@@ -305,96 +244,5 @@ struct GoodMorningTests {
         release?.resume()
         await h.model.finishWork?.value
         #expect(ka.ended.count == ka.began)
-    }
-
-    // MARK: the system alarm's task (B28)
-
-    /// Without services our sound never "starts", so the armed time stays at wake + 30 s.
-    func systemRig(keepAlive ka: FakeKeepAlive, inFront: Bool = false) async -> (SystemAlarmTests.Harness, NightRecord) {
-        let h = await rig(inFront: inFront, keepAlive: ka)
-        let rec = await night(h)
-        at(h, base.wake)
-        at(h, base.wake + 26)
-        #expect(count(ka, "system-alarm") == 0)
-        at(h, base.wake + 27)
-        at(h, base.wake + 28)
-        return (h, rec)
-    }
-
-    @Test func itBeginsThreeSecondsBeforeAndEndsWithTheConfirmation() async {
-        let ka = FakeKeepAlive()
-        let (h, rec) = await systemRig(keepAlive: ka)
-        #expect(count(ka, "system-alarm") == 1 && ka.open == 1)
-        #expect(h.model.confirm())
-        await h.model.finishWork?.value
-        #expect(count(ka, "system-alarm") == 1 && ka.open == 0 && ka.ended.count == ka.began)
-        #expect(sysalarm(h, rec) == ["keepalive begin", "keepalive end why=confirmed"])
-    }
-
-    @Test func anExpiredSystemAlarmTaskIsEndedOnceAndNotBegunAgain() async {
-        let ka = FakeKeepAlive()
-        let (h, rec) = await systemRig(keepAlive: ka)
-        ka.expireLast()
-        at(h, base.wake + 40)
-        #expect(count(ka, "system-alarm") == 1 && ka.open == 0 && ka.ended.count == 1)
-        #expect(sysalarm(h, rec) == ["keepalive begin", "keepalive expired"])
-    }
-
-    @Test func itEndsWhenTheAlarmIsStoppedByHand() async {
-        let ka = FakeKeepAlive()
-        let (h, rec) = await systemRig(keepAlive: ka)
-        h.alarm.backupRinging = true
-        at(h, base.wake + rec.rules.alarmDuration + 1)
-        #expect(ka.open == 1)
-        h.alarm.backupRinging = false
-        at(h, base.wake + rec.rules.alarmDuration + 2)
-        #expect(ka.open == 0 && count(ka, "system-alarm") == 1)
-        #expect(sysalarm(h, rec).last == "keepalive end why=quiet")
-    }
-
-    @Test func theAppInFrontEndsIt() async {
-        let ka = FakeKeepAlive()
-        let (h, rec) = await systemRig(keepAlive: ka)
-        h.model.appBecameActive()
-        #expect(ka.open == 0)
-        at(h, base.wake + 29)
-        #expect(count(ka, "system-alarm") == 1 && ka.ended.count == 1)
-        #expect(sysalarm(h, rec) == ["keepalive begin", "keepalive end why=active"])
-    }
-
-    @Test func noneWhileTheAppIsInFront() async {
-        let ka = FakeKeepAlive()
-        let (_, _) = await systemRig(keepAlive: ka, inFront: true)
-        #expect(ka.began == 0)
-    }
-
-    @Test func atVolumeZeroItBeginsAtTheWakeTime() async {
-        let ka = FakeKeepAlive()
-        let h = await rig(keepAlive: ka)
-        let rec = await night(h)
-        h.model.setMediaVolume(0)
-        at(h, base.wake)
-        #expect(h.model.systemAlarmAt.map { $0 < base.wake + 30 } == true)
-        #expect(count(ka, "system-alarm") == 1 && ka.open == 1)
-        at(h, base.wake + 1)
-        #expect(count(ka, "system-alarm") == 1)
-        h.model.abandonNight()
-        await h.model.finishWork?.value
-        #expect(ka.open == 0 && ka.ended.count == ka.began)
-        #expect(sysalarm(h, rec) == ["keepalive begin", "keepalive end why=ended"])
-    }
-
-    @Test func aNapGetsOneTooAndTheWindowsEndClosesIt() async {
-        let ka = FakeKeepAlive()
-        let h = await rig(at: base.date(5, 14), keepAlive: ka)
-        h.model.refresh()
-        h.model.startNap()
-        await h.model.systemAlarmIdle()
-        let rec = h.model.active!
-        at(h, rec.wake + 27)
-        #expect(count(ka, "system-alarm") == 1 && ka.open == 1)
-        at(h, rec.window.confirmLateUntil + 1)
-        await h.model.finishWork?.value
-        #expect(h.model.active == nil && ka.open == 0 && ka.ended.count == ka.began)
     }
 }

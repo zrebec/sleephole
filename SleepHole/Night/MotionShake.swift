@@ -3,9 +3,9 @@ import Foundation
 import SleepCore
 
 /// The one CoreMotion reader of the app: the phone's user acceleration at 50 Hz, shared by the shake detector (17a,
-/// every build, only while the alarm rings) and, in Debug builds, the shake recorder and the lab. It never confirms
-/// anything itself. The sensor runs while at least one user needs it, and only then.
-/// The sample source is injectable so tests run without a sensor.
+/// every build, the open app from the wake time while getting up can be confirmed) and, in Debug builds, the shake
+/// recorder and the lab. It never confirms anything itself. The sensor runs while at least one user needs it, and only
+/// then. The sample source is injectable so tests run without a sensor.
 @MainActor
 final class MotionShake {
     /// Starts delivering samples to the handler; returns the function that stops them, or nil when there is no sensor.

@@ -23,8 +23,6 @@ enum SystemAlarmConsent: Equatable {
 @MainActor
 protocol SystemAlarm: AnyObject {
     var consent: SystemAlarmConsent { get }
-    /// True only while THE alarm (the backup) is alerting right now – not the pre-alarm, not the lock-screen warning.
-    var isRinging: Bool { get }
     /// Asks the owner once (iOS shows its own alert only while the state is `notAsked`) and returns the answer.
     func requestConsent() async -> SystemAlarmConsent
     /// Schedules THE one system alarm (replacing an earlier one). Returns false when it could not be scheduled.
@@ -102,7 +100,6 @@ enum SystemAlarmPlan {
 @MainActor
 final class NoSystemAlarm: SystemAlarm {
     var consent: SystemAlarmConsent { .unavailable }
-    var isRinging: Bool { false }
     func requestConsent() async -> SystemAlarmConsent { .unavailable }
     func schedule(at date: Date, soundFile: String) async -> Bool { false }
     func cancel() {}
@@ -123,8 +120,6 @@ final class SimulatedSystemAlarm: SystemAlarm {
     private(set) var preAlarmAt: Date?
 
     init(consent: SystemAlarmConsent) { self.consent = consent }
-
-    var isRinging: Bool { false }
 
     /// `-systemAlarm allowed|denied|notAsked` → the consent to pretend.
     static func consent(from args: [String]) -> SystemAlarmConsent? {
@@ -287,11 +282,6 @@ final class AlarmKitSystemAlarm: SystemAlarm {
         case .authorized: return .allowed
         @unknown default: return .denied
         }
-    }
-
-    var isRinging: Bool {
-        guard #available(iOS 26.0, *), let id = storedID else { return false }
-        return ((try? AlarmManager.shared.alarms) ?? []).contains { $0.id == id && $0.state == .alerting }
     }
 
     func requestConsent() async -> SystemAlarmConsent {

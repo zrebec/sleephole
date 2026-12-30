@@ -2209,6 +2209,28 @@
         }
       }
     },
+    "Shake your phone or enter your code – from %@ before the alarm. Within %@ after it, the building is done!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shake your phone or enter your code – from %@ before the alarm. Within %@ after it, the building is done!"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatras telefónom alebo zadaj kód – už %@ pred budíkom. Do %@ po budíku je stavba hotová!"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatřes telefonem nebo zadej kód – už %@ před budíkem. Do %@ po něm je stavba hotová!"
+          }
+        }
+      }
+    },
     "Show this sky": {
       "localizations": {
         "en": {
@@ -6387,6 +6409,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nemoc nebo dovolená?"
+          }
+        }
+      }
+    },
+    "In the morning shake your phone or enter this code.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the morning shake your phone or enter this code."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ráno zatras telefónom alebo zadaj tento kód."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ráno zatřes telefonem nebo zadej tento kód."
           }
         }
       }
@@ -27441,72 +27485,6 @@
         }
       }
     },
-    "When the alarm rings, shake your phone – even a locked one. Or enter your code, from %@ before the alarm. Within %@ after it, the building is done!": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "When the alarm rings, shake your phone – even a locked one. Or enter your code, from %@ before the alarm. Within %@ after it, the building is done!"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keď zvoní budík, zatras telefónom – aj zamknutým. Alebo zadaj kód, už %@ pred budíkom. Do %@ po budíku je stavba hotová!"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Když zvoní budík, zatřes telefonem – i zamčeným. Nebo zadej kód, už %@ před budíkem. Do %@ po něm je stavba hotová!"
-          }
-        }
-      }
-    },
-    "While the alarm rings, shaking works on a locked phone too.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "While the alarm rings, shaking works on a locked phone too."
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kým zvoní budík, zatrasenie funguje aj na zamknutom telefóne."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dokud zvoní budík, zatřesení funguje i na zamčeném telefonu."
-          }
-        }
-      }
-    },
-    "In the morning shake your phone – even a locked one while the alarm rings – or enter this code.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In the morning shake your phone – even a locked one while the alarm rings – or enter this code."
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ráno zatras telefónom – keď zvoní budík, aj zamknutým – alebo zadaj tento kód."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ráno zatřes telefonem – když zvoní budík, i zamčeným – nebo zadej tento kód."
-          }
-        }
-      }
-    },
     "SleepHole: shake recognised": {
       "localizations": {
         "en": {
@@ -27569,182 +27547,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Řádky v deníku"
-          }
-        }
-      }
-    },
-    "☀️ Good morning! Your building is finished": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "☀️ Good morning! Your building is finished"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "☀️ Dobré ráno! Stavba je hotová"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "☀️ Dobré ráno! Stavba je hotová"
-          }
-        }
-      }
-    },
-    "Getting up is confirmed. Open SleepHole and take a look 🏗️": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Getting up is confirmed. Open SleepHole and take a look 🏗️"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vstávanie je potvrdené. Otvor SleepHole a pozri si ju 🏗️"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vstávání je potvrzeno. Otevři SleepHole a podívej se na ni 🏗️"
-          }
-        }
-      }
-    },
-    "☀️ Good morning! Your building is unfinished": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "☀️ Good morning! Your building is unfinished"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "☀️ Dobré ráno! Stavba je rozostavaná"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "☀️ Dobré ráno! Stavba je nedokončená"
-          }
-        }
-      }
-    },
-    "Getting up is confirmed. Your next good night will finish it 🌙": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Getting up is confirmed. Your next good night will finish it 🌙"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vstávanie je potvrdené. Dokončí ju ďalšia dobrá noc 🌙"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vstávání je potvrzeno. Dokončí ji další dobrá noc 🌙"
-          }
-        }
-      }
-    },
-    "☀️ Good morning!": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "☀️ Good morning!"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "☀️ Dobré ráno!"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "☀️ Dobré ráno!"
-          }
-        }
-      }
-    },
-    "Getting up is confirmed. Your next good night will repair the ruin 🛠️": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Getting up is confirmed. Your next good night will repair the ruin 🛠️"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vstávanie je potvrdené. Ruinu opraví ďalšia dobrá noc 🛠️"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vstávání je potvrzeno. Ruinu opraví další dobrá noc 🛠️"
-          }
-        }
-      }
-    },
-    "☀️ Nap complete!": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "☀️ Nap complete!"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "☀️ Odpočinok hotový!"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "☀️ Odpočinek hotový!"
-          }
-        }
-      }
-    },
-    "Your coins are waiting in SleepHole 🪙": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your coins are waiting in SleepHole 🪙"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mince na teba čakajú v SleepHole 🪙"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mince na tebe čekají v SleepHole 🪙"
           }
         }
       }

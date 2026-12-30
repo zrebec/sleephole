@@ -1,7 +1,8 @@
 import Foundation
 import SleepCore
 
-/// 17b: the small values of a night / nap that was confirmed while SleepHole was not in front (a shake on the locked phone).
+/// 17b: the small values of a night / nap that ended while SleepHole was not in front (e.g. its window ran out) – its
+/// result waits for the app.
 
 /// What the result screen needs after the process was killed (the coin receipt and the finished week are computed again).
 struct PendingResult: Codable, Equatable {
@@ -14,12 +15,6 @@ struct PendingResult: Codable, Equatable {
     var achievements: [Achievement]
 }
 
-/// The "good morning" notification's text.
-struct GoodMorningText: Equatable {
-    let title: String
-    let body: String
-}
-
 /// One sound or spoken line of the result's celebration, `after` seconds from its start.
 struct CelebrationCue: Equatable {
     enum Kind: Equatable {
@@ -29,8 +24,8 @@ struct CelebrationCue: Equatable {
     let kind: Kind
     var after: Double = 0
 
-    /// A celebration that waited longer than this after the confirmation plays without its spoken line(s): a
-    /// "Good morning!" in the evening would be wrong. The sound effects stay.
+    /// A celebration that waited longer than this after the confirmation (without one: the wake time) plays without its
+    /// spoken line(s): a "Good morning!" in the evening would be wrong. The sound effects stay.
     static let voiceMaxDelay: TimeInterval = 3 * 3600
 
     /// `voice: false` leaves the spoken lines out.
