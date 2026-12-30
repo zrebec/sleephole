@@ -4293,6 +4293,92 @@
   },
   {
     "anchor" : [
+      0.323,
+      0.207
+    ],
+    "file" : "L3\/l3-church-a.png",
+    "footprint" : [
+      2,
+      2
+    ],
+    "id" : "l3-church-a",
+    "kind" : "building",
+    "level" : 3,
+    "nameCS" : "Kostel",
+    "nameEN" : "Church",
+    "nameSK" : "Kostol",
+    "size" : [
+      838,
+      690
+    ]
+  },
+  {
+    "anchor" : [
+      0.344,
+      0.23
+    ],
+    "file" : "L3\/l3-church-b.png",
+    "footprint" : [
+      2,
+      2
+    ],
+    "id" : "l3-church-b",
+    "kind" : "building",
+    "level" : 3,
+    "nameCS" : "Kostel",
+    "nameEN" : "Church",
+    "nameSK" : "Kostol",
+    "size" : [
+      787,
+      621
+    ]
+  },
+  {
+    "anchor" : [
+      0.384,
+      0.281
+    ],
+    "file" : "L3\/l3-cinema-a.png",
+    "fileEN" : "L3\/l3-cinema-a.en.png",
+    "footprint" : [
+      2,
+      2
+    ],
+    "id" : "l3-cinema-a",
+    "kind" : "building",
+    "level" : 3,
+    "nameCS" : "Kino",
+    "nameEN" : "Cinema",
+    "nameSK" : "Kino",
+    "size" : [
+      705,
+      508
+    ]
+  },
+  {
+    "anchor" : [
+      0.353,
+      0.241
+    ],
+    "file" : "L3\/l3-cinema-b.png",
+    "fileEN" : "L3\/l3-cinema-b.en.png",
+    "footprint" : [
+      2,
+      2
+    ],
+    "id" : "l3-cinema-b",
+    "kind" : "building",
+    "level" : 3,
+    "nameCS" : "Kino",
+    "nameEN" : "Cinema",
+    "nameSK" : "Kino",
+    "size" : [
+      767,
+      593
+    ]
+  },
+  {
+    "anchor" : [
       0.397,
       0.3
     ],
@@ -4338,6 +4424,71 @@
   },
   {
     "anchor" : [
+      0.325,
+      0.209
+    ],
+    "file" : "L3\/l3-hotel-a.png",
+    "footprint" : [
+      2,
+      2
+    ],
+    "id" : "l3-hotel-a",
+    "kind" : "building",
+    "level" : 3,
+    "nameCS" : "Hotel",
+    "nameEN" : "Hotel",
+    "nameSK" : "Hotel",
+    "size" : [
+      833,
+      683
+    ]
+  },
+  {
+    "anchor" : [
+      0.401,
+      0.301
+    ],
+    "file" : "L3\/l3-hotel-b.png",
+    "footprint" : [
+      2,
+      2
+    ],
+    "id" : "l3-hotel-b",
+    "kind" : "building",
+    "level" : 3,
+    "nameCS" : "Hotel",
+    "nameEN" : "Hotel",
+    "nameSK" : "Hotel",
+    "size" : [
+      697,
+      490
+    ]
+  },
+  {
+    "anchor" : [
+      0.359,
+      0.249
+    ],
+    "file" : "L3\/l3-observatory.png",
+    "fileCS" : "L3\/l3-observatory.cs.png",
+    "fileEN" : "L3\/l3-observatory.en.png",
+    "footprint" : [
+      2,
+      2
+    ],
+    "id" : "l3-observatory",
+    "kind" : "building",
+    "level" : 3,
+    "nameCS" : "Hvězdárna",
+    "nameEN" : "Observatory",
+    "nameSK" : "Hvezdáreň",
+    "size" : [
+      753,
+      573
+    ]
+  },
+  {
+    "anchor" : [
       0.41,
       0.319
     ],
@@ -4357,6 +4508,96 @@
     "size" : [
       660,
       448
+    ]
+  },
+  {
+    "anchor" : [
+      0.424,
+      0.341
+    ],
+    "file" : "L3\/l3-pool-indoor.png",
+    "fileCS" : "L3\/l3-pool-indoor.cs.png",
+    "fileEN" : "L3\/l3-pool-indoor.en.png",
+    "footprint" : [
+      2,
+      2
+    ],
+    "id" : "l3-pool-indoor",
+    "kind" : "building",
+    "level" : 3,
+    "nameCS" : "Krytý bazén",
+    "nameEN" : "Indoor pool",
+    "nameSK" : "Plaváreň",
+    "size" : [
+      639,
+      419
+    ]
+  },
+  {
+    "anchor" : [
+      0.413,
+      0.315
+    ],
+    "file" : "L3\/l3-pool-outdoor.png",
+    "fileCS" : "L3\/l3-pool-outdoor.cs.png",
+    "fileEN" : "L3\/l3-pool-outdoor.en.png",
+    "footprint" : [
+      2,
+      2
+    ],
+    "id" : "l3-pool-outdoor",
+    "kind" : "building",
+    "level" : 3,
+    "nameCS" : "Koupaliště",
+    "nameEN" : "Outdoor pool",
+    "nameSK" : "Kúpalisko",
+    "size" : [
+      671,
+      453
+    ]
+  },
+  {
+    "anchor" : [
+      0.395,
+      0.296
+    ],
+    "file" : "L3\/l3-post-office-a.png",
+    "fileEN" : "L3\/l3-post-office-a.en.png",
+    "footprint" : [
+      2,
+      2
+    ],
+    "id" : "l3-post-office-a",
+    "kind" : "building",
+    "level" : 3,
+    "nameCS" : "Pošta",
+    "nameEN" : "Post office",
+    "nameSK" : "Pošta",
+    "size" : [
+      685,
+      481
+    ]
+  },
+  {
+    "anchor" : [
+      0.384,
+      0.28
+    ],
+    "file" : "L3\/l3-post-office-b.png",
+    "fileEN" : "L3\/l3-post-office-b.en.png",
+    "footprint" : [
+      2,
+      2
+    ],
+    "id" : "l3-post-office-b",
+    "kind" : "building",
+    "level" : 3,
+    "nameCS" : "Pošta",
+    "nameEN" : "Post office",
+    "nameSK" : "Pošta",
+    "size" : [
+      706,
+      510
     ]
   },
   {
@@ -4471,6 +4712,144 @@
   },
   {
     "anchor" : [
+      0.42,
+      0.335
+    ],
+    "file" : "L3\/l3-sports-hall-a.png",
+    "fileCS" : "L3\/l3-sports-hall-a.cs.png",
+    "fileEN" : "L3\/l3-sports-hall-a.en.png",
+    "footprint" : [
+      2,
+      2
+    ],
+    "id" : "l3-sports-hall-a",
+    "kind" : "building",
+    "level" : 3,
+    "nameCS" : "Sportovní hala",
+    "nameEN" : "Sports hall",
+    "nameSK" : "Športová hala",
+    "size" : [
+      644,
+      426
+    ]
+  },
+  {
+    "anchor" : [
+      0.433,
+      0.357
+    ],
+    "file" : "L3\/l3-sports-hall-b.png",
+    "fileCS" : "L3\/l3-sports-hall-b.cs.png",
+    "fileEN" : "L3\/l3-sports-hall-b.en.png",
+    "footprint" : [
+      2,
+      2
+    ],
+    "id" : "l3-sports-hall-b",
+    "kind" : "building",
+    "level" : 3,
+    "nameCS" : "Sportovní hala",
+    "nameEN" : "Sports hall",
+    "nameSK" : "Športová hala",
+    "size" : [
+      626,
+      401
+    ]
+  },
+  {
+    "anchor" : [
+      0.415,
+      0.323
+    ],
+    "file" : "L3\/l3-stadium-a.png",
+    "fileCS" : "L3\/l3-stadium-a.cs.png",
+    "fileEN" : "L3\/l3-stadium-a.en.png",
+    "footprint" : [
+      4,
+      4
+    ],
+    "id" : "l3-stadium-a",
+    "kind" : "building",
+    "level" : 3,
+    "nameCS" : "Fotbalový stadion",
+    "nameEN" : "Football stadium",
+    "nameSK" : "Futbalový štadión",
+    "size" : [
+      1270,
+      838
+    ]
+  },
+  {
+    "anchor" : [
+      0.412,
+      0.32
+    ],
+    "file" : "L3\/l3-stadium-b.png",
+    "fileCS" : "L3\/l3-stadium-b.cs.png",
+    "fileEN" : "L3\/l3-stadium-b.en.png",
+    "footprint" : [
+      2,
+      4
+    ],
+    "id" : "l3-stadium-b",
+    "kind" : "building",
+    "level" : 3,
+    "nameCS" : "Fotbalový stadion",
+    "nameEN" : "Football stadium",
+    "nameSK" : "Futbalový štadión",
+    "size" : [
+      969,
+      647
+    ]
+  },
+  {
+    "anchor" : [
+      0.38,
+      0.273
+    ],
+    "file" : "L3\/l3-station-a.png",
+    "fileCS" : "L3\/l3-station-a.cs.png",
+    "fileEN" : "L3\/l3-station-a.en.png",
+    "footprint" : [
+      2,
+      4
+    ],
+    "id" : "l3-station-a",
+    "kind" : "building",
+    "level" : 3,
+    "nameCS" : "Nádraží",
+    "nameEN" : "Railway station",
+    "nameSK" : "Železničná stanica",
+    "size" : [
+      1050,
+      758
+    ]
+  },
+  {
+    "anchor" : [
+      0.416,
+      0.331
+    ],
+    "file" : "L3\/l3-station-b.png",
+    "fileCS" : "L3\/l3-station-b.cs.png",
+    "fileEN" : "L3\/l3-station-b.en.png",
+    "footprint" : [
+      2,
+      2
+    ],
+    "id" : "l3-station-b",
+    "kind" : "building",
+    "level" : 3,
+    "nameCS" : "Nádraží",
+    "nameEN" : "Railway station",
+    "nameSK" : "Železničná stanica",
+    "size" : [
+      654,
+      434
+    ]
+  },
+  {
+    "anchor" : [
       0.327,
       0.216
     ],
@@ -4490,6 +4869,71 @@
     "size" : [
       827,
       662
+    ]
+  },
+  {
+    "anchor" : [
+      0.403,
+      0.306
+    ],
+    "file" : "L4\/l4-amusement-park.png",
+    "fileCS" : "L4\/l4-amusement-park.cs.png",
+    "fileEN" : "L4\/l4-amusement-park.en.png",
+    "footprint" : [
+      4,
+      4
+    ],
+    "id" : "l4-amusement-park",
+    "kind" : "building",
+    "level" : 4,
+    "nameCS" : "Zábavní park",
+    "nameEN" : "Amusement park",
+    "nameSK" : "Zábavný park",
+    "size" : [
+      1305,
+      885
+    ]
+  },
+  {
+    "anchor" : [
+      0.368,
+      0.258
+    ],
+    "file" : "L4\/l4-castle-a.png",
+    "footprint" : [
+      4,
+      4
+    ],
+    "id" : "l4-castle-a",
+    "kind" : "building",
+    "level" : 4,
+    "nameCS" : "Hrad",
+    "nameEN" : "Castle",
+    "nameSK" : "Hrad",
+    "size" : [
+      1431,
+      1059
+    ]
+  },
+  {
+    "anchor" : [
+      0.368,
+      0.258
+    ],
+    "file" : "L4\/l4-castle-b.png",
+    "footprint" : [
+      4,
+      4
+    ],
+    "id" : "l4-castle-b",
+    "kind" : "building",
+    "level" : 4,
+    "nameCS" : "Hrad",
+    "nameEN" : "Castle",
+    "nameSK" : "Hrad",
+    "size" : [
+      1431,
+      1059
     ]
   },
   {

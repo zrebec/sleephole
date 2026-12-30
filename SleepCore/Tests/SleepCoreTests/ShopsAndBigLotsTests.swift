@@ -270,10 +270,16 @@ private func result(_ i: Int, _ id: String?, _ o: Outcome) -> NightResult {
 
     @Test func achievementsAndCoinsOfOldNightsAreIndependentOfNewEntries() throws {
         // `real` = the catalog before the shops and the big-lot overlays (as in the golden test above, minus the
-        // o-site / o-scaffold / o-ruin overlays of the 4 and 2x4 lots), `plus` = the live catalog that holds them
+        // o-site / o-scaffold / o-ruin overlays of the 4 and 2x4 lots) and before the 20 town buildings of build 18,
+        // `plus` = the live catalog that holds them
+        let build18 = Set(["stadium-a", "stadium-b", "sports-hall-a", "sports-hall-b", "pool-outdoor", "pool-indoor",
+                           "station-a", "station-b", "cinema-a", "cinema-b", "post-office-a", "post-office-b", "hotel-a",
+                           "hotel-b", "church-a", "church-b", "observatory"].map { "l3-" + $0 }
+                          + ["l4-amusement-park", "l4-castle-a", "l4-castle-b"])
         let plus = try loadRealCatalog()
+        #expect(build18.count == 20 && build18.allSatisfy { plus[$0] != nil })
         let real = Catalog(entries: plus.entries.filter {
-            !Shops.isShop($0.id) && $0.kind != .seasonal && ($0.kind != .building || $0.footprintKey == "1" || $0.footprintKey == "2")
+            !build18.contains($0.id) && !Shops.isShop($0.id) && $0.kind != .seasonal && ($0.kind != .building || $0.footprintKey == "1" || $0.footprintKey == "2")
                 && !($0.kind == .overlay && ($0.id.hasSuffix("-4") || $0.id.hasSuffix("-2x4")))
         })
         #expect(real.entries.count == 202)

@@ -47,6 +47,7 @@ EAVE = H + WH
 RISE = 0.44
 FRONT = 1.08                                # the terrace's rampart
 T, TC = 0.50, 0.68                          # corner tower / Crown Tower width
+SKIN = 0.0001                               # invisible: breaks ties between two faces in one plane
 
 
 # ───────────────────────── roofs ─────────────────────────
@@ -131,8 +132,11 @@ def palace_walls():
         p.append({**box(ww, WH, wd, WALL, x=x, z=z, y=H), "chamfer": 0})   # no groove where wings meet
         for extra, high, col, y in ((0.015, 0.12, STONE, H), (0.015, 0.022, TRIM, H + 0.37), (0.035, 0.045, TRIM, EAVE - 0.045)):
             # the mouldings stick out on the outer side only
-            p.append(box(ww + (extra if ox else 2 * extra), high, wd + (extra if oz else 0), col,
-                         x=x + ox * extra / 2, z=z + oz * extra / 2, y=y))
+            # On the two courtyard walls the camera sees, a moulding would end exactly in the wall's plane and flicker
+            # between renders: the back wing's (+z) stands SKIN proud of it, the left wing's (+x) stops SKIN short.
+            dw, dd = (-SKIN if ox < 0 else 0.0), (SKIN if oz < 0 else 0.0)
+            p.append(box(ww + (extra if ox else 2 * extra) + dw, high, wd + (extra if oz else 0) + dd, col,
+                         x=x + ox * extra / 2 + dw / 2, z=z + oz * extra / 2 + dd / 2, y=y))
     p.append(box(w - 2 * g, 0.012, d - 2 * g, PAVE, x=CX, z=(Z0 + Z1) / 2, y=H))
     for i in range(5):                          # courtyard windows on the two inner walls the camera sees
         x = X0 + g + (i + 0.5) * (w - 2 * g) / 5

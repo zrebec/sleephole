@@ -13,7 +13,7 @@ func loadRealCatalog() throws -> Catalog {
 
 @Test func realCatalogDecodes() throws {
     let catalog = try loadRealCatalog()
-    #expect(catalog.entries.count == 223)   // 174 sprites + 16 crane frames + 12 town decorations + 6 shops + 8 big-lot overlays + 7 Christmas decorations
+    #expect(catalog.entries.count == 243)   // 174 sprites + 16 crane frames + 12 town decorations + 6 shops + 8 big-lot overlays + 7 Christmas decorations + 20 town buildings
     #expect(catalog["l3-police"]?.nameSK == "Polícia")
     #expect(catalog["l3-police"]?.footprint == [2, 2])
 }

@@ -9,6 +9,7 @@
 // Output: <out>/<level>/<id>.png  and  <out>/catalog.json (manifest consumed by the app).
 //         Sprites with a sign that has `textEN` also get <out>/<level>/<id>.en.png (same size + anchor, only the
 //         sign text differs) → catalog `fileEN`. A sign with `textCS` likewise gets <id>.cs.png → `fileCS`.
+//         A sign's optional `scale` enlarges the whole board and its text in width and height (missing = 1).
 // Env CS_ONLY=1: like EN_ONLY, but renders only the Czech sign variants (`fileCS`); every existing PNG
 //         (Slovak and English) stays untouched and `fileEN` is left as it is.
 // Env EN_ONLY=1: keep every existing Slovak PNG untouched – only refresh names (nameEN) in the catalog and
@@ -95,7 +96,8 @@ struct Sign: Codable {
                                    // of the first model part, at `height` × its height
     var height: Double?            // auto placement height fraction, default 0.72
     var rot: Double?               // yaw in degrees (0 = faces +z)
-    var width: Double?             // board width, default auto
+    var width: Double?             // board width, default auto (before `scale`)
+    var scale: Double?             // board + text scaled in width and height about the board's centre, default 1
     var color: String?             // board hex colour
     var textColor: String?
 }
@@ -387,6 +389,7 @@ func makeSign(_ s: Sign) -> SCNNode {
     node.addChildNode(textNode)
     if let p = s.pos { node.position = SCNVector3(p[0], p[1], p[2]) }
     node.eulerAngles.y = CGFloat((s.rot ?? 0) * .pi / 180)
+    if let k = s.scale, k != 1 { node.scale = SCNVector3(k, k, 1) }
     return node
 }
 

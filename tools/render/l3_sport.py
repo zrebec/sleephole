@@ -4,7 +4,6 @@ and an indoor pool. NOT part of recipes.json and nothing is installed into asset
 
     build/l3-candidates/sport/recipes.json   the six recipes
     build/l3-candidates/sport/L3/*.png       rendered sprites (+ .en / .cs sign variants) and catalog.json
-    build/l3-candidates/sport/render_sprites_signscale.swift   generated renderer copy (scalable signs)
     build/l3-candidates/sport/sheet.png      all six at the same pixel scale + a row of existing buildings
 
 Usage (repo root; the renderer needs the Bash sandbox DISABLED – inside it ModelIO silently loads empty models):
@@ -147,7 +146,7 @@ def board(text, color, pos, rot=0, text_color="#ffffff", scale=1.0):
     s = sign(text, color, text_color=text_color)
     s["pos"] = [round(v, 3) for v in pos]
     if scale != 1.0:
-        s["height"] = scale        # a placed sign ignores `height`; renderer() reads a value > 1 as the board's scale
+        s["scale"] = scale
     if rot:
         s["rot"] = rot
     return s
@@ -550,18 +549,6 @@ def recipes():
     return out
 
 
-def renderer():
-    """The shared renderer draws every sign at one fixed size. For a larger board a patched COPY is written into the
-    build folder (the original is not touched); shipping such a sign needs the same line in render_sprites.swift."""
-    src = open("tools/render/render_sprites.swift", encoding="utf-8").read()
-    mark = "    node.eulerAngles.y = CGFloat((s.rot ?? 0) * .pi / 180)\n    return node\n"
-    assert src.count(mark) == 1, "makeSign changed – update the patch"
-    patch = mark.replace("    return node\n", "    if s.pos != nil, let k = s.height, k > 1 { node.scale = SCNVector3(k, k, 1) }\n    return node\n")
-    path = f"{OUT}/render_sprites_signscale.swift"
-    open(path, "w", encoding="utf-8").write(src.replace(mark, patch))
-    return path
-
-
 def sheet():
     cat = {e["id"]: e for e in json.load(open(f"{OUT}/catalog.json"))}
     try:
@@ -605,7 +592,7 @@ def main():
     json.dump(rc, open(f"{OUT}/recipes.json", "w"), indent=1, ensure_ascii=False)
     print(f"{OUT}/recipes.json", len(rc), "recipes")
     if "--no-render" not in args:
-        cmd = ["swift", renderer(), f"{OUT}/recipes.json", OUT] + ([only] if only else [])
+        cmd = ["swift", "tools/render/render_sprites.swift", f"{OUT}/recipes.json", OUT] + ([only] if only else [])
         env = {**os.environ, "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"}
         subprocess.run(cmd, check=True, env=env)
     sheet()

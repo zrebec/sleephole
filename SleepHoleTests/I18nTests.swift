@@ -152,11 +152,18 @@ struct I18nTests {
         let catalog = try #require(sprites.catalog)
         #expect(catalog.entries.allSatisfy { $0.nameEN?.isEmpty == false })
         #expect(catalog["l3-police"]?.name("en") == "Police station" && catalog["l3-police"]?.name("sk") == "Polícia")
+        // build 18: the new signed buildings whose Czech words differ too, and those with an English sign only (the
+        // cinemas and post offices read the same in Slovak and Czech; HOTEL, the churches and the castles have no variant)
+        let town = ["l3-stadium-a", "l3-stadium-b", "l3-sports-hall-a", "l3-sports-hall-b", "l3-pool-outdoor",
+                    "l3-pool-indoor", "l3-station-a", "l3-station-b", "l3-observatory", "l4-amusement-park"]
+        let townEnglishOnly = ["l3-cinema-a", "l3-cinema-b", "l3-post-office-a", "l3-post-office-b"]
         let signs = ["l2-museum-a", "l2-museum-b", "l2-library-a", "l2-library-b", "l3-townhall", "l3-school",
                      "l3-firestation", "l3-police", "l3-hospital"] + Shops.ids      // the shops carry an English sign (build 14)
+            + town + townEnglishOnly
         #expect(Set(catalog.entries.filter { $0.fileEN != nil }.map(\.id)) == Set(signs))
         #expect(Set(catalog.entries.filter { $0.fileCS != nil }.map(\.id))
-                == ["l2-museum-a", "l2-museum-b", "l2-library-a", "l2-library-b", "l3-townhall", "l3-police", "l3-hospital"])
+                == Set(["l2-museum-a", "l2-museum-b", "l2-library-a", "l2-library-b", "l3-townhall", "l3-police",
+                        "l3-hospital"] + town))
         for id in signs {
             let en = try #require(sprites.image(for: id, language: .en))
             let sk = try #require(sprites.image(for: id, language: .sk))
