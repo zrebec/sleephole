@@ -344,8 +344,8 @@ skúška). Skúška pohybu cez noc – od nej závisí +11 🪙, keď telefón l
   ťa opýta pred začiatkom: týždeň na zmeny a cena 2 000 🪙, prísny režim, deň úplne bez rozvrhu a séria v taký deň.
   **Tvoje odpovede 30. 12. (stránka https://claude.ai/artifact/X2h9wDtX2Mz3E5Ziw6Bgbh):** všetko podľa odporúčania – pomenované rozvrhy s dňami,
   spoločný týždeň na zmeny, po aktualizácii jeden týždeň na zmeny zadarmo, voľné noci neskôr, pri veľkom rozdiele len milá poznámka, zmena
-  na jednu noc teraz nie, samostatný build hneď po budovách. **Prísny režim ostane bez rozvrhov po dňoch:** jeden čas každý deň, voľné
-  noci. Zaspať skôr sa v ňom dá ďalej (kto je unavený, môže), neskôr nikdy: najviac 5 minút po večierke. **Noc patrí dňu, keď zvoní budík.**
+  na jednu noc teraz nie, samostatný build hneď po budovách. **Prísny režim ostane bez rozvrhov po dňoch:** jeden čas každý deň, žiadne
+  voľné noci. Zaspať skôr sa v ňom dá ďalej (kto je unavený, môže), neskôr nikdy: najviac 5 minút po večierke. **Noc patrí dňu, keď zvoní budík.**
   **Pre ľudí na zmeny** pribudne opakovanie po zmenách, napríklad každých 5 dní od zvoleného dňa, rovno v tom istom builde. Pravidlá sú
   zodpovedané, začne sa na tvoje slovo po budovách.
 - **Živé mesto, cieľ k novým budovám (tvoje slová 28. 12.):** hasiči a polícia majú svoj okruh, sanitka vozí do nemocnice – pravidlá zatiaľ
