@@ -137,6 +137,7 @@ LAWN_TOP = 0.065        # world units: below this a green surface of these build
 COURTS = {"l3-stadium-a", "l3-stadium-b", "l3-sports-hall-a", "l3-sports-hall-b"}    # pitches and courts stay legible
 ARCHES = {"l3-sports-hall-a", "l3-station-b"}        # barrel roofs of flat segments: one band, at the eave only
 WIDE_BAND = {"l4-castle-a": (18.0, 23.0), "l4-castle-b": (18.0, 23.0), "l4-amusement-park": (14.0, 18.0)}
+BAND_MIN_W = {"l4-castle-a": 20, "l4-castle-b": 20}  # px: narrower pieces of a band are dropped
 OPEN_WATER = {"l3-hotel-b"}                          # a pool whose water is not one of the renderer's two blues
 INDOOR = {"l3-pool-indoor": (-0.86, 0.84, -0.86, 0.72, 0.2)}   # x0, x1, z0, z1, height: under a roof, no snow
 NO_PARAPET = {"l3-pool-indoor"}                       # its roof ring and canopy look like parapets but are roofs
@@ -153,6 +154,9 @@ def kept_parts(sid, rec):
                 or (sid == "l3-pool-indoor" and p.get("color") == "#9fc3e8") \
                 or (sid == "l3-station-a" and box and box[0] <= 0.022 and p.get("color") == "#33344a") \
                 or (sid == "l3-hotel-b" and src.endswith("/planter")) \
+                or (sid == "l3-pool-outdoor" and box
+                    and (box[0] in (0.09, 0.075) and box[1] in (0.025, 0.035)    # the sun loungers, as in summer
+                         or box == [0.016, 0.1, 0.016])) \
                 or (sid == "l4-amusement-park" and pos[1] < 0.5 and np.hypot(pos[0] + 1.27, pos[2] - 0.46) < 0.5):
             out.append(i + 1)
     assert not out or max(out) < 254, f"{sid}: part index over the renderer's cap"
@@ -765,6 +769,11 @@ def compose(ctx, entry, file_rel, rec, ana=None):
             k7 = np.ones((1, 7), bool)
             band3 = ndimage.binary_opening(band3, k7)
             band3 |= ndimage.binary_closing(band3, k7) & up(U1 & roof_s)
+            if sid in BAND_MIN_W:                      # no lone square of roof colour where a wide band is cut off
+                lab, nbd = ndimage.label(band3, np.ones((3, 3), bool))
+                narrow = [i + 1 for i, o in enumerate(ndimage.find_objects(lab))
+                          if o[1].stop - o[1].start < BAND_MIN_W[sid] * SS]
+                band3 &= ~np.isin(lab, narrow)
             band_bot = np.where(roofrun, bot, -1)
             # snow that the warp pushed over a free edge goes too (1 – 2 px under the eave)
             ends = roofrun & (np.arange(H_)[:, None] == botc)
@@ -1072,6 +1081,32 @@ def compose(ctx, entry, file_rel, rec, ana=None):
         inside = hv & (hy_f < top_y) & (X > x0) & (X < x1) & (Z > z0) & (Z < z1)
         out = np.where(inside[..., None], base[..., :3], out)
         alpha = np.where(inside, a, alpha)
+
+    # step 18a: the station's platform canopy keeps a strip of its green edge where the carriage roofs meet it, or the
+    # two snowed roofs melt into one white area
+    if sid == "l3-station-a":
+        train = ndimage.binary_dilation(np.isin(pid, (108, 109, 110)), np.ones((3, 3), bool), iterations=3)
+        strip = (pid == 82) & train
+        out = np.where(strip[..., None], base[..., :3], out)
+
+    # step 18a: no blob of snow and lip on the pool's edge between the rails of the ladder
+    if sid == "l3-pool-outdoor":
+        ys_, xs_ = np.nonzero(np.isin(pid, (150, 151)))
+        if len(ys_):
+            box = np.zeros(geom.shape, bool)
+            box[ys_.min():ys_.max() + 3, xs_.min():xs_.max() + 1] = True
+            box &= (lum_b > 120) & (b >= r) & (sat_b < 45) & (a > 250)   # coping and rails, never sand or water
+            out = np.where(box[..., None], base[..., :3], out)
+
+    # step 18a: the observatory's open slit shows its dark inside as in summer; no green edge is left along the lawn
+    if sid == "l3-observatory":
+        lawn = ndimage.binary_dilation(pid == 146, np.ones((3, 3), bool), iterations=2) & ~F1 & (sign_cov < 0.2) & \
+            (out[..., 1] > out[..., 0] + 4) & (out[..., 1] >= out[..., 2] - 2)
+        out = np.where(lawn[..., None], col, out)
+        inside = (geom > 0.5) & (lum_b < 30) & (b > r + 10) & (sign_cov < 0.2)
+        inside = drop_small(inside, 200)
+        inside = ndimage.binary_dilation(inside, np.ones((3, 3), bool)) & (lum_b < 60) & (geom > 0.5)
+        out = np.where(inside[..., None], base[..., :3], out)
 
     return np.dstack([np.clip(out, 0, 255), np.clip(alpha, 0, 255)]).round().astype(np.uint8)
 
