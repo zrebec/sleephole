@@ -342,7 +342,11 @@ skúška). Skúška pohybu cez noc – od nej závisí +11 🪙, keď telefón l
   dnes má appka jeden čas večierky a jeden budík pre všetky dni. Claude navrhuje vlastný build hneď po 18, pred rohmi, a podobu ako
   v Apple Zdraví: pár rozvrhov, každý pre vybrané dni (napríklad pracovné dni a víkend), nie sedem samostatných nastavení. Pravidlá sa
   ťa opýta pred začiatkom: týždeň na zmeny a cena 2 000 🪙, prísny režim, deň úplne bez rozvrhu a séria v taký deň.
-  **Stránka s návrhom a deviatimi otázkami čaká na tvoje odpovede:** https://claude.ai/artifact/X2h9wDtX2Mz3E5Ziw6Bgbh
+  **Tvoje odpovede 30. 12. (stránka https://claude.ai/artifact/X2h9wDtX2Mz3E5Ziw6Bgbh):** všetko podľa odporúčania – pomenované rozvrhy s dňami,
+  spoločný týždeň na zmeny, po aktualizácii jeden týždeň na zmeny zadarmo, voľné noci neskôr, pri veľkom rozdiele len milá poznámka, zmena
+  na jednu noc teraz nie, samostatný build hneď po budovách. **Prísny režim ostane bez rozvrhov po dňoch:** jeden čas každý deň, žiadne
+  výnimky, tolerancia najviac 5 minút. **Rozvrh má pomôcť aj ľuďom na zmeny.** Čaká na tvoje slovo: či noc patrí dňu, keď zvoní budík;
+  či pridať opakovanie po zmenách (napríklad každých 5 dní); či v prísnom režime vypnúť aj skorší začiatok.
 - **Živé mesto, cieľ k novým budovám (tvoje slová 28. 12.):** hasiči a polícia majú svoj okruh, sanitka vozí do nemocnice – pravidlá zatiaľ
   žiadne. City Kit sa nekupuje (tvoje rozhodnutie 28. 12.).
 - vyhodiť rýchlu noc, ktorá sa počíta do mesta (tvoje slovo 26. 11.: zjednodušia sa pravidlá, ako vývojár ju
