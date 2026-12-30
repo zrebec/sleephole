@@ -48,9 +48,8 @@ by build – the roadmap is plan §0b.
    buildings he picked on the page below: 18a the pictures, 18b the app, 18c his phone, 18z release. **His decisions still open:** 17 alone or
    with 18, and how the new buildings are obtained (free in the draw as agreed, coins, paid). A small open check never holds up the
    next build (his word 30 Dec); the plan and this file are committed on `build/17`, `build/18` merges them.
-5. **Proposed next, on his word: his own schedule for Mon – Sun as a free update** (§0b Later). **Answered on 30 Dec
-   ~15:45 (plan §12): all nine as recommended, but `den` is not final, and Strict mode never gets schedules by day** – one fixed schedule, no
-   exceptions. Waits for three answers: the night belongs to its alarm's day, shifts as a repeating cycle, no early start in Strict mode.
+5. **Next after 18: the own schedule – different times for different days, also for people who work in shifts, a free update.** All rules answered
+   by him on 30 Dec (§10 "The own schedule", steps S1 – S7); it starts on his word when 18 is done and takes the number 19 (the rows below move by one).
    **Then:** 19 the corners (his picks: C "Kocky" + tab bar T2; the two untracked `*15a*Tests.swift` files in the main
    checkout are its harness – keep them), statistics, nights off; 20 polishing; 21 the living town.
 
