@@ -4994,6 +4994,9 @@ Only summaries are stored, no raw samples: the thresholds are proven on his phon
       Not shown by it: (a) a gentler shake – 4.70 g is his usual strength and UIKit had begun its own recognition too; the gentler one is proven only
       in the lab (T4), so N2 asks for it; (b) whether "Open SleepHole" silences the alarm – the journal has no line for the button and no
       `audio.int ended` before the confirmation; asked him in the chat.
+      **His answer 2026-12-30 ~15:00: "Áno, budík stíchol, veľmi správne a jemnejšie zatrasenie zafungovalo"** – "Open SleepHole" silences the system
+      alarm, and the shake counted after that, with nothing ringing: the second decision of 30 Dec is proven on the phone. For him the shake was a
+      gentler one (measured 4.70 g). iOS does not report the silenced alarm to us (no `audio.int ended`).
 - [x] **DECIDED 2026-12-28 ~15:35: the shake does NOT count during the Watch's pre-alarm** (his words: "Nie. Nechcem od bzučania
       hodiniek. Chceme naozaj užívateľa zobudiť"). The app's own recognition starts at the wake time and not earlier; the code of
       17a stays as it is. Opus had proposed to listen from the silent system alarm 25 s before the wake time, because three real
@@ -5021,7 +5024,7 @@ Only summaries are stored, no raw samples: the thresholds are proven on his phon
       **Built as specified** (Sonnet worker, reviewed by Opus): the app 1 079 tests with the one known issue, SleepCore 752, i18n 1 198 keys 0 / 0 / 0,
       the Release build OK. In the open app the sensor now runs at 50 Hz from the wake time until the confirmation (at most 60 min) – battery not
       measured. The locked phone costs nothing more: the detector does not run there.
-      Open, only a phone can show it: the state of the open app under the system alarm's banner, and what "Open SleepHole" on that alarm does to its sound (Q6).
+      Open, only a phone can show it: the state of the open app under the system alarm's banner, and what "Open SleepHole" on that alarm does to its sound – **both answered by Q6: the shake counts, the button silences the alarm.**
 - [ ] **17z release** – the version number on his word.
 
 ## 11. Testing strategy
