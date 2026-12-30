@@ -2,7 +2,7 @@
 """Snowy twins of the town sprites – the 2D painter of technique C "Maľovaný" (build 15, step 15b).
 
 What it does
-  For every file named in assets/sprites/catalog.json (`file`, `fileEN`, `fileCS`: 238 PNGs) it paints snow onto the
+  For every file named in assets/sprites/catalog.json (`file`, `fileEN`, `fileCS`: 289 PNGs) it paints snow onto the
   SHIPPED PNG and writes the twin with the same relative path and the same pixel size into assets/sprites-snow/ (PNG,
   optimize=True). The shipped pixels are the base, so walls, windows and signs stay byte-identical outside the snow.
   Where the snow goes comes from the analysis passes `render_sprites.swift` renders with SNOW_PASSES set (the same
@@ -42,13 +42,18 @@ What it does
     G  terrain and plates: uniform snow to the tile edge, no lip at a tile edge; anti-aliased edge pixels get the full
        snow colour and a plate's side the light shade; a plate's half-transparent upper rim takes the colour of the top
        surface right below it (asphalt stays asphalt), so tiles meet without a seam.
+  New buildings of step 18a (by id, the tables TOWN18 … INDOOR below): lawns are never taken for bushes, pitches and
+  courts keep a tint and their lines, the two barrel roofs get one band at the eave, the castles' and the funfair's
+  bands are wider so their colours tell, the hotel's pool is ice and the indoor pool's hall gets no snow (its roof
+  ring and canopy do); the outdoor pool's slide, the carousel under its roof, the station's thin lamp posts and the
+  hotel's planter boxes get none; teal doors are not bushes; thin lawn strips are snow; the small tables stay as in summer.
   Everything else as in C: ice, caps on vehicles / scaffolds / cranes on flat tops only, bluish shadows, signs untouched.
 
 How to run (repo root; normally through tools/render/make_snow.sh)
   python3 tools/render/snow_compose.py [--passes build/snow/passes] [--render build/snow/render]
                                        [--recipes build/snow/recipes.json] [--out assets/sprites-snow]
                                        [--analysis build/snow/analysis] [--jobs 4] [id ...]
-  No ids = all 216 catalog entries. --render is the renderer's own output folder: its catalog.json has the natural
+  No ids = all 243 catalog entries. --render is the renderer's own output folder: its catalog.json has the natural
   canvas of the o-crane-NN frames (before tools/render/align_frames.py padded them), used to place their passes.
   --analysis receives one .npz per file (the masks the gates are measured on + a hash of the file's inputs and one of
   this painter's source).
@@ -123,6 +128,42 @@ JOIN_BLEND = 0.06
 R_JUNCTION = 0.22       # world: arms of T-junctions / the crossroad end this far from the tile centre
 # rule S – sites
 MIN_BLOB = 120          # px: no island or hole of soil / snow smaller than this on a site / ruin plate
+# step 18a – narrow rules by id for the 20 new buildings (no older twin is touched by them)
+TOWN18 = {"l3-stadium-a", "l3-stadium-b", "l3-sports-hall-a", "l3-sports-hall-b", "l3-pool-outdoor", "l3-pool-indoor",
+          "l3-station-a", "l3-station-b", "l3-cinema-a", "l3-cinema-b", "l3-post-office-a", "l3-post-office-b",
+          "l3-hotel-a", "l3-hotel-b", "l3-church-a", "l3-church-b", "l3-observatory", "l4-amusement-park",
+          "l4-castle-a", "l4-castle-b"}
+LAWN_TOP = 0.065        # world units: below this a green surface of these buildings is a lawn or a pitch, never a bush
+COURTS = {"l3-stadium-a", "l3-stadium-b", "l3-sports-hall-a", "l3-sports-hall-b"}    # pitches and courts stay legible
+ARCHES = {"l3-sports-hall-a", "l3-station-b"}        # barrel roofs of flat segments: one band, at the eave only
+WIDE_BAND = {"l4-castle-a": (18.0, 23.0), "l4-castle-b": (18.0, 23.0), "l4-amusement-park": (14.0, 18.0)}
+OPEN_WATER = {"l3-hotel-b"}                          # a pool whose water is not one of the renderer's two blues
+INDOOR = {"l3-pool-indoor": (-0.86, 0.84, -0.86, 0.72, 0.2)}   # x0, x1, z0, z1, height: under a roof, no snow
+NO_PARAPET = {"l3-pool-indoor"}                       # its roof ring and canopy look like parapets but are roofs
+NO_MESH_BUSH = {"l3-cinema-b", "l3-stadium-b"}        # their teal doors look like bushes; the real ones are tagged
+LAWNS = {"l3-observatory", "l4-castle-a", "l4-castle-b"}     # lawn strips between rocks are too thin for rule R / F
+
+
+def kept_parts(sid, rec):
+    """Recipe parts of the new buildings that get no snow (tree caps stay): the renderer's part index is i + 1."""
+    out = []
+    for i, p in enumerate(rec["parts"]):
+        src, box, pos = p.get("src") or "", p.get("box"), p.get("pos") or [0, 0, 0]
+        if (sid == "l3-pool-outdoor" and p.get("color") in ("#f2b632", "#e8803a") and box and box[2] > 0.15) \
+                or (sid == "l3-pool-indoor" and p.get("color") == "#9fc3e8") \
+                or (sid == "l3-station-a" and box and box[0] <= 0.022 and p.get("color") == "#33344a") \
+                or (sid == "l3-hotel-b" and src.endswith("/planter")) \
+                or (sid == "l4-amusement-park" and pos[1] < 0.5 and np.hypot(pos[0] + 1.27, pos[2] - 0.46) < 0.5):
+            out.append(i + 1)
+    assert not out or max(out) < 254, f"{sid}: part index over the renderer's cap"
+    return out
+
+
+def table_parts(sid, rec):
+    """(part index, height) of the small tables under the parasols: as in summer, or they melt into the snow."""
+    if sid not in ("l3-hotel-b", "l3-pool-outdoor"):
+        return []
+    return [(i + 1, p["pos"][1] + 0.13) for i, p in enumerate(rec["parts"]) if "/detail-parasol" in (p.get("src") or "")]
 
 
 def smooth_noise(h, w, cell, rng):
@@ -495,10 +536,11 @@ def site_patches(entry, H, W, y_p, rng):
 
 
 # ───────────────────────── the painter ─────────────────────────
-def compose(ctx, entry, file_rel, fountain, ana=None):
+def compose(ctx, entry, file_rel, rec, ana=None):
     """Paint one file. `ana` (a dict) receives the 1x analysis masks snow_check.py measures the gates on."""
     stem = file_rel[:-4]
     sid = entry["id"]
+    fountain = recipe_has_fountain(rec)
     st = style_for(entry)
     full = load(os.path.join(SPR, file_rel)).astype(np.float32)
     H, W = full.shape[:2]
@@ -525,6 +567,12 @@ def compose(ctx, entry, file_rel, fountain, ana=None):
     hv = mh[..., 3] > 127
     hy = np.where(hv, (mh[..., 0].astype(np.float32) * 256 + mh[..., 1]) / 65535.0 * 8.0 - 0.25, np.nan)
     hy_f = np.where(hv, hy, -9.0)                     # finite stand-in for comparisons (no geometry = far below)
+    pid = np.where(hv, mh[..., 2], 0)
+    keep1x = np.isin(pid, kept_parts(sid, rec))
+    for part, top_y in table_parts(sid, rec):
+        keep1x |= (pid == part) & (hy_f < top_y)
+    keep3 = up(keep1x)
+    nosnow3 = nosnow3 | (keep3 & A3)
     # smoothed vertex normals make the upper part of some long vertical faces (window frames, pillars) look up-facing
     # in the shader mask; the height pass knows better: down a screen column a wall loses 1/KY per px, a flat top 0.
     r0 = np.zeros_like(hy_f)
@@ -545,10 +593,12 @@ def compose(ctx, entry, file_rel, fountain, ana=None):
     green = (hue > 70) & (hue < 190) & (sat_b > 0.16 * np.maximum(mx, 1)) & (mx > 40)
     F1 = (down(fol3) > 0.5) & green & hv
     bush1 = np.zeros_like(F1)
-    if entry["kind"] == "building":
+    if entry["kind"] == "building" and sid not in NO_MESH_BUSH:
         # rule T for the bushes modelled into a building's own mesh (entrances, planters of building-j, house-b / -g):
         # green, dome-shaped blobs standing on the ground (a green roof, awning or trim is higher up)
         cand = green & hv & ~F1 & (a > 200) & (down(plate3 | sign3 | nosnow3) < 0.5) & (down(veh3) == 0)   # never a vehicle
+        if sid in TOWN18:
+            cand &= hy_f > (0.14 if sid == "l3-observatory" else LAWN_TOP)    # its lawn has a mound
         lab, nb = ndimage.label(cand, I3)
         if nb:
             idx = np.arange(1, nb + 1)
@@ -676,6 +726,8 @@ def compose(ctx, entry, file_rel, fountain, ana=None):
                 ledge[i] = len(np.unique(np.round(hmed[same] / 0.05))) >= LEDGE_FAMILY
             parapet = (thick_ < PARAPET) & (dropf > 0.25) & (risef < 0.5) & (freef > 0.5) & \
                 (area >= 6 * thick_ * thick_) & (hmed > 0.3) & flat & ~ledge  # level (a pitched roof is not)
+            if sid in NO_PARAPET:
+                parapet[:] = False
             roofish = (thick_ > SHORT_RUN) & ~parapet & ~ledge
             is_roof = roofish & (hmed >= LOW_SURF)          # a floor under a roof, a plinth, a step: C's cap and lip
             is_rim = ~roofish & (risef < 0.5) & (freef > 0.5) & (area >= 6 * thick_ * thick_) & (area >= 12) & ~ledge
@@ -691,9 +743,15 @@ def compose(ctx, entry, file_rel, fountain, ana=None):
         # its flat ledge gets its own band; the ledge, a surface of its own run, keeps its colour under its own one)
         bot = runs(U1, hy_f, TAU_SURF, split_flat=True)[1]
         free, botc = free_ends(top, bot)
-        roofrun = U1 & free & roof_s & st["roof"]
+        roofrun = U1 & free & roof_s & st["roof"] & (sid != "l3-sports-hall-a")   # its steep eave segment is the band
+        if sid in ARCHES:                              # another segment of the vault right below: no free edge
+            for d in range(2, 8):
+                below_u = np.zeros_like(U1)
+                below_u[:-d] = (U1 & roof_s)[d:]
+                roofrun &= ~below_u[np.clip(botc, 0, H_ - 1), cols]
         if roofrun.any():
-            wb = BAND[0] + (BAND[1] - BAND[0]) * noise_at(np.arange(W_ * SS) / SS, 7.0, rng)
+            band_px = WIDE_BAND.get(sid, BAND)
+            wb = band_px[0] + (band_px[1] - band_px[0]) * noise_at(np.arange(W_ * SS) / SS, 7.0, rng)
             bot3 = up(np.where(roofrun, bot, -10)).astype(np.float32)
             rows3 = ((np.arange(H_ * SS) + 0.5) / SS)[:, None]
             dist = (bot3 + 1.0) - rows3
@@ -737,7 +795,7 @@ def compose(ctx, entry, file_rel, fountain, ana=None):
             panel1 = ndimage.binary_dilation(dark, iterations=1) & U1
             clear3 |= up(panel1)
 
-    warped = warped & ~band3 & ~clear3
+    warped = warped & ~band3 & ~clear3 & ~keep3
     if band3.any():                                    # a shard of snow left inside a band (cut off by its wobble) goes
         lab, nw = ndimage.label(warped, I3)
         if nw:
@@ -790,7 +848,7 @@ def compose(ctx, entry, file_rel, fountain, ana=None):
     if ana is not None:
         ana.update(sign=sign_cov > 0.99, opaque=geom > 0.5)
     water_cov = down(water3)
-    if fountain:
+    if fountain or sid in OPEN_WATER:
         cyan = (g - r > 45) & (b - g > 8) & (b > 190) & (r < 190)
         water_cov = np.maximum(water_cov, (cyan & (down(up3) > 0.5)).astype(np.float32))
     water_cov = np.clip(water_cov, 0, 1)
@@ -991,6 +1049,30 @@ def compose(ctx, entry, file_rel, fountain, ana=None):
     out = np.where(sh[..., None], SHADOW_RGB, out)
     alpha = np.where(sh, base[..., 3], alpha)
 
+    # step 18a: the thin lawn strips between the rocks (bright, yellowish green – bushes and pines are darker or
+    # bluer) are snow like the rest of the lawn
+    if sid in LAWNS:
+        lawn = hv & (down(up3 | plate3) > 0.5) & ~F1 & (sign_cov < 0.2) & (g > 150) & (g - r > 35) & (g - b > 45)
+        out = np.where(lawn[..., None], col, out)
+
+    # step 18a: a pitch / court keeps a tint of its own colour under the snow and its lines as blue-grey strokes
+    if sid in COURTS:
+        ground = hv & (hy_f < 0.075) & (down(up3 | plate3) > 0.5) & (down(veh3) < 0.5) & (sign_cov < 0.2) & ~F1
+        surf = drop_small(ground & (sat_b > 60), 60)
+        lines = ground & (lum_b > 225) & (sat_b < 50) & ndimage.binary_dilation(surf, iterations=4)
+        out = np.where(surf[..., None], col * 0.70 + base[..., :3] * 0.30, out)
+        out = np.where(lines[..., None], LIP_LINE * 0.75 + col * 0.25, out)
+
+    # step 18a: the hall of an indoor pool is under its roof – inside it everything stays as in summer
+    if sid in INDOOR:
+        x0, x1, z0, z1, top_y = INDOOR[sid]
+        a_ = (np.arange(W) + 0.5 - entry["anchor"][0] * W) / HALF_W
+        b_ = ((np.arange(H) + 0.5 - (1 - entry["anchor"][1]) * H)[:, None] + hy_f * KY) / HALF_H
+        X, Z = (a_[None, :] + b_) / 2, (b_ - a_[None, :]) / 2
+        inside = hv & (hy_f < top_y) & (X > x0) & (X < x1) & (Z > z0) & (Z < z1)
+        out = np.where(inside[..., None], base[..., :3], out)
+        alpha = np.where(inside, a, alpha)
+
     return np.dstack([np.clip(out, 0, 255), np.clip(alpha, 0, 255)]).round().astype(np.uint8)
 
 
@@ -1075,9 +1157,9 @@ def write_analysis(ctx, file_rel, ana, inputs):
 
 
 def do_entry(args):
-    ctx, e, fountain = args
+    ctx, e, rec = args
     ana = {}
-    sk = compose(ctx, e, e["file"], fountain, ana)
+    sk = compose(ctx, e, e["file"], rec, ana)
     save(sk, os.path.join(ctx.out, e["file"]))
     h_sk = pass_hash(ctx, e["file"])
     write_analysis(ctx, e["file"], ana, h_sk)
@@ -1085,7 +1167,7 @@ def do_entry(args):
     for key in ("fileEN", "fileCS"):
         if e.get(key):
             ana = {}
-            v = compose(ctx, e, e[key], fountain, ana)
+            v = compose(ctx, e, e[key], rec, ana)
             area = sign_area(e["file"], e[key])
             v = np.where(area[..., None], v, sk)       # outside the sign area the variant IS the Slovak twin
             save(v, os.path.join(ctx.out, e[key]))
@@ -1118,7 +1200,7 @@ def main():
     unknown = only - {e["id"] for e in ctx.cat}
     if unknown:
         sys.exit(f"unknown ids: {sorted(unknown)}")
-    jobs = [(ctx, e, recipe_has_fountain(recipes[e["id"]])) for e in ctx.cat if not only or e["id"] in only]
+    jobs = [(ctx, e, recipes[e["id"]]) for e in ctx.cat if not only or e["id"] in only]
     # big sprites first, so the pool ends evenly
     jobs.sort(key=lambda j: -j[1]["size"][0] * j[1]["size"][1])
     total = 0

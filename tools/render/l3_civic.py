@@ -429,7 +429,8 @@ def post_b():
          box(w + 0.04, 0.05, d + 0.04, cream, x=cx, z=cz, y=0.49), box(w + 0.05, 0.06, d + 0.05, cream, x=cx, z=cz, y=0.86),
          *gable(d, 0.46, w, red, ochre, x=cx, z=cz, y=0.92, rot=90),
          # central front gable with a clock
-         box(0.5, 0.92, 0.1, ochre, x=cx, z=z1 + 0.01, y=0.03), box(0.56, 0.05, 0.12, cream, x=cx, z=z1 + 0.012, y=0.92),
+         box(0.5, 0.92, 0.1, ochre, x=cx, z=z1 + 0.0101, y=0.03),      # 0.0001 proud of the eave: no z-fight
+         box(0.56, 0.05, 0.12, cream, x=cx, z=z1 + 0.012, y=0.92),
          *gable(0.52, 0.34, 0.34, red, ochre, x=cx, z=z1 - 0.1, y=0.96),
          *clock(cx, 1.05, z1 + 0.07, 0, 0.085),
          box(0.11, 0.3, 0.11, "#b96f52", x=cx - 0.44, z=cz - 0.1, y=1.08), box(0.14, 0.035, 0.14, ROOF, x=cx - 0.44, z=cz - 0.1, y=1.38),
@@ -459,7 +460,7 @@ def hotel_a():
     p = [plate(2, PLAZA), box(1.96, 0.012, 0.42, ASPH, z=0.75, y=0.03),
          box(w + 0.08, ground, d + 0.08, accent, x=cx, z=cz, y=0.03),
          box(w, floors * fh, d, wall, x=cx, z=cz, y=0.03 + ground),
-         box(w + 0.1, 0.05, d + 0.1, "#e0b64a", x=cx, z=cz, y=0.03 + ground),
+         box(w + 0.1, 0.05, d + 0.1002, "#e0b64a", x=cx, z=cz, y=0.03 + ground),      # 0.0001 proud: no z-fight
          box(w + 0.1, 0.08, d + 0.1, accent, x=cx, z=cz, y=top), box(w - 0.02, 0.03, d - 0.02, ROOF, x=cx, z=cz, y=top + 0.08),
          box(0.42, 0.22, 0.32, wall, x=cx - 0.24, z=cz - 0.2, y=top + 0.08), box(0.47, 0.04, 0.37, accent, x=cx - 0.24, z=cz - 0.2, y=top + 0.3),
          # middle risalit
@@ -628,8 +629,12 @@ def church_b():
     cand("cand-church-b", "Kostol", "Church", "Kostel", "church B – stone chapel, two towers", p)
 
 
-for fn in (station_a, station_b, cinema_a, cinema_b, post_a, post_b, hotel_a, hotel_b, church_a, church_b):
-    fn()
+def recipes():
+    """The ten recipes. Built on call, not on import: they write their generated solids under OUT."""
+    C.clear()
+    for fn in (station_a, station_b, cinema_a, cinema_b, post_a, post_b, hotel_a, hotel_b, church_a, church_b):
+        fn()
+    return C
 
 
 # ───────────────────────── render + sheet ─────────────────────────
@@ -673,6 +678,7 @@ def sheet():
 def main():
     args = sys.argv[1:]
     os.makedirs(OUT, exist_ok=True)
+    recipes()
     json.dump(C, open(f"{OUT}/recipes.json", "w"), indent=1, ensure_ascii=False)
     print(f"{OUT}/recipes.json", len(C), "recipes")
     if "--no-render" not in args:
