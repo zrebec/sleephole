@@ -36,6 +36,10 @@ public struct CatalogEntry: Codable, Hashable, Sendable, Identifiable {
         return Placement.footprintKey(width: w, depth: max(1, footprint.count > 1 ? footprint[1] : w))
     }
 
+    /// A real skyscraper or high-rise – not every level-4 building is one (castles, the amusement park).
+    public static func isSkyscraper(id: String) -> Bool { id.hasPrefix("l4-sky-") || id.hasPrefix("l4-tower-") }
+    public var isSkyscraper: Bool { Self.isSkyscraper(id: id) }
+
     /// Display name for a language code ("sk", "cs", "en", …); Czech falls back to Slovak, unknown languages to English,
     /// then Slovak.
     public func name(_ lang: String) -> String {

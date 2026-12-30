@@ -47,7 +47,7 @@ extension Achievement {
         case .built50: L("Fifty nights that built something.")
         case .built100: L("A hundred nights that built something.")
         case .firstLevel2: L("A park, museum or library in your town.")
-        case .firstLevel3: L("A town hall, school, fire station, police or hospital.")
+        case .firstLevel3: L("A big building such as a town hall, a cinema or a stadium.")
         case .firstSkyscraper: L("Your town reaches the sky.")
         case .firstNap: L("A complete afternoon nap.")
         case .firstRepair: L("A good night rebuilt a ruin.")

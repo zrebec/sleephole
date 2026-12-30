@@ -3177,28 +3177,6 @@
         }
       }
     },
-    "A town hall, school, fire station, police or hospital.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A town hall, school, fire station, police or hospital."
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Radnica, škola, hasiči, polícia alebo nemocnica."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Radnice, škola, hasiči, policie nebo nemocnice."
-          }
-        }
-      }
-    },
     "A whole night's journey: an evening at the cabin, the workshop, the wind rises, a storm and a cave for shelter, an underground lake, and quiet after the rain.": {
       "localizations": {
         "en": {
@@ -13885,28 +13863,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "ruina"
-          }
-        }
-      }
-    },
-    "skyscrapers": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "skyscrapers"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "mrakodrapy"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "mrakodrapy"
           }
         }
       }
@@ -27023,50 +26979,6 @@
         }
       }
     },
-    "Family houses, apartment blocks, high-rises and skyscrapers have residents and the town grows with them – shops, parks and public buildings have none.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Family houses, apartment blocks, high-rises and skyscrapers have residents and the town grows with them – shops, parks and public buildings have none."
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rodinné domy, bytové domy, výškové budovy a mrakodrapy majú obyvateľov a mesto podľa nich rastie – obchody, parky a verejné budovy ich nemajú."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rodinné domy, bytové domy, výškové budovy a mrakodrapy mají obyvatele a město s nimi roste – obchody, parky a veřejné budovy je nemají."
-          }
-        }
-      }
-    },
-    "town hall, school, fire station, police, hospital, shopping hall, shopping centre, long retail park": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "town hall, school, fire station, police, hospital, shopping hall, shopping centre, long retail park"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "radnica, škola, hasiči, polícia, nemocnica, nákupná hala, nákupné centrum, dlhý obchodný park"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "radnice, škola, hasiči, policie, nemocnice, nákupní hala, nákupní centrum, dlouhý obchodní park"
-          }
-        }
-      }
-    },
     "Night sounds": {
       "localizations": {
         "en": {
@@ -27547,6 +27459,94 @@
           "stringUnit": {
             "state": "translated",
             "value": "Řádky v deníku"
+          }
+        }
+      }
+    },
+    "public buildings, shopping centres, stadiums, sports halls, pools, railway stations, cinemas, hotels, churches, an observatory": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "public buildings, shopping centres, stadiums, sports halls, pools, railway stations, cinemas, hotels, churches, an observatory"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "verejné budovy, nákupné centrá, štadióny, športové haly, bazény, železničné stanice, kiná, hotely, kostoly, hvezdáreň"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "veřejné budovy, nákupní centra, stadiony, sportovní haly, bazény, nádraží, kina, hotely, kostely, hvězdárna"
+          }
+        }
+      }
+    },
+    "skyscrapers, castles, an amusement park": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "skyscrapers, castles, an amusement park"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mrakodrapy, hrady, zábavný park"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mrakodrapy, hrady, zábavní park"
+          }
+        }
+      }
+    },
+    "Family houses, apartment blocks, high-rises and skyscrapers have residents and the town grows with them – all other buildings and the parks have none.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Family houses, apartment blocks, high-rises and skyscrapers have residents and the town grows with them – all other buildings and the parks have none."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rodinné domy, bytové domy, výškové budovy a mrakodrapy majú obyvateľov a mesto podľa nich rastie – ostatné budovy a parky ich nemajú."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rodinné domy, bytové domy, výškové budovy a mrakodrapy mají obyvatele a město s nimi roste – ostatní budovy a parky je nemají."
+          }
+        }
+      }
+    },
+    "A big building such as a town hall, a cinema or a stadium.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A big building such as a town hall, a cinema or a stadium."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veľká budova, napríklad radnica, kino alebo štadión."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velká budova, například radnice, kino nebo stadion."
           }
         }
       }

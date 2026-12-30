@@ -415,7 +415,7 @@ func simulate(_ cfg: SimConfig, run runIndex: Int, catalog: Catalog, calendar ca
             switch e.level {
             case 2: unlock(.firstLevel2)
             case 3: unlock(.firstLevel3)
-            case 4: unlock(.firstSkyscraper)
+            case 4 where e.isSkyscraper: unlock(.firstSkyscraper)
             default: break
             }
         } else if final == .ruins || final == .missed {

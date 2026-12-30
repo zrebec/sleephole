@@ -61,7 +61,7 @@ public enum Achievements {
                 switch entry.level {
                 case 2: unlock(.firstLevel2, r.key)
                 case 3: unlock(.firstLevel3, r.key)
-                case 4: unlock(.firstSkyscraper, r.key)
+                case 4 where entry.isSkyscraper: unlock(.firstSkyscraper, r.key)
                 default: break
                 }
             }
