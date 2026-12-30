@@ -16,6 +16,18 @@ public enum Reroll {
         return basePrice * (drawsMade + 1)
     }
 
+    /// What a new draw must not offer after `tried`: those ids and the other versions of the same building (same level
+    /// 2+ and the same name: Hotel a → Hotel b). Skyscrapers and level-1 houses (many share a name) only exclude
+    /// themselves.
+    public static func excluded(tried: Set<String>, catalog: Catalog) -> Set<String> {
+        var out = tried
+        for t in tried.compactMap({ catalog[$0] }) where t.level >= 2 && !t.isSkyscraper {
+            guard let name = t.nameEN else { continue }
+            out.formUnion(catalog.buildable(level: t.level).filter { $0.nameEN == name }.map(\.id))
+        }
+        return out
+    }
+
     static let prefix = "reroll-"
 
     /// The `CoinSpend` reason of a draw on night `nightKey` that replaces building `from`.

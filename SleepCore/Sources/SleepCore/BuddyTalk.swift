@@ -94,7 +94,7 @@ public enum OwnedPlace: Hashable, Sendable, CaseIterable {
         case .police: id == "l3-police"
         case .school: id == "l3-school"
         case .townHall: id == "l3-townhall"
-        case .skyscraper: id.hasPrefix("l4-sky-") || id.hasPrefix("l4-tower-")
+        case .skyscraper: CatalogEntry.isSkyscraper(id: id)
         }
     }
 }

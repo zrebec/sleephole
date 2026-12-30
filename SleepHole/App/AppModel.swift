@@ -3304,7 +3304,7 @@ final class AppModel {
         var rng = SystemRandomNumberGenerator()
         let entry = BuildingPicker.pick(
             maxLevel: Progression.unlockedMaxLevel(builtBefore: builtNights), catalog: catalog,
-            history: realResults().map(\.buildingId), excluding: tried, rng: &rng)
+            history: realResults().map(\.buildingId), excluding: Reroll.excluded(tried: tried, catalog: catalog), rng: &rng)
         if rec.isDebug {
             testNightDraws = (rec.persistentModelID, drawnAwayTonight(rec) + [old])
         } else if price > 0 {
