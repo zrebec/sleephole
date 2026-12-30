@@ -45,8 +45,8 @@ by build – the roadmap is plan §0b.
    Open: N2 (a real morning on install D); then 17z release. Proposed beside
    it, each on his word: B64, the parcel counter, the parcel history, P1 / H1 of the parcels page.
 4. **In work beside it since 30 Dec ~15:20: build 18 – a colourful town (§10 "Build 18", branch `build/18` on top of `build/17`)** – 20 new
-   buildings he picked on the page below: 18a the pictures ✓ (30 Dec, his look at the winter open, then 18a2 touch-ups), 18b the app (waits for
-   his word and three answers, §10), 18c his phone, 18z release. **His decisions still open:** 17 alone or
+   buildings he picked on the page below: 18a the pictures ✓, 18a2 winter touch-ups and 18b the app in work
+   since 30 Dec 20:31 (his three answers in §10), 18b2 the achievement "Prvá pamiatka", 18c his phone, 18z release. **His decisions still open:** 17 alone or
    with 18, and how the new buildings are obtained (free in the draw as agreed, coins, paid). A small open check never holds up the
    next build (his word 30 Dec); the plan and this file are committed on `build/17`, `build/18` merges them.
 5. **Next after 18: the own schedule – different times for different days, also for people who work in shifts, a free update.** All rules answered
