@@ -95,6 +95,22 @@ struct ExtrasTests {
         for a in Achievement.allCases { #expect(!a.icon.isEmpty && !a.title.isEmpty && !a.detail.isEmpty) }
     }
 
+    /// 18b2: the texts in all three languages, and one icon per kind of big building.
+    @Test func everyAchievementHasTextsInEveryLanguageAndTheKindsHaveTheirOwnIcons() {
+        defer { Lang.current = .en }
+        var english: [Achievement: [String]] = [:]
+        for lang in AppLanguage.allCases {                                   // .en first
+            Lang.current = lang
+            for a in Achievement.allCases {
+                #expect(!a.icon.isEmpty && !a.title.isEmpty && !a.detail.isEmpty, "\(a) \(lang)")
+                if lang == .en { english[a] = [a.title, a.detail] }
+                else { #expect(a.title != english[a]![0] && a.detail != english[a]![1], "not translated: \(a) \(lang)") }
+            }
+        }
+        let kinds = Achievement.allCases.filter { $0.reward == 500 }
+        #expect(kinds.count == 10 && Set(kinds.map(\.icon)).count == 10)
+    }
+
     @Test func townHeaderWithAName() {
         let (m, clock) = model(store(), at: date(1, 12))
         night(m, clock, day: 1)

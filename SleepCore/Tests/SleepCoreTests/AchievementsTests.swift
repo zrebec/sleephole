@@ -67,13 +67,89 @@ import Testing
     }
 
     @Test func rewardsAndOrder() {
-        #expect(Achievement.streak30.reward == 200 && Achievement.built100.reward == 200
-                && Achievement.firstSkyscraper.reward == 200 && Achievement.firstBuilding.reward == 50)
+        for a in Achievement.allCases {
+            let expected = switch a {
+            case .streak30, .built100: 200
+            case let a where Self.kinds.contains(a): 500
+            default: 50
+            }
+            #expect(a.reward == expected, "\(a)")
+        }
         let list = Achievements.unlocked(results: results([.complete, .complete, .complete]), catalog: nil,
                                          calendar: bratislava)
         #expect(list.map(\.achievement) == [.firstBuilding, .streak3])
         #expect(Achievements.coins(list) == 100)
         #expect(Achievement.firstNap.id == "firstNap")
+    }
+
+    // MARK: one achievement per kind of big building (18b2)
+
+    static let kinds: [Achievement] = [.firstSkyscraper, .firstLandmark, .firstFun, .firstStadium, .firstSports,
+                                       .firstShopping, .firstTravel, .firstSafety, .firstCivic, .firstStars]
+
+    /// Level 3 and 4 buildings of the live catalog, by kind.
+    func buildingsByKind(_ catalog: Catalog) -> [Achievement: [String]] {
+        Dictionary(grouping: (catalog.buildable(level: 3) + catalog.buildable(level: 4)).map(\.id)) {
+            Achievements.kind(of: $0) ?? .firstBuilding              // .firstBuilding = "no kind", checked below
+        }
+    }
+
+    @Test func theKindsAreInOrderAfterTheSkyscraper() {
+        let all = Achievement.allCases
+        let i = all.firstIndex(of: .firstSkyscraper)!
+        #expect(Array(all[i..<(i + Self.kinds.count)]) == Self.kinds)
+    }
+
+    @Test func everyBigBuildingBelongsToExactlyOneKindAndNoSmallOne() throws {
+        let catalog = try loadRealCatalog()
+        let grouped = buildingsByKind(catalog)
+        #expect(grouped[.firstBuilding] == nil, "no kind: \(grouped[.firstBuilding] ?? [])")
+        #expect(Set(grouped.keys) == Set(Self.kinds))                 // every kind has a building
+        for id in (catalog.buildable(level: 1) + catalog.buildable(level: 2)).map(\.id) {
+            #expect(Achievements.kind(of: id) == nil, "\(id)")
+        }
+        // the mapping as the owner's kinds read
+        let expected: [String: Achievement] = [
+            "l4-castle-a": .firstLandmark, "l4-amusement-park": .firstFun, "l3-cinema-b": .firstFun,
+            "l3-stadium-a": .firstStadium, "l3-sports-hall-a": .firstSports, "l3-pool-outdoor": .firstSports,
+            "l3-shopping-centre": .firstShopping, "l3-shopping-hall": .firstShopping,
+            "l3-retail-park-long-b": .firstShopping, "l3-station-a": .firstTravel, "l3-hotel-a": .firstTravel,
+            "l3-police": .firstSafety, "l3-firestation": .firstSafety, "l3-hospital": .firstSafety,
+            "l3-townhall": .firstCivic, "l3-school": .firstCivic, "l3-post-office-a": .firstCivic,
+            "l3-church-a": .firstStars, "l3-observatory": .firstStars,
+            "l4-sky-a-0": .firstSkyscraper, "l4-tower-m": .firstSkyscraper,
+        ]
+        for (id, a) in expected { #expect(Achievements.kind(of: id) == a, "\(id)") }
+    }
+
+    @Test func everyBuildingOfAKindUnlocksItAndASecondOneChangesNothing() throws {
+        let catalog = try loadRealCatalog()
+        for (kind, ids) in buildingsByKind(catalog) {
+            for id in ids {
+                for outcome in [Outcome.complete, .unfinished] {
+                    let u = unlocked(results([outcome], building: { _ in id }), catalog: catalog)
+                    #expect(u[kind] == key(0), "\(id) \(outcome)")
+                    #expect(Set(u.keys).intersection(Self.kinds) == [kind], "\(id)")
+                }
+            }
+            let twice = results([.complete, .complete], building: { [ids[0], ids[ids.count - 1]][$0] })
+            #expect(unlocked(twice, catalog: catalog)[kind] == key(0))
+        }
+    }
+
+    @Test func ruinsAndMissedNightsUnlockNoKind() throws {
+        let catalog = try loadRealCatalog()
+        for id in buildingsByKind(catalog).values.flatMap({ $0 }) {
+            let u = unlocked(results([.ruins, .missed, .excused], building: { _ in id }), catalog: catalog)
+            #expect(u.isEmpty, "\(id)")
+        }
+    }
+
+    @Test func oneNightUnlocksLevel3AndItsKind() throws {
+        let list = Achievements.unlocked(results: results([.complete], building: { _ in "l3-observatory" }),
+                                         catalog: try loadRealCatalog(), calendar: bratislava)
+        #expect(list.map(\.achievement) == [.firstBuilding, .firstLevel3, .firstStars])
+        #expect(Achievements.coins(list) == 50 + 50 + 500)
     }
 
     @Test func townRecordsTheNightsThatRepairedARuin() throws {
