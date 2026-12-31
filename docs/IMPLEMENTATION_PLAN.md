@@ -5082,6 +5082,10 @@ the rest 2×2. No residents in any of them.
       hospital), 🏫 A town that works / Mesto, ktoré funguje (town hall, school, post offices), 🔭 Closer to the stars / Bližšie k hviezdam (churches,
       observatory), and 🏢 First skyscraper goes from 200 to 500. `streak30` and `built100` stay 200. As with every achievement old nights count, so
       buildings that already stand pay right after the update (at most 4 800 coins once); a parcel costs a share of the balance, so it gets dearer with it.
+- [x] **18b3 the night screen's site of a 4×4 / 2×4 and the rest of 18b's point 3** (`2790298`, 31 Dec ~12:56; the app 1 083 tests with the known issue). Building,
+      scaffold and plate share one scale and ground point; footprints 1 and 2 are pixel-identical to before. Seen in the simulator without a defect: the
+      unfinished and ruined castle, stadium B and station A, the building sheet on the SE. Memory of a town with 60 buildings 152 MB, with the 20 new
+      ones added 244 MB (+92 MB, twice the estimate; simulator, winter pictures) – **to measure on his phone in 18c.** Not checked: the night screen on the smallest phone and with large text.
 - [ ] **18c on his phone:** the page of build 18, "Next building" for each new one, one real night.
 - [ ] **18z release** – together with 17 or after it, and how the buildings are obtained: his decision.
 
