@@ -15,6 +15,15 @@ extension Achievement {
         case .firstLevel2: "🌳"
         case .firstLevel3: "🏛️"
         case .firstSkyscraper: "🏢"
+        case .firstLandmark: "🏰"
+        case .firstFun: "🎡"
+        case .firstStadium: "⚽"
+        case .firstSports: "🏊"
+        case .firstShopping: "🛍️"
+        case .firstTravel: "🧳"
+        case .firstSafety: "🚒"
+        case .firstCivic: "🏫"
+        case .firstStars: "🔭"
         case .firstNap: "😴"
         case .firstRepair: "🛠️"
         }
@@ -32,6 +41,15 @@ extension Achievement {
         case .firstLevel2: L("First level 2 building")
         case .firstLevel3: L("First level 3 building")
         case .firstSkyscraper: L("First skyscraper")
+        case .firstLandmark: L("First landmark")
+        case .firstFun: L("Big fun in town")
+        case .firstStadium: L("Ready to score")
+        case .firstSports: L("Town on the move")
+        case .firstShopping: L("Big shopping day")
+        case .firstTravel: L("Welcome, travellers")
+        case .firstSafety: L("In good hands")
+        case .firstCivic: L("A town that works")
+        case .firstStars: L("Closer to the stars")
         case .firstNap: L("First nap")
         case .firstRepair: L("Ruin repaired")
         }
@@ -49,6 +67,15 @@ extension Achievement {
         case .firstLevel2: L("A park, museum or library in your town.")
         case .firstLevel3: L("A big building such as a town hall, a cinema or a stadium.")
         case .firstSkyscraper: L("Your town reaches the sky.")
+        case .firstLandmark: L("A castle watches over your town.")
+        case .firstFun: L("An amusement park or a cinema.")
+        case .firstStadium: L("A football stadium.")
+        case .firstSports: L("A sports hall or a swimming pool.")
+        case .firstShopping: L("A shopping centre, a shopping hall or a long retail park.")
+        case .firstTravel: L("A railway station or a hotel.")
+        case .firstSafety: L("A police station, a fire station or a hospital.")
+        case .firstCivic: L("A town hall, a school or a post office.")
+        case .firstStars: L("A church or an observatory.")
         case .firstNap: L("A complete afternoon nap.")
         case .firstRepair: L("A good night rebuilt a ruin.")
         }

@@ -415,9 +415,9 @@ func simulate(_ cfg: SimConfig, run runIndex: Int, catalog: Catalog, calendar ca
             switch e.level {
             case 2: unlock(.firstLevel2)
             case 3: unlock(.firstLevel3)
-            case 4 where e.isSkyscraper: unlock(.firstSkyscraper)
             default: break
             }
+            if let a = Achievements.kind(of: e.id) { unlock(a) }
         } else if final == .ruins || final == .missed {
             run = 0
             if final == .ruins, let e = drawn { picker.append(e.id) }     // a ruin keeps its id in the history

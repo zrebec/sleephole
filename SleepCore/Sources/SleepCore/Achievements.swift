@@ -7,15 +7,19 @@ public enum Achievement: String, CaseIterable, Codable, Sendable, Identifiable {
     case streak3, streak7, streak30
     case built10, built50, built100
     case firstLevel2, firstLevel3, firstSkyscraper
+    // one per kind of big building (owner 2026-12-31, step 18b2); `Achievements.kind(of:)` maps the buildings
+    case firstLandmark, firstFun, firstStadium, firstSports, firstShopping, firstTravel, firstSafety, firstCivic, firstStars
     case firstNap
     case firstRepair
 
     public var id: String { rawValue }
 
-    /// The big ones pay more.
+    /// The big ones pay more; a first big building of a kind pays the most.
     public var reward: Int {
         switch self {
-        case .streak30, .built100, .firstSkyscraper: 200
+        case .firstSkyscraper, .firstLandmark, .firstFun, .firstStadium, .firstSports, .firstShopping, .firstTravel,
+             .firstSafety, .firstCivic, .firstStars: 500
+        case .streak30, .built100: 200
         default: 50
         }
     }
@@ -26,6 +30,25 @@ public enum Achievements {
         public let achievement: Achievement
         /// The night (or nap day) that earned it.
         public let key: NightKey
+    }
+
+    /// Building id prefixes of each kind of big building. Level 1 and 2 buildings belong to none.
+    private static let kindPrefixes: [(Achievement, [String])] = [
+        (.firstLandmark, ["l4-castle-"]),
+        (.firstFun, ["l4-amusement-park", "l3-cinema-"]),
+        (.firstStadium, ["l3-stadium-"]),
+        (.firstSports, ["l3-sports-hall-", "l3-pool-"]),
+        (.firstShopping, ["l3-shopping-centre", "l3-shopping-hall", "l3-retail-park-long-"]),
+        (.firstTravel, ["l3-station-", "l3-hotel-"]),
+        (.firstSafety, ["l3-police", "l3-firestation", "l3-hospital"]),
+        (.firstCivic, ["l3-townhall", "l3-school", "l3-post-office-"]),
+        (.firstStars, ["l3-church-", "l3-observatory"]),
+    ]
+
+    /// The kind achievement a building counts for, the skyscraper included; nil = it belongs to no kind.
+    public static func kind(of buildingId: String) -> Achievement? {
+        if CatalogEntry.isSkyscraper(id: buildingId) { return .firstSkyscraper }
+        return kindPrefixes.first { $0.1.contains { buildingId.hasPrefix($0) } }?.0
     }
 
     /// - Parameters:
@@ -61,9 +84,9 @@ public enum Achievements {
                 switch entry.level {
                 case 2: unlock(.firstLevel2, r.key)
                 case 3: unlock(.firstLevel3, r.key)
-                case 4 where entry.isSkyscraper: unlock(.firstSkyscraper, r.key)
                 default: break
                 }
+                if let a = kind(of: entry.id) { unlock(a, r.key) }
             }
         }
         if let nap = naps.filter({ $0.outcome == .complete }).map(\.key).min() { unlock(.firstNap, nap) }
