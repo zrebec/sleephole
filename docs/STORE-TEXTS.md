@@ -1,6 +1,6 @@
 # App Store texts (1.2.1 in the App Store since 2026-12-22; "What's New" already for 1.2.2)
 
-**1.2.2 (17), the gentler shake: prepared 2026-12-31, not submitted.** Only the three "What's New" texts are new; every other field
+**1.2.2 (17), the gentler shake: submitted to App Review 2026-12-31 11:04, automatic release.** Only the three "What's New" texts are new; every other field
 stays as in 1.2.1.
 
 The product-page texts of SleepHole 1.2.1 in English (the primary language), Slovak and Czech, as they were
