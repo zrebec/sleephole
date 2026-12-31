@@ -1,6 +1,6 @@
 # SleepHole – plán podľa buildov
 
-Stav k 27. 12. 2026. Slovenská verzia plánu pre majiteľa. Pre agentov je zdrojom pravdy anglický plán
+Stav k 28. 12. 2026. Slovenská verzia plánu pre majiteľa. Pre agentov je zdrojom pravdy anglický plán
 `docs/IMPLEMENTATION_PLAN.md`, kapitola §0b; keď sa zmení tam, zmení sa aj tu.
 
 ## Ako pracujeme
@@ -31,10 +31,11 @@ Stav k 27. 12. 2026. Slovenská verzia plánu pre majiteľa. Pre agentov je zdro
 | 14 | **Nové veci:** mince podľa tvojho levelu, hodinky pred budíkom, obchody (nákupné centrá a obchodný park); B48, B49, B62 | **✅ u testerov od 8. 12. ráno ako 1.1 (14)** – v práci bol od 26. 11. – kroky schválené na stránke https://claude.ai/artifact/1kreWXd8ufRTT2qdqkV4s6. **Hotové:** celé 14a (mince podľa levelu, B62, rýchla noc 8 min s účtenkou; inštalácia A 26. 11.); W7 14b1 – 14b4 (hodinky zabzučia 25s pred budíkom, záznam napájania, vypínač bezpečnostného budíka len na Dnes; prvá ostrá noc s hodinkami 28 → 29 ✓, stránka buildu 25 / 25 ✓); **14d** (B49 – „Zrušiť noc“ nad lištou, žiadny text sa neskryje; 29. 11.) a **14e1** (B48 – zapisovač zatrasení len v Debug buildoch, Laboratórium trasenia; 29. 11.). **Inštalácia D** (14d + 14e1) v tvojom telefóne od 1. 12. 7:59 – tvoje skúšky D1 – D3 na stránke buildu; **14f – B63 uzavretá 1. 12.:** nebola to chyba appky – simulátor v UI teste ignoroval prvé potiahnutie, obrazovka sa posúva; opravený len test, nič sa neinštaluje. **Obchody – tvoj výber 29. 11. (variant B) a tvoje slovo 1. 12. „priprav všetko na ráno“:** 14c1 ✓; **14c2 + 14c3 hotové v noci 1. → 2. 12.** – obchodný park 2 × 2 (L2, dve farby), nový dlhý obchodný park 2 × 4 (L3, dve farby), nákupná hala 2 × 2 a nákupné centrum 4 × 4 (L3); mená podľa mačiek (prvý obchod „… Felix“), vety mačky, vo Vývojári „Ďalšia budova“ len v Debug buildoch; všetky testy zelené; mesto podľa potrieb neskôr. **Inštalácia E** (obchody) v tvojom telefóne od 2. 12. 7:06. **4. 12.:** E1 – E4 ✓, tvoje áno: 14e2 (citlivejšie zatrasenie) a D2 / D3 idú do dolaďovacieho buildu (od 17. 12. build 17); **14g** (celý dátum na výsledku noci) → inštalácia F. **5. 12.:** E5, E6, F1 ✓; **14h** podľa tvojho D1 (zvuky a pauza v jednom riadku, červené „Zrušiť noc“) → inštalácia G 7:56; tvoj G1: „Zrušiť noc“ sa zmestí, ale pri hrajúcom zvuku boli tlačidlá pod sebou → **14i** (len meno zvuku, čas v okne zvuku) → **inštalácia H** v telefóne od 12:27. **8. 12. vydaný na tvoje slovo „nech ide von“:** nahratý 06:44 ako 1.1 (14), Kamaráti aj SE „Testing“, pull request #5 si zlúčil do `main` o 7:01 (H1 si zvlášť neskúšal – v nociach nehral zvuk; overené v simulátore) – **hotový** |
 | 15 | **Vianočný update:** zasnežené mesto od 1. 12. do 31. 1., jemné sneženie, vianočná výzdoba, vypínač v Nastaveniach, 24. a 25. 12. dva darčekové balíčky denne zdarma | **✅ vydaný ako 1.2 (15)** – SleepHole je verejne v App Store od 22. 12. 2026; všetky kroky 15a – 15z sú hotové, rozhodnutia a vzorky sú na stránke https://claude.ai/artifact/5LiXTgVAXiz7izCDJYrAYn; otvorená ostáva chyba B65 (noc s rastúcou spotrebou vo verzii 1.1 (14), príčina sa nenašla; v nociach 18. – 20. 12. sa nezopakovala) |
 | 16 | **Verzia 1.2.1 pre App Store:** výzva na hodnotenie, odkaz „Ohodnotiť SleepHole“, stránka v obchode po slovensky, česky a anglicky s novými obrázkami (tvoje áno 22. 12.) | **✅ vydaný – 1.2.1 (16) je v App Store od 22. 12. 2026 večer**, zadarmo, po slovensky, česky a anglicky; otvorený ostáva januárový event „Zasnežené mesto“ |
-| 17 | **Doladenie: zatrasenie** (do 22. 12. build 16) – jemnejšie zatrasenie (B48) a zatrasenie na zamknutom telefóne, keď zvoní budík (tvoje áno 20. 12.) | **na rade** – malý build, von začiatkom januára; čaká na tvoje slovo a dve rozhodnutia |
-| 18 | **Nové veci:** rohy, štatistiky a voľné noci (do 22. 12. build 17, do 20. 12. build 16, do 17. 12. build 15); **17a rohy (tvoj výber 5. 12.)** | **čaká za vianočným updatom.** Začatý 5. 12. krokom 15a, dnes 16a (tvoje slovo „môžeš sa pustiť aj do tejto práce“); zvyšok je návrh. **8. 12. uzávierka:** vetva buildu 15 stojí na zlúčenom builde 14, simulátor preveril vydaný kód v dvoch kolách (nová chyba žiadna, B64 ešte trvá → opraví sa v builde 16); tvoje skúšky, päť otázok k rozsahu a tvoje slovo na štart sú na stránke https://claude.ai/artifact/MLYqeadyHietEN6kaD7U2G – 16a0 (snímky „pred“) pokračuje až na tvoje slovo; oprava B64 ide s ním |
-| 19 | **Doladenie** (do 22. 12. build 18, do 20. 12. build 17, do 17. 12. build 16) | návrh |
-| 20 | **Nové veci:** živé mesto (do 22. 12. build 19, do 20. 12. build 18, do 17. 12. build 17) | návrh |
+| 17 | **Doladenie: zatrasenie** (do 22. 12. build 16) – jemnejšie zatrasenie (B48) a zatrasenie na zamknutom telefóne, keď zvoní budík (tvoje áno 20. 12.) | **v práci od 27. 12. večer** (tvoje „začni build 17“) – malý build, platí aj v Prísnom režime. **Inštalácia C** (17a rozpoznanie, 17b správa „Dobré ráno“, 17c texty, 17e trvalý denník laboratória) bola v tvojom telefóne od 28. do 30. 12., skúšky na stránke https://claude.ai/artifact/72Tu8LJ65nvUec4DpY7mpG. Tvoje skúšky 28. 12.: zatrasenie na zamknutom telefóne vypne náš aj systémový budík. Tvoje rozhodnutia 28. 12.: počas bzučania hodiniek zatrasenie neplatí, texty správy „Dobré ráno“ sedia. Laboratórium ukázalo, že SleepHole rozpozná aj jemnejšie zatrasenie, ktoré iOS prehliadol. **30. 12.: 13 zo 14 skúšok hotových. Tvoje rozhodnutie: zatrasenie platí len v otvorenej appke**, na zamknutom telefóne nerobí nič; v otvorenej appke stačí jemnejšie zatrasenie od času vstávania, aj keď už budík stíchol. Správa „Dobré ráno“ odpadá (krok 17f, hotový a otestovaný, inštalácia D v tvojom telefóne od 30. 12. 14:07). Rýchla noc 30. 12. o 14:53 aj skutočné ráno 31. 12. nové správanie potvrdili. **Všetkých 14 skúšok je hotových**, **vychádza samostatne ako 1.2.2 (17)** (tvoje slovo 31. 12.); odoslaný na kontrolu Apple 31. 12. o 11:04, po schválení vyjde sám |
+| 18 | **Nové veci: pestré mesto** – 20 nových budov podľa tvojho výberu z 28. a 30. 12. | **v práci od 30. 12.** (tvoje „začať s prípravou nových budov podľa dohody“), vetva `build/18` nad buildom 17. Do `main` tak môže ísť 17 sám, alebo 17 a potom 18. **18a obrázky sú hotové 30. 12.** – všetkých 20 budov v lete aj v zime (appka narastie asi o 10 MB); štyri drobnosti v zime sú opravené (18a2). **18b** – budovy v appke, názvy a texty – v tvojom telefóne od 30. 12. 21:07 (inštalácia A); prvá skutočná noc s ňou 30. → 31. 12. je hotová a postavil sa zábavný park; ostáva doladiť stavenisko veľkých budov na nočnej obrazovke. Skúšky: https://claude.ai/artifact/EgXmobJzoCwCdSrwuzmE5k. Tvoje odpovede: nové budovy majú v losovaní vždy prednosť; hrad a zábavný park neodomknú „Prvý mrakodrap“, dostanú vlastný úspech „Prvá pamiatka“ (krok 18b2); platená „Iná budova“ nikdy neponúkne druhú verziu tej istej budovy. Rozhodneš pred vydaním: či sú nové budovy zadarmo v losovaní (dohoda z 28. 12.), za mince alebo inak |
+| 19 | **Nové veci:** rohy, štatistiky a voľné noci (do 30. 12. build 18, do 22. 12. build 17, do 20. 12. build 16, do 17. 12. build 15); **17a rohy (tvoj výber 5. 12.)** | **čaká za vianočným updatom.** Začatý 5. 12. krokom 15a, dnes 16a (tvoje slovo „môžeš sa pustiť aj do tejto práce“); zvyšok je návrh. **8. 12. uzávierka:** vetva buildu 15 stojí na zlúčenom builde 14, simulátor preveril vydaný kód v dvoch kolách (nová chyba žiadna, B64 ešte trvá → opraví sa v builde 16); tvoje skúšky, päť otázok k rozsahu a tvoje slovo na štart sú na stránke https://claude.ai/artifact/MLYqeadyHietEN6kaD7U2G – 16a0 (snímky „pred“) pokračuje až na tvoje slovo; oprava B64 ide s ním |
+| 20 | **Doladenie** (do 30. 12. build 19, do 22. 12. build 18, do 20. 12. build 17, do 17. 12. build 16) | návrh |
+| 21 | **Nové veci:** živé mesto (do 30. 12. build 20, do 22. 12. build 19, do 20. 12. build 18, do 17. 12. build 17) | návrh |
 | Neskôr | nápady bez čísla buildu | zásobník |
 
 ## Build 8 – Pokoj a drobné opravy (hotový, u testerov)
@@ -282,13 +283,32 @@ rozhodnutiami je na stránke https://claude.ai/artifact/5LiXTgVAXiz7izCDJYrAYn.
 
 Po piatej hotovej noci sa iPhone po „Pokračovať“ môže spýtať na hodnotenie – najviac raz za verziu a raz za 120 dní, nikdy počas noci. V Nastaveniach pribudne „Ohodnotiť SleepHole“. Appka vie otvoriť mesto z odkazu, ktorý potrebuje januárový event. Stránka v obchode bude v troch jazykoch s novými obrázkami.
 
-**Vydaná 22. 12. 2026 večer** (overené 27. 12. vo verejných údajoch Apple). Otvorené: januárový event „Zasnežené mesto“ (8. – 31. 1. 2027) – 27. 12. si dal áno na jeho odoslanie; stránka appky na webe dostáva slovenčinu, češtinu a zasnežený obrázok náhľadu.
+**Vydaná 22. 12. 2026 večer** (overené 27. 12. vo verejných údajoch Apple). Januárový event „Zasnežené mesto“ (8. – 31. 1. 2027) je od 27. 12. na kontrole u Apple; stránka appky na webe je od 27. 12. aj po slovensky a česky.
 
 ## Build 17 – Doladenie: zatrasenie (do 22. 12. build 16; tvoje áno 20. 12.; hneď po Vianociach)
 
-**B48 – jemnejšie zatrasenie (14e2):** vlastné rozpoznanie zatrasenia, nastavené podľa tvojich nahrávok zo záznamníka (s D2 / D3). **Zatrasenie na zamknutom telefóne, keď zvoní budík (tvoj nápad 19. 12.):** potvrdí vstávanie bez odomknutia – stíši budík aj systémový budík, dokončí noc a príde správa „Dobré ráno“. Záznamník v tvojom telefóne už ukázal, že pohyb chodí aj na zamknutom telefóne (30 nocí a odpočinkov); ešte treba vidieť, či chodí aj počas systémového budíka. **Tvoje rozhodnutia pred krokom:** počúvať len kým zvoní budík (môj návrh: áno, aby to nepotvrdilo otočenie v posteli) a či to platí aj v Prísnom režime. Pracnosť M – L: 3 – 4 kroky a 2 – 3 skutočné rána. Navrhujem k tomu (každé na tvoje slovo): B64 (XS), počítadlo balíčkov „Kúpené tento mesiac: 1 z 9“ (XS), história balíčkov (S), P1 / H1 zo stránky o balíčkoch (S / M – ekonomika, najprv sa ťa spýtam), názvy nastavení podľa iPhonu (XS, návrh 27. 12.): iOS hovorí „Môj čas“ a „Neodkladné hlásenia“, appka „Sústredenie“ a „Časovo citlivé upozornenia“.
+**B48 – jemnejšie zatrasenie (14e2):** vlastné rozpoznanie zatrasenia, nastavené podľa tvojich nahrávok zo záznamníka (s D2 / D3). **Zatrasenie na zamknutom telefóne, keď zvoní budík (tvoj nápad 19. 12.):** potvrdí vstávanie bez odomknutia – stíši budík aj systémový budík, dokončí noc a príde správa „Dobré ráno“. Záznamník v tvojom telefóne už ukázal, že pohyb chodí aj na zamknutom telefóne (30 nocí a odpočinkov); ešte treba vidieť, či chodí aj počas systémového budíka. **Tvoje rozhodnutia 27. 12.:** vlastné rozpoznanie počúva len keď zvoní budík a platí aj v Prísnom režime. Potrasenie v otvorenej appke pol hodiny pred budíkom ostáva, ako je dnes.
 
-## Build 18 – Nové veci: rohy, štatistiky a voľné noci (do 22. 12. build 17, do 20. 12. build 16, do 17. 12. build 15; začatý 5. 12., čaká za Vianocami a zatrasením)
+**Čo ukázal záznamník (2. – 20. 12., 31 nocí, odpočinkov a rýchlych nocí):** skutočné potrasenie má 11 až 38 zmien smeru, zdvihnutie telefónu alebo stíšenie budíka najviac jednu. Rozhoduje teda kývanie, nie sila. iPhone rozpoznal len 4 z 8 potrasení; jedno z prehliadnutých bolo na zamknutom telefóne.
+
+**Kroky:** 17a vlastné rozpoznanie (✓ 27. 12.), 17b potvrdenie na zamknutom telefóne (✓ 28. 12., čaká na tvoje skúšky) – správa „Dobré ráno“, stíšenie oboch budíkov, výsledok počká na otvorenie appky, 17c texty v sprievodcovi a Nastaveniach a názvy nastavení podľa iPhonu – „Môj čas“, „Neodkladné hlásenia“, česky „Neodkladná oznámení“ (✓ 27. 12.), 17e trvalý denník laboratória (✓ 28. 12.), 17d skúšky a 2 – 3 skutočné rána, 17z vydanie. Pracnosť M – L.
+
+Navrhujem k tomu (každé na tvoje slovo): B64 (XS), počítadlo balíčkov „Kúpené tento mesiac: 1 z 9“ (XS), história balíčkov (S), P1 / H1 zo stránky o balíčkoch (S / M – ekonomika, najprv sa ťa spýtam).
+
+## Build 18 – Nové veci: pestré mesto (v práci od 30. 12.)
+
+20 nových budov, každá aj v zimnej podobe. **Úroveň 3 (17):** dva futbalové štadióny, dve športové haly, kúpalisko, plaváreň, dve
+železničné stanice, dve kiná, dve pošty, dva hotely, dva kostoly a hvezdáreň. **Úroveň 4 (3):** zábavný park a dva hrady v štýle
+Bratislavského hradu, jeden s červenými a jeden s modrými strechami. Náhľady: https://claude.ai/artifact/NUC5xvTLXo54NrtqZVTtWN
+
+| Krok | Čo | Stav |
+|---|---|---|
+| 18a | obrázky v lete aj v zime presne podľa schválených náhľadov, nápisy v troch jazykoch | v práci od 30. 12. |
+| 18b | budovy v appke: mená, texty o úrovniach, kontrola, že staré mestá ostanú rovnaké | čaká |
+| 18c | v tvojom telefóne: stránka buildu, prepínač „Ďalšia budova“, jedna skutočná noc | čaká |
+| 18z | vydanie | rozhodneš ty |
+
+## Build 19 – Nové veci: rohy, štatistiky a voľné noci (do 30. 12. build 18, do 22. 12. build 17, do 20. 12. build 16, do 17. 12. build 15; začatý 5. 12., čaká za Vianocami a zatrasením)
 
 Oddelené z buildu 14 (12. 11., tvoje áno k deleniu).
 
@@ -301,13 +321,13 @@ Oddelené z buildu 14 (12. 11., tvoje áno k deleniu).
 **Poznámka k noci (tvoj nápad 19. 11., na dovolenke):** krátka poznámka, prečo bola noc vynechaná alebo pokazená („dovolenka“, „chorý“, …) – napíšeš ju ráno po noci, ukáže sa v detaile noci a v mesačnom kalendári; nemení žiadne pravidlo. Navrhujem ju sem k detailu noci a kalendáru – na tvoje slovo.
 
 
-## Build 19 – Doladenie (návrh; do 22. 12. build 18, do 20. 12. build 17, do 17. 12. build 16)
+## Build 20 – Doladenie (návrh; do 30. 12. build 19, do 22. 12. build 18, do 20. 12. build 17, do 17. 12. build 16)
 
 Opravy po buildoch 14 až 18 (B48 a zatrasenie na zamknutom telefóne sú v builde 17). **Tvoje ah3 (12. 11.: zosilnenie sa zdá slabé, po dvoch minútach prišiel systémový budík, ktorý bol „top“) → W6 nižšie.** **13w – najprv vibrácia (presunuté z buildu 13 tvojím áno 9. 11.):** najprv odmerať, či zamknutý telefón zavibruje pri upozornení; až potom voľba „najprv vibrácia, potom zvuk“. **W4 (tvoj výber 6. 11.):** záložný systémový budík so zosilnením nahratým priamo vo zvuku. Najprv odmerať na telefóne, ako dlho AlarmKit vlastný zvuk hrá a či ho opakuje.
 
 **Môj návrh 10. 11. po tvojom v3 (čaká na tvoje slovo):** **W6 – zosilnenie ako Alarmo:** hlasitosť rastie v decibeloch (každá sekunda rovnako počuteľný krok), začiatok skoro potichu (napríklad 5 %), všetky melódie rovnako hlasné a bez vlastného nábehu – zosilnenie potom znie pri každej melódii rovnako. **W7 – hodinky ~30s pred budíkom:** (A) upozornenie – na hodinkách jedno ťuknutie; (B) druhý systémový budík 30s skôr – podľa Apple sa ukáže aj priamo na hodinkách, ako dlho vibrujú, treba odmerať (tvoje w7: Vývoj → Test systémového budíku s hodinkami na ruke); (C) vlastná appka na hodinky – jediná vie vibrovať dlhšie sama, ale musel by si ju každý večer otvoriť a je to nová appka s vlastnou kontrolou u Apple. Odporúčam B, najprv meranie. **Tvoje meranie w7 (10. 11. večer): hodinky vibrujú dlhšie, nie len jedno ťuknutie – B teda funguje bez appky na hodinky.** **W7 ide do buildu 14 ako jeho prvý krok (tvoje slovo 10. 11. ~19:45).**
 
-## Build 20 – Nové veci: živé mesto (návrh; do 22. 12. build 19, do 20. 12. build 18, do 17. 12. build 17)
+## Build 21 – Nové veci: živé mesto (návrh; do 30. 12. build 20, do 22. 12. build 19, do 20. 12. build 18, do 17. 12. build 17)
 
 Ostrov, ktorého pobrežie kopíruje mesto (z buildu 14; čaká na tvoju odpoveď: voda všade, alebo horizont). Dážď a sneh nad mestom podľa skutočného počasia (zasnežené obrázky budov sú hotové od buildu 15), deň a noc so svetlami lámp a okien. Live Activity a Dynamic Island s odpočtom noci (najprv
 skúška). Skúška pohybu cez noc – od nej závisí +11 🪙, keď telefón len leží.
@@ -318,6 +338,18 @@ skúška). Skúška pohybu cez noc – od nej závisí +11 🪙, keď telefón l
 
 ## Neskôr (bez čísla buildu)
 
+- **Vlastný rozvrh na pondelok až nedeľu (tvoje slovo 30. 12.: „určite bude ako aktualizácia zadarmo, pretože je to žiadaná zmena“):**
+  dnes má appka jeden čas večierky a jeden budík pre všetky dni. Claude navrhuje vlastný build hneď po 18, pred rohmi, a podobu ako
+  v Apple Zdraví: pár rozvrhov, každý pre vybrané dni (napríklad pracovné dni a víkend), nie sedem samostatných nastavení. Pravidlá sa
+  ťa opýta pred začiatkom: týždeň na zmeny a cena 2 000 🪙, prísny režim, deň úplne bez rozvrhu a séria v taký deň.
+  **Tvoje odpovede 30. 12. (stránka https://claude.ai/artifact/X2h9wDtX2Mz3E5Ziw6Bgbh):** všetko podľa odporúčania – pomenované rozvrhy s dňami,
+  spoločný týždeň na zmeny, po aktualizácii jeden týždeň na zmeny zadarmo, voľné noci neskôr, pri veľkom rozdiele len milá poznámka, zmena
+  na jednu noc teraz nie, samostatný build hneď po budovách. **Prísny režim ostane bez rozvrhov po dňoch:** jeden čas každý deň, žiadne
+  voľné noci. Zaspať skôr sa v ňom dá ďalej (kto je unavený, môže), neskôr nikdy: najviac 5 minút po večierke. **Noc patrí dňu, keď zvoní budík.**
+  **Pre ľudí na zmeny** pribudne opakovanie po zmenách, napríklad každých 5 dní od zvoleného dňa, rovno v tom istom builde. Pravidlá sú
+  zodpovedané, začne sa na tvoje slovo po budovách.
+- **Živé mesto, cieľ k novým budovám (tvoje slová 28. 12.):** hasiči a polícia majú svoj okruh, sanitka vozí do nemocnice – pravidlá zatiaľ
+  žiadne. City Kit sa nekupuje (tvoje rozhodnutie 28. 12.).
 - vyhodiť rýchlu noc, ktorá sa počíta do mesta (tvoje slovo 26. 11.: zjednodušia sa pravidlá, ako vývojár ju
   nepotrebuješ); noci, ktoré už v meste máš, ostanú – navrhujem build 17 (doladenie), na tvoje slovo
 - prísny režim ako záväzok; zvyšok stavebného úradu (výber budovy za jej cenu, zbierka, jedinečné budovy);

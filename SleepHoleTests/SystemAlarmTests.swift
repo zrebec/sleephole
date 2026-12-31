@@ -48,8 +48,12 @@ final class FakeSystemAlarm: SystemAlarm {
         return consent
     }
 
+    /// Holds `schedule` back until it returns (17b: a queue that does not finish).
+    var scheduleGate: (@MainActor () async -> Void)?
+
     func schedule(at date: Date, soundFile: String) async -> Bool {
         events.append(.schedule(date, soundFile))
+        await scheduleGate?()
         return accepts && consent == .allowed
     }
 

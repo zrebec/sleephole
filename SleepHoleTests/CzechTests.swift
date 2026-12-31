@@ -181,6 +181,21 @@ struct CzechTests {
         #expect(missing.isEmpty, "no cs: \(missing.sorted().joined(separator: "\n"))")
     }
 
+    /// iOS calls these settings "Môj čas" and "Neodkladné hlásenia" / "Neodkladná oznámení" (build 17) – the old names stay out.
+    @Test func noTextUsesTheOldNamesOfIOSSettings() throws {
+        let old = ["Sústredeni", "asovo citliv", "asově citliv"]
+        var offenders: [String] = []
+        for name in ["Localizable", "InfoPlist"] {
+            for (key, locs) in try Self.catalog(name) {
+                for lang in ["sk", "cs"] {
+                    let texts = locs[lang].map(Self.allTexts) ?? []
+                    if texts.contains(where: { text in old.contains { text.contains($0) } }) { offenders.append("\(name) \(lang): \(key)") }
+                }
+            }
+        }
+        #expect(offenders.isEmpty, "\(offenders.sorted().joined(separator: "\n"))")
+    }
+
     @Test func infoPlistTextsExistInCzech() throws {
         for (key, locs) in try Self.catalog("InfoPlist") where locs["sk"] != nil {
             #expect(locs["cs"] != nil, "no cs for \(key)")

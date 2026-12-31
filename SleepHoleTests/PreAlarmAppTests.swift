@@ -299,7 +299,8 @@ struct PreAlarmAppTests {
         #expect(ka.open == 1)
         h.model.abandonNight()
         await h.model.systemAlarmIdle()
-        #expect(ka.began == 1 && ka.open == 0)
+        await h.model.finishWork?.value                                    // 17b
+        #expect(ka.names == ["pre-alarm", "finish"] && ka.open == 0)
     }
 
     @Test func theKeepAliveToggleOffBeginsNone() async {

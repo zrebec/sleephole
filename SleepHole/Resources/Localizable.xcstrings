@@ -1054,7 +1054,7 @@
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "3. Systémový budík musí zazvoniť – aj v tichom režime a počas Sústredenia – tvojím zvukom budíka."
+            "value": "3. Systémový budík musí zazvoniť – aj v tichom režime a v režime Môj čas – tvojím zvukom budíka."
           }
         },
         "cs": {
@@ -5390,13 +5390,13 @@
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Počas Sústredenia (Spánok, Nerušiť) môžu varovanie „SleepHole musí zostať otvorená“ aj záložný budík ostať potichu. Zapni ich pre SleepHole v nastaveniach upozornení 🌙"
+            "value": "V režime Môj čas (Spánok, Nerušiť) môžu varovanie „SleepHole musí zostať otvorená“ aj záložný budík ostať potichu. Zapni pre SleepHole v nastaveniach voľbu Neodkladné hlásenia 🌙"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Během Soustředění (Spánek, Nerušit) mohou varování „SleepHole musí zůstat otevřený“ i záložní budík zůstat zticha. Zapni je pro SleepHole v nastavení oznámení 🌙"
+            "value": "Během Soustředění (Spánek, Nerušit) mohou varování „SleepHole musí zůstat otevřený“ i záložní budík zůstat zticha. Zapni pro SleepHole v nastavení volbu Neodkladná oznámení 🌙"
           }
         }
       }
@@ -5412,13 +5412,13 @@
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Každé Sústredenie má aj vlastný prepínač časovo citlivých upozornení – ten SleepHole nevidí."
+            "value": "Každý režim Môj čas má aj vlastný prepínač pre neodkladné hlásenia – ten SleepHole nevidí."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Každé Soustředění má i vlastní přepínač pro časově citlivá oznámení – ten SleepHole nevidí."
+            "value": "Každé Soustředění má i vlastní přepínač pro neodkladná oznámení – ten SleepHole nevidí."
           }
         }
       }
@@ -8360,7 +8360,7 @@
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otvoriť nastavenia upozornení"
+            "value": "Otvoriť nastavenia hlásení"
           }
         },
         "cs": {
@@ -11282,13 +11282,13 @@
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Budík SleepHole zvoní aj v režime Nerušiť či Spánok a príde tam aj varovanie „SleepHole musí zostať otvorená“. Ak sa iOS spýta na časovo citlivé upozornenia od SleepHole, nechaj ich povolené."
+            "value": "Budík SleepHole zvoní aj v režime Nerušiť či Spánok a príde tam aj varovanie „SleepHole musí zostať otvorená“. Ak sa iOS spýta na neodkladné hlásenia od SleepHole, nechaj ich povolené."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Budík SleepHole zvoní i v režimu Nerušit nebo Spánek a přijde tam i varování „SleepHole musí zůstat otevřený“. Pokud se iOS zeptá na časově citlivá oznámení od SleepHole, nech je povolená."
+            "value": "Budík SleepHole zvoní i v režimu Nerušit nebo Spánek a přijde tam i varování „SleepHole musí zůstat otevřený“. Pokud se iOS zeptá na neodkladná oznámení od SleepHole, nech je povolená."
           }
         }
       }
@@ -11634,7 +11634,7 @@
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Systémový budík je ďalšia záloha popri záložných upozorneniach: zvoní aj v tichom režime a počas Sústredenia, aj keď iOS appku SleepHole ukončil – 30s po budíčku, alebo keď po 2 minútach stíchne vlastný budík SleepHole."
+            "value": "Systémový budík je ďalšia záloha popri záložných upozorneniach: zvoní aj v tichom režime a v režime Môj čas, aj keď iOS appku SleepHole ukončil – 30s po budíčku, alebo keď po 2 minútach stíchne vlastný budík SleepHole."
           }
         },
         "cs": {
@@ -11832,13 +11832,13 @@
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Časovo citlivé upozornenia sú vypnuté"
+            "value": "Neodkladné hlásenia sú vypnuté"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Časově citlivá oznámení jsou vypnutá"
+            "value": "Neodkladná oznámení jsou vypnutá"
           }
         }
       }
@@ -12646,13 +12646,13 @@
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bez upozornení nedostaneš varovanie „SleepHole musí zostať otvorená“ ani záložný budík. Upozornenia SleepHole sú časovo citlivé – prídu aj počas Sústredenia (Spánok, Nerušiť). Ak sa iOS spýta, nechaj ich povolené."
+            "value": "Bez upozornení nedostaneš varovanie „SleepHole musí zostať otvorená“ ani záložný budík. Upozornenia SleepHole sú neodkladné – prídu aj v režime Môj čas (Spánok, Nerušiť). Ak sa iOS spýta, nechaj ich povolené."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bez oznámení nedostaneš varování „SleepHole musí zůstat otevřený“ ani záložní budík. Oznámení SleepHole jsou časově citlivá – přijdou i během Soustředění (Spánek, Nerušit). Pokud se iOS zeptá, nech je povolená."
+            "value": "Bez oznámení nedostaneš varování „SleepHole musí zůstat otevřený“ ani záložní budík. Oznámení SleepHole jsou neodkladná – přijdou i během Soustředění (Spánek, Nerušit). Pokud se iOS zeptá, nech je povolená."
           }
         }
       }
@@ -13614,13 +13614,13 @@
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "iOS dovolí appke vibrovať, len keď je na obrazovke. V noci vibrujú varovania cez svoje upozornenie – na to treba nastavenia vyššie. Sú časovo citlivé, takže prídu aj počas Sústredenia – ak sa iOS spýta, nechaj ich povolené."
+            "value": "iOS dovolí appke vibrovať, len keď je na obrazovke. V noci vibrujú varovania cez svoje upozornenie – na to treba nastavenia vyššie. Sú neodkladné, takže prídu aj v režime Môj čas – ak sa iOS spýta, nechaj ich povolené."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "iOS dovolí appce vibrovat, jen když je na obrazovce. V noci vibrují varování přes svoje oznámení – na to potřebuješ nastavení výše. Jsou časově citlivá, takže přijdou i během Soustředění – pokud se iOS zeptá, nech je povolená."
+            "value": "iOS dovolí appce vibrovat, jen když je na obrazovce. V noci vibrují varování přes svoje oznámení – na to potřebuješ nastavení výše. Jsou neodkladná, takže přijdou i během Soustředění – pokud se iOS zeptá, nech je povolená."
           }
         }
       }
@@ -26715,28 +26715,6 @@
         }
       }
     },
-    "Shake the phone the way you would to confirm getting up. Each burst of motion is listed with its length, samples, peak (g), main axis, direction reversals at 0.5 / 0.8 / 1.2 g and reversals per second – and what iOS itself made of the shake. Nothing is stored and nothing is confirmed.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shake the phone the way you would to confirm getting up. Each burst of motion is listed with its length, samples, peak (g), main axis, direction reversals at 0.5 / 0.8 / 1.2 g and reversals per second – and what iOS itself made of the shake. Nothing is stored and nothing is confirmed."
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zatras telefónom tak, ako by si potvrdzoval vstávanie. Každý nápor pohybu sa vypíše s dĺžkou, počtom vzoriek, špičkou (g), hlavnou osou, zmenami smeru pri 0,5 / 0,8 / 1,2 g a zmenami za sekundu – aj s tým, čo z trasenia urobil samotný iOS. Nič sa neukladá a nič sa nepotvrdzuje."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zatřes telefonem tak, jak bys potvrzoval vstávání. Každý nápor pohybu se vypíše s délkou, počtem vzorků, špičkou (g), hlavní osou, změnami směru při 0,5 / 0,8 / 1,2 g a změnami za sekundu – i s tím, co z třesení udělal samotný iOS. Nic se neukládá a nic se nepotvrzuje."
-          }
-        }
-      }
-    },
     "Newest first": {
       "localizations": {
         "en": {
@@ -27503,6 +27481,72 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ohodnotit SleepHole"
+          }
+        }
+      }
+    },
+    "SleepHole: shake recognised": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SleepHole: shake recognised"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SleepHole: zatrasenie rozpoznané"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SleepHole: zatřesení rozpoznáno"
+          }
+        }
+      }
+    },
+    "Shake the phone the way you would to confirm getting up. Each burst of motion is listed with its length, samples, peak (g), main axis, direction reversals at 0.5 / 0.8 / 1.2 g and reversals per second – and what iOS itself made of the shake. The lab only records: it stops no alarm and confirms nothing. Every line stays in the lab's journal, also after Clear.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shake the phone the way you would to confirm getting up. Each burst of motion is listed with its length, samples, peak (g), main axis, direction reversals at 0.5 / 0.8 / 1.2 g and reversals per second – and what iOS itself made of the shake. The lab only records: it stops no alarm and confirms nothing. Every line stays in the lab's journal, also after Clear."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatras telefónom tak, ako by si potvrdzoval vstávanie. Každý nápor pohybu sa vypíše s dĺžkou, počtom vzoriek, špičkou (g), hlavnou osou, zmenami smeru pri 0,5 / 0,8 / 1,2 g a zmenami za sekundu – aj s tým, čo z trasenia urobil samotný iOS. Laboratórium iba zaznamenáva: žiadny budík nezastaví a nič nepotvrdí. Každý riadok ostáva v denníku laboratória, aj po ťuknutí na Vymazať."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatřes telefonem tak, jak bys potvrzoval vstávání. Každý nápor pohybu se vypíše s délkou, počtem vzorků, špičkou (g), hlavní osou, změnami směru při 0,5 / 0,8 / 1,2 g a změnami za sekundu – i s tím, co z třesení udělal samotný iOS. Laboratoř jen zaznamenává: žádný budík nezastaví a nic nepotvrdí. Každý řádek zůstává v deníku laboratoře, i po klepnutí na Vymazat."
+          }
+        }
+      }
+    },
+    "Lines in the journal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lines in the journal"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riadky v denníku"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Řádky v deníku"
           }
         }
       }

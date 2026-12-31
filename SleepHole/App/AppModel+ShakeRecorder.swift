@@ -1,22 +1,26 @@
 #if DEBUG   // 14e1 (B48): Debug builds only – Release / TestFlight never start CoreMotion for the recorder
 import Foundation
 import SleepCore
-import UIKit
 
 /// The recorder's bookkeeping for the night / nap being recorded.
 @MainActor
 final class ShakeRecording {
-    let motion = MotionShake()
+    /// The sensor and the phone's state are shared with the detector (17a).
+    private let listening: ShakeListening
+    var motion: MotionShake { listening.motion }
     /// The record being recorded (nil = not recording).
     var recordID: String?
     /// `shake` lines written for it (bursts and UIKit phases; the `rec` lines and `capped` are not counted).
     var lines = 0
     var capNoted = false
     var observers: [NSObjectProtocol] = []
-    /// Where the phone is, for the line: the app in front or not, the phone locked or not (tests replace it).
-    var context: () -> (app: String, locked: Bool) = {
-        (UIApplication.shared.applicationState == .active ? "fg" : "bg", !UIApplication.shared.isProtectedDataAvailable)
+    /// Where the phone is, for the line (tests replace it).
+    var context: () -> (app: String, locked: Bool) {
+        get { listening.context }
+        set { listening.context = newValue }
     }
+
+    init(listening: ShakeListening) { self.listening = listening }
 }
 
 extension AppModel {
@@ -29,13 +33,14 @@ extension AppModel {
         guard shake.recordID == nil, rec.log.confirmedAt == nil, rec.window.canConfirm(at: now),
               servicesEnabled || shake.motion.source != nil, diag.record === rec else { return }
         shake.motion.onBurst = { [weak self] b in self?.noteShakeBurst(b) }
-        guard shake.motion.start() else {
+        guard shake.motion.start(.recorder) else {
             diag.note("shake", "rec unavailable")
             shake.recordID = rec.id                  // noted once; no second attempt this night
             return
         }
         let stored = rec.diagLog.entries.filter { $0.k == "shake" }
-        shake.lines = stored.filter { !($0.v ?? "").hasPrefix("rec ") && $0.v != "capped" }.count
+        // only the recorder's burst and UIKit lines count towards the cap (not `rec`, `capped`, the detector's lines)
+        shake.lines = stored.filter { ($0.v ?? "").hasPrefix("dur=") || ($0.v ?? "").hasPrefix("uikit ") }.count
         shake.capNoted = stored.contains { $0.v == "capped" }
         shake.recordID = rec.id
         diag.note("shake", "rec start app=\(shake.context().app)")
@@ -44,7 +49,7 @@ extension AppModel {
     /// Stops the recorder when the night / nap is finalized (confirmed, abandoned or the window ended).
     func stopShakeRecorder(_ rec: NightRecord, now: Date) {
         guard shake.recordID == rec.id else { return }
-        shake.motion.stop()                          // finishes the burst in progress (reported first)
+        shake.motion.stop(.recorder)                 // finishes the burst in progress (reported first)
         let why = rec.log.confirmedAt != nil ? "confirmed" : (now > rec.window.confirmLateUntil ? "window" : "ended")
         diag.note("shake", "rec stop why=\(why)")
         shake.recordID = nil

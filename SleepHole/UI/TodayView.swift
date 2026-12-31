@@ -14,7 +14,7 @@ struct TodayView: View {
                 case .idle, .canStart: HomeView()
                 case .building: NightView()
                 case .alarm: AlarmView()
-                case .result: ResultView()
+                case .result: ResultView().id(model.resultMount)      // 17b: anew when the celebration comes
                 }
             }
             .animation(.easeInOut(duration: 0.35 * Motion.pace), value: model.phase)
