@@ -5072,7 +5072,7 @@ the rest 2×2. No residents in any of them.
       town always comes first; (b) a castle or the park does not unlock "First skyscraper" – they get a NEW achievement of their own, "Prvá
       pamiatka" (18b2); (c) "Another building" (400 / 800 coins) never offers the other version of a building drawn tonight (Hotel → Hotel);
       skyscrapers and the level-1 houses stay as they are. Later, not in 18: the cat's lines for the new places.
-- [ ] **18b2 achievements for the big buildings** (branch `step/18b2-achievements`; in work since 31 Dec ~11:20). His word 31 Dec ~11:13 to the two questions
+- [x] **18b2 achievements for the big buildings** (`180f14e`, merged 31 Dec ~11:55; SleepCore 762, the app 1 080 with the known issue, 1 216 keys 0 / 0 / 0; seen on the SE and the 16 Pro in the simulator; the unlock itself is proven by the core tests, not by a played night; not on his phone yet). His word 31 Dec ~11:13 to the two questions
       about "Prvá pamiatka": one achievement for each kind, the sorting is Opus's ("Zábavný park a Kino by mohli byť 'Veľká zábava v meste', Hrad zasa
       'Pamiatka', Štadión 'Pripravený dať gól'"), and 500 coins instead of 200 for all big buildings, "for now". Built as: every level-3 and level-4
       building belongs to exactly one kind, the first built one unlocks it, 500 coins each – 🏰 First landmark / Prvá pamiatka (castles), 🎡 Big fun in

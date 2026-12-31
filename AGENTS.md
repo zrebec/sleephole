@@ -45,7 +45,7 @@ by build – the roadmap is plan §0b.
    pre-alarm. Proposed beside it, each on his word: B64, the parcel counter, the parcel history, P1 / H1 of the parcels page.
 4. **In work since 30 Dec ~15:20: build 18 – a colourful town (§10 "Build 18", branch `build/18` on top of `build/17`)** – 20 new
    buildings he picked on the page below: 18a the pictures ✓, 18a2 winter touch-ups ✓, 18b the app – install A on his phone
-   since 30 Dec 21:07, the first real night with it is complete (open: the site of a 4×4 on the night screen + the rest of its point 3, §10), 18b2 one achievement for each kind of big building, 500 coins each (in work since 31 Dec), 18c his phone, 18z release. **His decision still open:** how the new buildings are obtained (free in the draw as agreed, coins, paid). A small open check never holds up the
+   since 30 Dec 21:07, the first real night with it is complete (open: the site of a 4×4 on the night screen + the rest of its point 3, §10), 18b2 one achievement for each kind of big building, 500 coins each ✓ (31 Dec, not on his phone yet), 18c his phone, 18z release. **His decision still open:** how the new buildings are obtained (free in the draw as agreed, coins, paid). A small open check never holds up the
    next build (his word 30 Dec); the plan and this file are committed on `build/17`, `build/18` merges them.
 5. **Next after 18: the own schedule – different times for different days, also for people who work in shifts, a free update.** All rules answered
    by him on 30 Dec (§10 "The own schedule", steps S1 – S7); it starts on his word when 18 is done and takes the number 19 (the rows below move by one).
