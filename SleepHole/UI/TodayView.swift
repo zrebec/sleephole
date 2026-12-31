@@ -852,6 +852,43 @@ enum ScaffoldGeometry {
     }
 }
 
+/// Plate and building for the wide footprints (4×4, 2×4) on the night screen (18b3): both at one scale with their
+/// ground anchors on one point, as in the town. Pure, so it is unit-tested. Footprints 1 and 2 return nil – their
+/// picture is the one the owner confirmed and is laid out as before.
+enum BigSiteGeometry {
+    struct Layout: Equatable {
+        /// Points per sprite pixel, the same for building, scaffold and plate.
+        let scale: CGFloat
+        /// Both frames in stage coordinates (origin top-left).
+        let building, plate: CGRect
+    }
+
+    static let footprints: Set<String> = ["4", "2x4"]
+    /// The box the building is fitted into, and how far its middle sits above the stage's bottom edge – as for the
+    /// smaller footprints, so the building stays where it was.
+    static let box = CGSize(width: 190, height: 150)
+    static let boxLift: CGFloat = 4
+
+    /// `centreX` = where the middle of the building's picture stands in a stage of `stage` points.
+    static func layout(building b: CatalogEntry, plate p: CatalogEntry, stage: CGSize, centreX: CGFloat) -> Layout? {
+        guard footprints.contains(b.footprintKey) else { return nil }
+        var s = min(box.width / CGFloat(max(1, b.size[0])), box.height / CGFloat(max(1, b.size[1])))
+        let ground = CGPoint(x: centreX + (CGFloat(b.anchor[0]) - 0.5) * CGFloat(b.size[0]) * s,
+                             y: stage.height - boxLift - box.height / 2 + (0.5 - CGFloat(b.anchor[1])) * CGFloat(b.size[1]) * s)
+        func frame(_ e: CatalogEntry, _ s: CGFloat, _ g: CGPoint) -> CGRect {
+            let w = CGFloat(e.size[0]) * s, h = CGFloat(e.size[1]) * s
+            return CGRect(x: g.x - CGFloat(e.anchor[0]) * w, y: g.y - (1 - CGFloat(e.anchor[1])) * h, width: w, height: h)
+        }
+        // wider than the stage: the whole group gets smaller together
+        s *= min(1, stage.width / frame(b, s, .zero).union(frame(p, s, .zero)).width)
+        // …and moves sideways only as far as it has to, to stay inside
+        let group = frame(b, s, ground).union(frame(p, s, ground))
+        let dx = max(0, -group.minX) - max(0, group.maxX - stage.width)
+        let g = CGPoint(x: ground.x + dx, y: ground.y)
+        return Layout(scale: s, building: frame(b, s, g), plate: frame(p, s, g))
+    }
+}
+
 /// The building under construction + an animated tower crane + a breathing "Stavba prebieha" label.
 /// The animation runs only while the night is healthy – it is the visible proof that building goes on.
 struct ConstructionSite: View {
@@ -869,6 +906,9 @@ struct ConstructionSite: View {
     static let frames = 16
     static let stageSize = CGSize(width: 320, height: 260)
     static let buddyWidth: CGFloat = 110
+    static let craneHeight: CGFloat = 250
+    /// The room crane, plate and building are bottom-aligned in: as tall as the crane, centred in the stage.
+    static let canvasSize = CGSize(width: stageSize.width, height: craneHeight)
     static let frameDuration = 0.22          // one slewing cycle ≈ 3.5 s
 
     /// The night's start: a screen that appears right after it lets the scaffold grow (10h); nil = no growth.
@@ -920,6 +960,45 @@ struct ConstructionSite: View {
 
     private var siteId: String { overlayId("o-site") }
 
+    /// 18b3: the layout for a 4×4 / 2×4 building; nil = the usual one.
+    private var bigLayout: BigSiteGeometry.Layout? {
+        guard let catalog = sprites.catalog, let b = catalog[shownBuildingId], let plate = catalog[siteId] else { return nil }
+        return BigSiteGeometry.layout(building: b, plate: plate, stage: Self.canvasSize,
+                                      centreX: Self.canvasSize.width / 2 - 40 + shift)
+    }
+
+    private func siteImage(maxHeight: CGFloat) -> some View {
+        BuildingImage(id: siteId, maxHeight: maxHeight, snow: false)       // building site under the building
+    }
+
+    private func buildingImage(maxHeight: CGFloat) -> some View {
+        BuildingImage(id: shownBuildingId, progress: shownProgress, maxHeight: maxHeight,
+                      label: sprites.catalog?[shownBuildingId]?.displayName, snow: false)  // generic type name: a decorative site preview
+            .overlay { scaffold }                       // in front of the building, like in the town
+    }
+
+    /// Plate and building, bottom-aligned in the stage.
+    @ViewBuilder private var siteAndBuilding: some View {
+        if let big = bigLayout {
+            ZStack(alignment: .topLeading) {
+                siteImage(maxHeight: big.plate.height)
+                    .frame(width: big.plate.width, height: big.plate.height)
+                    .offset(x: big.plate.minX, y: big.plate.minY)
+                buildingImage(maxHeight: big.building.height)
+                    .frame(width: big.building.width, height: big.building.height)
+                    .offset(x: big.building.minX, y: big.building.minY)
+            }
+            .frame(width: Self.canvasSize.width, height: Self.canvasSize.height, alignment: .topLeading)
+        } else {
+            siteImage(maxHeight: 110)
+                .frame(width: 190)
+                .offset(x: -40 + shift, y: 6)
+            buildingImage(maxHeight: 150)
+                .frame(width: 190)
+                .offset(x: -40 + shift, y: -4)
+        }
+    }
+
     /// 15d2: tonight's construction site is never snowy – every picture of it comes from the summer set.
     static func summerImage(_ sprites: SpriteLibrary, _ id: String) -> UIImage? {
         sprites.image(for: id, language: Lang.current, snow: false)
@@ -954,18 +1033,11 @@ struct ConstructionSite: View {
                         Image(uiImage: crane)
                             .resizable()
                             .scaledToFit()
-                            .frame(height: 250)
+                            .frame(height: Self.craneHeight)
                             .offset(x: 45 + shift)
                             .accessibilityHidden(true)      // decorative: the crane is not read by VoiceOver
                     }
-                    BuildingImage(id: siteId, maxHeight: 110, snow: false)       // building site under the building
-                        .frame(width: 190)
-                        .offset(x: -40 + shift, y: 6)
-                    BuildingImage(id: shownBuildingId, progress: shownProgress, maxHeight: 150,
-                                  label: sprites.catalog?[shownBuildingId]?.displayName, snow: false)  // generic type name: a decorative site preview
-                        .overlay { scaffold }                       // in front of the building, like in the town
-                        .frame(width: 190)
-                        .offset(x: -40 + shift, y: -4)
+                    siteAndBuilding
                 }
                 .frame(width: Self.stageSize.width, height: Self.stageSize.height)
                 Text(resting ? L("Pause – the crane is resting 🌙") : L("Building in progress"))

@@ -36,6 +36,58 @@ struct ViewsTests {
         #expect(150 / CGFloat(tall.size[1]) < 190 / CGFloat(tall.size[0]))
     }
 
+    /// 18b3: under a 4×4 / 2×4 building the plate is at the building's scale, on the same ground point, inside the stage.
+    @Test func bigSitePlateStandsUnderTheBuilding() throws {
+        let cat = try #require(sprites.catalog)
+        let stage = ConstructionSite.canvasSize
+        let big = cat.entries.filter { $0.level >= 1 && BigSiteGeometry.footprints.contains($0.footprintKey) }
+            .filter { $0.kind != .overlay }
+        #expect(Set(big.map(\.footprintKey)) == ["4", "2x4"])
+        func ground(_ r: CGRect, _ e: CatalogEntry) -> CGPoint {
+            CGPoint(x: r.minX + e.anchor[0] * r.width, y: r.minY + (1 - e.anchor[1]) * r.height)
+        }
+        for b in big {
+            let plate = try #require(cat[cat.overlayId("o-site", footprintKey: b.footprintKey)])
+            for shift in [0.0, 28] {
+                let l = try #require(BigSiteGeometry.layout(building: b, plate: plate, stage: stage,
+                                                            centreX: stage.width / 2 - 40 + shift))
+                let g = ground(l.building, b), gp = ground(l.plate, plate)
+                #expect(abs(g.x - gp.x) < 0.001 && abs(g.y - gp.y) < 0.001, "\(b.id)")
+                #expect(abs(l.building.width / CGFloat(b.size[0]) - l.scale) < 0.0001)
+                #expect(abs(l.plate.width / CGFloat(plate.size[0]) - l.scale) < 0.0001)
+                let group = l.building.union(l.plate)
+                #expect(CGRect(origin: .zero, size: stage).insetBy(dx: -0.001, dy: -0.001).contains(group), "\(b.id) \(group)")
+                // the scaffold stays inside as well
+                let sc = try #require(cat[cat.overlayId("o-scaffold", footprintKey: b.footprintKey)])
+                let r = ScaffoldGeometry.frame(buildingSize: l.building.size, buildingPx: b.size, buildingAnchor: b.anchor,
+                                               scaffoldPx: sc.size, scaffoldAnchor: sc.anchor)
+                    .offsetBy(dx: l.building.minX, dy: l.building.minY)
+                #expect(CGRect(origin: .zero, size: stage).insetBy(dx: -0.5, dy: -0.5).contains(r), "\(b.id) scaffold \(r)")
+            }
+        }
+    }
+
+    /// 18b3: a stage too narrow for the plate shrinks building and plate together.
+    @Test func bigSiteShrinksAsOneGroup() throws {
+        let cat = try #require(sprites.catalog)
+        let b = try #require(cat["l4-castle-a"]), plate = try #require(cat["o-site-4"])
+        let l = try #require(BigSiteGeometry.layout(building: b, plate: plate, stage: CGSize(width: 120, height: 260), centreX: 40))
+        let group = l.building.union(l.plate)
+        #expect(abs(group.width - 120) < 0.001 && group.minX > -0.001)
+        #expect(abs(l.plate.width / CGFloat(plate.size[0]) - l.building.width / CGFloat(b.size[0])) < 0.0001)
+    }
+
+    /// 18b3: the confirmed picture of the small footprints is not laid out by the new path.
+    @Test func smallSitesKeepTheOldLayout() throws {
+        let cat = try #require(sprites.catalog)
+        let small = cat.entries.filter { $0.level >= 1 && ["1", "2"].contains($0.footprintKey) }
+        #expect(small.count > 20)
+        for b in small {
+            let plate = try #require(cat[cat.overlayId("o-site", footprintKey: b.footprintKey)])
+            #expect(BigSiteGeometry.layout(building: b, plate: plate, stage: ConstructionSite.stageSize, centreX: 120) == nil)
+        }
+    }
+
     @Test func scaffoldVisibilityAndGrowth() {
         #expect(ScaffoldGeometry.isVisible(progress: 0))
         #expect(ScaffoldGeometry.isVisible(progress: 0.99))
