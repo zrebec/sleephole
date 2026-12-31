@@ -37,8 +37,8 @@ by build – the roadmap is plan §0b.
    (§11a: one night with growing CPU, the cause not found, not seen again in the nights of 18 – 20 Dec; Debug builds record the evidence).
 2. **The January In-App Event "Snowy Town January 2027" is in App Review** since 2026-12-27 ~19:55 (plan §12); Apple answers
    by e-mail within about 48 hours. Approved → it shows by itself from 5 January; rejected → read the reason with him.
-3. **Build 17 – the shake, 14 of 14 tests: goes out alone as 1.2.2 (17)** (his word 31 Dec; §10 17z, branches `step/17z-release` → `build/17`). Uploaded
-   31 Dec 10:51; left: his yes to the What's New texts and the submission, TestFlight (Kamaráti), the pull request to `main` (his click).
+3. **Build 17 – the shake, 14 of 14 tests: goes out alone as 1.2.2 (17)** (his word 31 Dec; §10 17z, branches `step/17z-release` → `build/17`). In App
+   Review since 31 Dec 11:04, released by itself once approved; left: Apple's e-mail (about 48 hours), pull request #10 to `main` (his click).
    His iPhone runs build 18 and must NOT be updated to 1.2.2 (it does not know the new buildings, §12 31 Dec). His rules: the gentler shake counts
    only in the OPEN app, from the wake time until the end of confirming, also in Strict mode; a locked phone does nothing; never during the Watch's
    pre-alarm. Proposed beside it, each on his word: B64, the parcel counter, the parcel history, P1 / H1 of the parcels page.
