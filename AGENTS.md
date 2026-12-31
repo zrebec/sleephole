@@ -38,13 +38,14 @@ by build – the roadmap is plan §0b.
 2. **The January In-App Event "Snowy Town January 2027" is in App Review** since 2026-12-27 ~19:55 (plan §12); Apple answers
    by e-mail within about 48 hours. Approved → it shows by itself from 5 January; rejected → read the reason with him.
 3. **Build 17 – the shake, 14 of 14 tests: goes out alone as 1.2.2 (17)** (his word 31 Dec; §10 17z, branches `step/17z-release` → `build/17`). In App
-   Review since 31 Dec 11:04, released by itself once approved; left: Apple's e-mail (about 48 hours), pull request #10 to `main` (his click).
+   Review since 31 Dec 11:04, released by itself once approved; left: Apple's e-mail (about 48 hours). `main` has it (PR #10, his merge 31 Dec).
+   **Until 15 January 2027:** the age-rating answers in App Store Connect (two new questions NO, "Loot Boxes" YES – §12 31 Dec), saved on his yes.
    His iPhone runs build 18 and must NOT be updated to 1.2.2 (it does not know the new buildings, §12 31 Dec). His rules: the gentler shake counts
    only in the OPEN app, from the wake time until the end of confirming, also in Strict mode; a locked phone does nothing; never during the Watch's
    pre-alarm. Proposed beside it, each on his word: B64, the parcel counter, the parcel history, P1 / H1 of the parcels page.
 4. **In work since 30 Dec ~15:20: build 18 – a colourful town (§10 "Build 18", branch `build/18` on top of `build/17`)** – 20 new
    buildings he picked on the page below: 18a the pictures ✓, 18a2 winter touch-ups ✓, 18b the app – install A on his phone
-   since 30 Dec 21:07, the first real night with it is complete (open: the site of a 4×4 on the night screen + the rest of its point 3, §10), 18b2 the achievement "Prvá pamiatka", 18c his phone, 18z release. **His decision still open:** how the new buildings are obtained (free in the draw as agreed, coins, paid). A small open check never holds up the
+   since 30 Dec 21:07, the first real night with it is complete (open: the site of a 4×4 on the night screen + the rest of its point 3, §10), 18b2 one achievement for each kind of big building, 500 coins each (in work since 31 Dec), 18c his phone, 18z release. **His decision still open:** how the new buildings are obtained (free in the draw as agreed, coins, paid). A small open check never holds up the
    next build (his word 30 Dec); the plan and this file are committed on `build/17`, `build/18` merges them.
 5. **Next after 18: the own schedule – different times for different days, also for people who work in shifts, a free update.** All rules answered
    by him on 30 Dec (§10 "The own schedule", steps S1 – S7); it starts on his word when 18 is done and takes the number 19 (the rows below move by one).

@@ -5072,9 +5072,16 @@ the rest 2×2. No residents in any of them.
       town always comes first; (b) a castle or the park does not unlock "First skyscraper" – they get a NEW achievement of their own, "Prvá
       pamiatka" (18b2); (c) "Another building" (400 / 800 coins) never offers the other version of a building drawn tonight (Hotel → Hotel);
       skyscrapers and the level-1 houses stay as they are. Later, not in 18: the cat's lines for the new places.
-- [ ] **18b2 the achievement "Prvá pamiatka"** (his word 30 Dec: "v 18c alebo tak (zajtra možno)"). To ask before it starts, with Opus's advice:
-      which buildings count (advice: the two castles and the amusement park; or also the churches, the observatory, the town hall), the reward
-      (advice: 200 coins like "First skyscraper"), the names "First landmark" / "První památka".
+- [ ] **18b2 achievements for the big buildings** (branch `step/18b2-achievements`; in work since 31 Dec ~11:20). His word 31 Dec ~11:13 to the two questions
+      about "Prvá pamiatka": one achievement for each kind, the sorting is Opus's ("Zábavný park a Kino by mohli byť 'Veľká zábava v meste', Hrad zasa
+      'Pamiatka', Štadión 'Pripravený dať gól'"), and 500 coins instead of 200 for all big buildings, "for now". Built as: every level-3 and level-4
+      building belongs to exactly one kind, the first built one unlocks it, 500 coins each – 🏰 First landmark / Prvá pamiatka (castles), 🎡 Big fun in
+      town / Veľká zábava v meste (amusement park, cinemas), ⚽ Ready to score / Pripravení dať gól (stadiums; the plural keeps the text
+      gender-neutral), 🏊 Town on the move / Mesto v pohybe (sports halls, pools), 🛍️ Big shopping day / Veľké nákupy (shopping centre and hall, long
+      retail parks), 🧳 Welcome, travellers / Vitajte v meste (stations, hotels), 🚒 In good hands / Mesto v dobrých rukách (police, fire station,
+      hospital), 🏫 A town that works / Mesto, ktoré funguje (town hall, school, post offices), 🔭 Closer to the stars / Bližšie k hviezdam (churches,
+      observatory), and 🏢 First skyscraper goes from 200 to 500. `streak30` and `built100` stay 200. As with every achievement old nights count, so
+      buildings that already stand pay right after the update (at most 4 800 coins once); a parcel costs a share of the balance, so it gets dearer with it.
 - [ ] **18c on his phone:** the page of build 18, "Next building" for each new one, one real night.
 - [ ] **18z release** – together with 17 or after it, and how the buildings are obtained: his decision.
 
@@ -5551,6 +5558,7 @@ screen checks.
 | 2026-12-31 | **~10:25 – N2 done, build 17 is tested: 14 of 14** (his "N2 hotovo, pozri si denník"). Read from the journal: the shake that confirmed the morning had a peak of 1.14 g, a quarter of Q6's, 8.7 s after the unlock (§10 17d). 17d and 17f closed; left 17z, on his word: the version number, and alone or with 18. The same night was the first one on install A of build 18 and it built a new building; the winter look of the new buildings inside the app was seen in the simulator (30 Dec 21:12 a seeded town, 31 Dec his own store) – that open point of 18b is closed. Next: the rest of 18b, then the questions for 18b2. |
 | 2026-12-31 | **10:36 – 10:55 – 17z: 1.2.2 (17) built, checked and uploaded** (§10 17z). His Chrome on the Mac is connected and signed in to App Store Connect; read there: 1.2.1 "Ready for Distribution", the January event "In Review". **A store version older than the town's newest building:** the picture ids of build 18 are unknown to 1.2.2, so `TownBuilder` skips that night's building – tried in the simulator with a store that has the amusement park: the town opens without it (one building fewer), the coins and the stored nights are unchanged, the building is back with build 18. So a phone that runs build 18 must not be updated to 1.2.2, and two devices on one iCloud with different versions show different towns until both have 18. |
 | 2026-12-31 | **11:01 – 11:05 – 1.2.2 (17) submitted to App Review** (his yes in the chat; §10 17z). Two things to know next time: a new version page copies the release option of the last one, and it stood on **"Manually release this version"** – it has to be set to automatic each time he wants that; the list App Review shows the January event as "Waiting for Review" while the page In-App Events groups it under "In Review" – the first one is the real state. |
+| 2026-12-31 | **~11:13 – 11:30 – PR #10 merged by him (`6470d43`), his rules for 18b2 (§10), the age-rating questionnaire read again.** Two new questions are unanswered: "Shared Location" (sharing the real location with another person) and "Dating and Relationships"; both NO is true, due by 15 January 2027. **Found: "Loot Boxes" still says NO although 1.2 and 1.2.1 with the parcels are public** – the answer agreed on 31 Oct was YES for the first App Store version with parcels, and Opus forgot it at the 1.2 submission on 20 Dec (the step list of 15z did not name it). Tried in the unsaved dialog: with "Loot Boxes" YES the calculated rating stays 9+; with "Simulated Gambling" Infrequent as well it would rise (his answer of 29 Oct is None and stays). Nothing saved; it waits for his yes. **For every submission from now on: read the saved age-rating answers before "Add for Review".** The review notes do not name the parcels either (the public description does). |
 
 ---
 
