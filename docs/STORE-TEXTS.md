@@ -1,4 +1,7 @@
-# App Store texts for 1.2.1 (in the App Store since 2026-12-22)
+# App Store texts (1.2.1 in the App Store since 2026-12-22; "What's New" already for 1.2.2)
+
+**1.2.2 (17), the gentler shake: prepared 2026-12-31, not submitted.** Only the three "What's New" texts are new; every other field
+stays as in 1.2.1.
 
 The product-page texts of SleepHole 1.2.1 in English (the primary language), Slovak and Czech, as they were
 saved in the 1.2.1 draft; the version is public since 2026-12-22 19:43 UTC. Against 1.1: a longer name, the snow line in the description, keywords without the words that the name
@@ -74,11 +77,10 @@ GOOD TO KNOW
 • In English, Slovak and Czech.
 ```
 
-**What's New in 1.2.1:**
+**What's New in 1.2.2:**
 
 ```
-• You can now rate SleepHole right from Settings.
-• The App Store page is now in English, Slovak and Czech.
+• A gentler shake is now enough in the morning. From your wake-up time on, unlock the phone, keep SleepHole open and shake.
 • Small improvements.
 
 The winter town stays snowy until 31 January. Sleep well!
@@ -146,11 +148,11 @@ DOBRÉ VEDIEŤ
 • Po anglicky, slovensky a česky.
 ```
 
-**Novinky vo verzii 1.2.1:**
+**Novinky vo verzii 1.2.2:**
 
 ```
-• SleepHole môžeš ohodnotiť priamo z Nastavení.
-• Stránka v App Store je už po slovensky, česky aj anglicky.
+• Ráno stačí jemnejšie zatrasenie. Od času budíka telefón odomkni, nechaj otvorenú SleepHole a zatras ním.
+• Nastavenia iPhonu sa v appke volajú rovnako ako v slovenskom iOS: „Môj čas“ a „Neodkladné hlásenia“.
 • Drobné vylepšenia.
 
 Mesto ostáva zasnežené do 31. januára. Dobrú noc!
@@ -218,11 +220,11 @@ DOBRÉ VĚDĚT
 • Anglicky, slovensky a česky.
 ```
 
-**Novinky ve verzi 1.2.1:**
+**Novinky ve verzi 1.2.2:**
 
 ```
-• SleepHole můžeš ohodnotit přímo z Nastavení.
-• Stránka v App Store je už česky, slovensky i anglicky.
+• Ráno stačí jemnější zatřesení. Od času budíku telefon odemkni, nech otevřený SleepHole a zatřes jím.
+• Nastavení iPhonu se v appce jmenuje stejně jako v českém iOS: „Neodkladná oznámení“.
 • Drobná vylepšení.
 
 Město zůstává zasněžené do 31. ledna. Dobrou noc!
