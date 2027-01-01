@@ -1,6 +1,6 @@
-# App Store texts (1.2.1 in the App Store since 2026-12-22; "What's New" already for 1.2.2)
+# App Store texts (1.2.2 in the App Store since 2026-12-31)
 
-**1.2.2 (17), the gentler shake: submitted to App Review 2026-12-31 11:04, automatic release.** Only the three "What's New" texts are new; every other field
+**1.2.2 (17), the gentler shake: public since 2026-12-31 22:51 UTC.** Only the three "What's New" texts are new; every other field
 stays as in 1.2.1.
 
 The product-page texts of SleepHole 1.2.1 in English (the primary language), Slovak and Czech, as they were
@@ -230,7 +230,7 @@ DOBRÉ VĚDĚT
 Město zůstává zasněžené do 31. ledna. Dobrou noc!
 ```
 
-## In-App Event "Snowy Town January 2027" (submitted to App Review 2026-12-27)
+## In-App Event "Snowy Town January 2027" (submitted 2026-12-27, approved; seen on 2027-01-01)
 
 Badge Special Event, 8 to 31 January 2027, shown from 5 January, all countries, deep link `sleephole://town` (works from
 1.2.1 on, which is live). Images: `tools/store/event.py`.
