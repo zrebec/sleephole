@@ -35,7 +35,7 @@ by build – the roadmap is plan §0b.
    the gentler shake, public since 2026-12-31 22:51 UTC.** Still open from them: his checks B1 – B4 on the build 15 page (map below) and bug B65
    (§11a: one night with growing CPU, the cause not found, not seen again in the nights of 18 – 20 Dec; Debug builds record the evidence).
    The January In-App Event is approved: shown from 5 January, runs 8 – 31 January.
-2. **The pull request `build/17` → `main` with the release notes of 1 January waits for his click** (documents only; the code came with #10), then his `git pull`.
+2. **Build 17 is closed:** its pull requests #10 and #11 are merged by him, `main` holds 1.2.2 (17) and nothing of build 18.
 3. **Rules that stay from build 17:** the gentler shake counts only in the OPEN app, from the wake time until the end of confirming, also in Strict mode; a
    locked phone does nothing; never during the Watch's pre-alarm. His iPhone runs build 18 and must NOT be updated to 1.2.2 (it does not know the new
    buildings, §12 31 Dec). Proposed, each on his word: B64, the parcel counter, the parcel history, P1 / H1 of the parcels page.
